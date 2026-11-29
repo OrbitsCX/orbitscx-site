@@ -4836,6 +4836,10 @@ main .wrap, .site-footer .wrap { position: relative; z-index: 2; }
    Hero bottom padding is deliberately untouched: the hero's own orbit dots roam out to that edge and would be clipped. */
 .hero { min-height: 0; }
 .section.book { padding-top: 24px; }
+
+/* The Physics of Business essay stays in the file but is out of the normal scroll, so the page runs hero -> The CX Curve.
+   It appears only in reading mode (hero card, nav, footer, shared #declaration / #es-* links), which sets body.is-reading. */
+body:not(.is-reading) #declaration { display: none; }
 </style>
 
 <style>
@@ -5119,6 +5123,7 @@ main .wrap, .site-footer .wrap { position: relative; z-index: 2; }
           <li><a href="#declaration">The Declaration</a></li>
           <li><a href="#cx-curve">What Is the CX Curve?</a></li>
           <li><a href="#momentum">The Physics of Momentum</a></li>
+          <li><a href="#momentum-feeling">When Momentum Takes Hold</a></li>
           <li><a href="#customer-center">Customer at the Center</a></li>
         </ul>
       </li>
@@ -5143,7 +5148,7 @@ main .wrap, .site-footer .wrap { position: relative; z-index: 2; }
     <div class="hero-copy">
       <div class="eyebrow">Generating Momentum</div>
       <h1>Every business wants <em>more</em> momentum.</h1>
-      <p class="hero-lead hero-lead--tight">We help leaders accelerate momentum.</p>
+      <p class="hero-lead hero-lead--tight">Your business has built extraordinary capability. The question is what turns all that potential into momentum. We help leadership teams find the answer and put it to work.</p>
       <a class="hero-ignite" id="ignite" href="#declaration" aria-label="Read The Declaration: The Physics of Business. Light the engines.">
         <span class="hi-orb" aria-hidden="true">
           <span class="hi-ring"></span><span class="hi-ring"></span>
@@ -5157,7 +5162,7 @@ main .wrap, .site-footer .wrap { position: relative; z-index: 2; }
       </a>
       <div class="hero-note">
         <i aria-hidden="true"></i>
-        For CEOs, executive teams, CX and product leaders, and PE and VC portfolio teams.
+        For CEOs, executive teams, product and CX leaders, and investors who want real momentum. We don’t drop off a deck and disappear. We stay until momentum takes off.
       </div>
 
 </div>
@@ -5422,7 +5427,7 @@ main .wrap, .site-footer .wrap { position: relative; z-index: 2; }
 </section>
 
 <section id="es-leverage"><div class="es-num">12 / The leverage</div><h3>When the customer succeeds, the next customer starts further ahead.</h3>
-<p>A successful customer relationship creates value beyond the original transaction. The customer has an outcome, a reason to stay, and an experience they can share. Their knowledge helps the next decision-maker understand what is possible. Their confidence can open a door that another campaign might never reach.</p>
+<p>A successful customer relationship creates value beyond the original transaction. The customer has an outcome, a reason to stay, and experience they can share. Their knowledge helps the next decision-maker understand what is possible. Their confidence can open a door that another campaign might never reach.</p>
 <p>Renewals, expansion, referrals, advocacy, and reputation are not separate strokes of luck. They are often the compounding effects of customers who have realized meaningful value.</p>
 <p>This is leverage. The capabilities of the business begin producing returns that extend beyond the effort required to win each new opportunity. Existing relationships strengthen the next relationship. Learning from one journey improves the next. The organization gets better at delivering value because it listens, learns, and acts on what customers experience.</p>
 <p>Leverage is not automatic, and it cannot be demanded from customers. It is earned through a pattern of outcomes worth continuing and sharing.</p>
@@ -5461,8 +5466,8 @@ main .wrap, .site-footer .wrap { position: relative; z-index: 2; }
 <p style="margin-top: 1.5em;">These are not questions to answer once and file away. They belong in the ongoing work of leadership, informing major decisions, investments, processes, and customer interactions. They help reveal whether the organization is building capability that reaches the customer as value, or allowing its own complexity to absorb the energy.</p>
 <p>And seeing the need for change is only the beginning. Rewiring corporate DNA is difficult because the way a business operates has been shaped over years. Its structures, incentives, systems, measures, habits, and handoffs all reinforce one another. Changing one piece while leaving the rest untouched rarely creates lasting momentum.</p>
 <p>It takes a clear view of the entire customer journey, an honest understanding of what is happening behind it, and a deliberate effort to align the organization around customer progress. It takes leadership commitment, a practical roadmap, and the discipline to turn insight into sustained operational change.</p>
-<p><strong>This is where Orbits CX comes in.</strong> Orbits CX works alongside leadership teams to uncover where customer momentum is being lost, understand the organizational forces behind it, and help rewire the business so its people, processes, systems, and decisions move in the same direction.</p>
-<p>The Declaration describes a different way to think about business. Orbits CX helps make that way of thinking real inside the organization.</p>
+<p><strong>This is where OrbitsCX comes in.</strong> OrbitsCX works alongside leadership teams to uncover where customer momentum is being lost, understand the organizational forces behind it, and help rewire the business so its people, processes, systems, and decisions move in the same direction.</p>
+<p>The Declaration describes a different way to think about business. OrbitsCX helps make that way of thinking real inside the organization.</p>
 <p><a class="pillar-link" href="#contact">Explore what rewiring your business could look like <span>→</span></a></p>
 <div class="es-author"><div class="es-author-name">Stephen McBride</div><div class="es-author-role">CX Performance Architect · Creator of <em>The CX Curve: Rewiring Corporate DNA for Relentless Customer Focus</em></div></div><div class="es-end"><a class="btn btn-primary" href="#book">Explore The CX Curve <span>→</span></a><button type="button" class="btn-quiet" id="es-collapse">Back to the site <span>↑</span></button></div>
 </section>
@@ -5751,7 +5756,7 @@ main .wrap, .site-footer .wrap { position: relative; z-index: 2; }
     </div>
     <div class="momentum-copy">
       <p>A company can have great products, strong IP, plenty of capital, talented people, a trusted brand, and years in the market, and still feel stuck.</p>
-      <p>Velocity is the factor most companies rarely measure. When results fall short, the root cause is almost never a lack of team effort. It is a structural misalignment around the customer’s actual journey.</p>
+      <p>Velocity is the factor most companies rarely measure, but when expected results and actual enterprise velocity collide, the root cause is almost never a lack of team effort. It is a structural misalignment around the customer’s actual journey.</p>
       <div class="equation-card">
         <div class="formula">P = MV</div>
         <span>Momentum = Mass × Velocity (CX)</span>
@@ -5759,8 +5764,19 @@ main .wrap, .site-footer .wrap { position: relative; z-index: 2; }
       <dl class="mv-defs">
         <div><dt>Mass</dt><dd>Everything you’ve built: capital, talent, IP, brand, and tenure. Mass is potential.</dd></div>
         <div><dt>Velocity (CX)</dt><dd>How fast customers are won, kept, and grown. That is customer experience (CX), and it is not a department. Pricing, product, supply chain, and operations all shape it, and it rises or falls with how fully the whole organization keeps the customer in mind.</dd></div>
-        <div><dt>Momentum</dt><dd>The state where everything gets easier: customers thrive, word of mouth builds on itself, and each new innovation compounds on the last. It does not last on its own. Take your foot off the CX gas and momentum disappears.</dd></div>
+        <div><dt>Momentum</dt><dd>The state where everything gets easier: customers glide and thrive, word of mouth builds on itself, and each new innovation compounds on the last. It is the mark of a great business, and it does not last on its own. Take your foot off the CX gas and momentum disappears.</dd></div>
       </dl>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="momentum-feeling reveal" id="momentum-feeling" aria-labelledby="momentum-feeling-title">
+      <div class="eyebrow">The Momentum Payoff</div>
+      <h3 id="momentum-feeling-title">When momentum takes hold, everything changes.</h3>
+      <p>Things start clicking. Customers respond. Teams come alive. Wins build on wins. What once required enormous effort begins to feel almost effortless.</p>
+      <p>Great talent wants to join you. Partners want to work with you. Opportunities appear that you never saw coming. There’s an energy throughout the company that everyone can feel.</p>
+      <p class="feeling-highlight">You’re winning. People are having fun. Success starts feeding on itself.</p>
+      <p>Instead of constantly pushing the business forward, you begin to feel the momentum pulling you forward.</p>
+      <p class="feeling-close">Once you’ve experienced it, you never want to lose it. And if you haven’t, imagine what it could mean for your business.</p>
     </div>
   </div>
   <div class="wrap trap-wrap" id="momentum-trap">
@@ -5820,7 +5836,7 @@ main .wrap, .site-footer .wrap { position: relative; z-index: 2; }
     <div class="customer-center-copy">
       <p>Every leadership team claims they are customer-centric. Then quarterly pressure hits, urgency takes over, and attention snaps instantly back to internal metrics and cost controls. That gravitational pull undermines execution.</p>
       <p class="cc-rewire">Rewiring the company means every meeting, every plan, every design review, every QBR, every line of code, and every capex decision revolves around the customer. CX can’t be an afterthought or a side task. It has to drive every decision and action.</p>
-      <p>Obsess over lagging financial numbers and you blind yourself to the human behaviors that generate them. Customers drive the math.</p>
+      <p>Obsess over lagging financial numbers and you blind yourself to the human behaviors that actually generate them. Customers drive the math. Aligning your core operations around their journey takes discipline, but when you do it right, the friction eases and growth accelerates naturally.</p>
     </div>
   </div>
 </section>
@@ -5833,7 +5849,7 @@ main .wrap, .site-footer .wrap { position: relative; z-index: 2; }
         <h2>Make CX your main driver of growth.</h2>
       </div>
       <div class="section-intro-aside">
-        <p>We get separate departments working toward the same customer outcomes, and track Journey Friction Index (JFI), Momentum Score, and Time to Value (TTV) so your organization stops working against its own customer journey.</p>
+        <p>Three pillars, run through the Orbits CX OS, that get separate departments working toward the same customer outcomes. We install the operating habits and track metrics like Journey Friction Index (JFI), Momentum Score, and Time to Value (TTV) so your organization stops working against its own customer journey.</p>
         <div class="os-equation" aria-hidden="true">
           Align <span>×</span> Rewire <span>×</span> Perform <span>→</span> Momentum
         </div>
@@ -5843,7 +5859,7 @@ main .wrap, .site-footer .wrap { position: relative; z-index: 2; }
       <div class="hiw-head">
         <div class="eyebrow">How we operate</div>
         <h3>Answers are built alongside your team, through a proven OS.</h3>
-        <p class="hiw-intro">We share accountability for results and use the OS to find momentum and keep it going.</p>
+        <p class="hiw-intro">Traditional advisors drop off a binder of generic recommendations and leave before reality hits. We share accountability for results and use the OS to find momentum and keep it going.</p>
       </div>
       <ul class="hiw-list">
         <li><b>Listen</b><span>We dig into your customer data, interview your front-line people, and audit what has already failed, without assuming the answer going in.</span></li>
@@ -5851,25 +5867,25 @@ main .wrap, .site-footer .wrap { position: relative; z-index: 2; }
         <li><b>Work alongside</b><span>We work inside your operations alongside your team, going as deep as it takes to see what’s really happening.</span></li>
         <li><b>Leave you stronger</b><span>We do not build dependency. We measure success by whether your organization can run on its own without us.</span></li>
       </ul>
-      <p class="hiw-promise">Your team makes the final decisions and does the execution. We bring structure and follow-through.</p>
+      <p class="hiw-promise">Your team makes the final decisions and does the execution. We bring structure and follow-through, and we stay until your team can run it without us.</p>
     </div>
     <div class="pillar-grid mobile-swipe desktop-swipe" id="pillars">
       <article class="pillar reveal">
         <span class="pillar-label">Align</span>
         <h3>Executive Alignment</h3>
-        <p>Get leadership aligned on one customer goal and retire competing priorities. For example, agreeing on the top customer problem to solve this year, and which projects wait.</p>
+        <p>Get leadership aligned on one customer goal, retire competing priorities, and make it possible to act decisively. For example, leaders agreeing on the top customer problem to solve this year, and which projects wait.</p>
         <a class="pillar-link" href="mailto:stephen@orbitscx.com?subject=Executive%20Alignment">Talk about alignment <span>→</span></a>
       </article>
       <article class="pillar reveal reveal-delay-1">
         <span class="pillar-label">Rewire</span>
         <h3>Operational Rewiring</h3>
-        <p>Change processes, incentives, and technology so operations speed up the customer journey instead of slowing it down. For example, measuring support, sales, and product on shared customer outcomes.</p>
+        <p>Change processes, incentives, and technology so internal operations speed up the customer journey instead of slowing it down. For example, measuring support, sales, and product on shared customer outcomes instead of separate departmental targets.</p>
         <a class="pillar-link" href="mailto:stephen@orbitscx.com?subject=Operational%20Rewiring">Talk about rewiring <span>→</span></a>
       </article>
       <article class="pillar reveal reveal-delay-2">
         <span class="pillar-label">Perform</span>
         <h3>Performance CX</h3>
-        <p>Tie experience decisions to revenue growth, margin, and net retention, so CX is measured in financial results. For example, showing how faster onboarding lifts retention and revenue.</p>
+        <p>Tie experience decisions directly to revenue growth, margin, and net retention, so CX is measured in financial results instead of treated as a soft initiative. For example, showing how faster onboarding lifts retention and revenue.</p>
         <a class="pillar-link" href="mailto:stephen@orbitscx.com?subject=Performance%20CX">Talk about performance <span>→</span></a>
       </article>
     </div>
@@ -6039,7 +6055,7 @@ main .wrap, .site-footer .wrap { position: relative; z-index: 2; }
     <h2>Let’s build momentum.</h2>
     <p>If you’d like to see where your business is losing momentum, let’s talk. A conversation is the easiest place to start.</p>
     <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
-      <a class="btn btn-primary" href="mailto:stephen@orbitscx.com?subject=Orbits%20CX%20conversation"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width:1.1em;height:1.1em;fill:currentColor;margin-right:.55em;vertical-align:-0.2em"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg><span class="copy-label">Copy Email Address</span></a>
+      <a class="btn btn-primary" href="mailto:stephen@orbitscx.com?subject=Orbits%20CX%20conversation">Email Us <span>→</span></a>
       <a class="btn" href="https://www.linkedin.com/in/stephen-mcbride-215931/" target="_blank" rel="noopener" aria-label="Connect on LinkedIn" style="background:transparent;border:1px solid rgba(128,46,30,.35);color:var(--terracotta)">Connect on <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" style="width:1.2em;height:1.2em;vertical-align:-0.25em;margin-left:.4em;fill:currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
     </div>
     <p style="margin-top:18px;font-size:0.82rem;color:var(--muted)">stephen@orbitscx.com · St. George, Utah</p>
@@ -6065,7 +6081,7 @@ main .wrap, .site-footer .wrap { position: relative; z-index: 2; }
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© <span id="footer-year">2026</span> Orbits CX. All rights reserved.</span>
+      <span>© 2026 Orbits CX. All rights reserved.</span>
       <span>Designed &amp; built by Orbits CX</span>
       <span>St. George, Utah</span>
     </div>
@@ -7210,62 +7226,52 @@ main .wrap, .site-footer .wrap { position: relative; z-index: 2; }
     updateResult();
   })();
 
-  // Email links: copy the address to the clipboard (no mail program or email back end needed),
-  // with an "Open email app" option for visitors who have one set up.
+  // Email links: show the address right away with one-click options (Gmail, copy, or the
+  // visitor's own email app), rather than relying on a mail program being set up.
   (function(){
-    var toast = null, timer = null;
-    function hideToast(){ clearTimeout(timer); if (toast) { toast.remove(); toast = null; } }
-    function copyText(text){
-      function legacy(){
-        var ta = document.createElement('textarea'), ok = false;
-        ta.value = text;
-        ta.setAttribute('readonly', '');
-        ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
-        document.body.appendChild(ta);
-        ta.select();
-        try { ok = document.execCommand('copy'); } catch (e) {}
-        ta.remove();
-        return ok;
-      }
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        return navigator.clipboard.writeText(text).then(function(){ return true; }, legacy);
-      }
-      return Promise.resolve(legacy());
-    }
-    function showToast(addr, href, copied){
+    var toast = null;
+    function hideToast(){ if (toast) { toast.remove(); toast = null; } }
+    function showToast(href){
       hideToast();
+      var url, addr = 'stephen@orbitscx.com', subject = '', body = '';
+      try {
+        url = new URL(href);
+        addr = decodeURIComponent(url.pathname) || addr;
+        subject = url.searchParams.get('subject') || '';
+        body = url.searchParams.get('body') || '';
+      } catch (e) {}
+      var gmail = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(addr) +
+        '&su=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
       toast = document.createElement('div');
       toast.className = 'mail-toast';
       toast.setAttribute('role', 'status');
       toast.innerHTML =
         '<button type="button" class="mail-toast-close" aria-label="Dismiss">\u00d7</button>' +
-        '<p></p>' +
-        '<div class="mail-toast-actions"><a class="mail-app">Open email app</a></div>';
-      toast.querySelector('p').innerHTML = (copied ? 'Email address copied: ' : 'Our email address: ') + '<strong></strong>';
+        '<p>Send your note to <strong></strong></p>' +
+        '<div class="mail-toast-actions">' +
+          '<button type="button" class="mail-copy">Copy address</button>' +
+          '<a class="mail-gmail" target="_blank" rel="noopener">Write it in Gmail</a>' +
+          '<a class="mail-app">Open email app</a>' +
+        '</div>';
       toast.querySelector('strong').textContent = addr;
+      toast.querySelector('.mail-gmail').href = gmail;
       toast.querySelector('.mail-app').href = href;
       toast.querySelector('.mail-toast-close').addEventListener('click', hideToast);
+      toast.querySelector('.mail-copy').addEventListener('click', function(btn){
+        var b = this;
+        function done(){ b.textContent = 'Copied'; }
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(addr).then(done, done);
+        else done();
+      });
       // A modal dialog sits above everything else, so the notice must live inside it when one is open
       (document.querySelector('dialog[open]') || document.body).appendChild(toast);
-      timer = setTimeout(hideToast, copied ? 8000 : 30000);
+      setTimeout(hideToast, 30000);
     }
     document.addEventListener('click', function(e){
       var a = e.target.closest && e.target.closest('a[href^="mailto:"]');
       if (!a || a.closest('.mail-toast')) return;
       e.preventDefault();
-      var addr = decodeURIComponent(a.getAttribute('href').slice(7).split('?')[0]);
-      copyText(addr).then(function(ok){
-        var label = a.querySelector('.copy-label');
-        if (ok && label) {
-          var original = label.getAttribute('data-original') || label.textContent;
-          label.setAttribute('data-original', original);
-          label.textContent = 'Copied to clipboard';
-          clearTimeout(a._copyTimer);
-          a._copyTimer = setTimeout(function(){ label.textContent = original; }, 2500);
-        } else {
-          showToast(addr, a.href, ok);
-        }
-      });
+      showToast(a.href);
     });
   })();
 })();
@@ -7610,6 +7616,5 @@ main .wrap, .site-footer .wrap { position: relative; z-index: 2; }
   }
 })();
 </script>
-<script>(function(){try{var y=document.getElementById("footer-year");if(y)y.textContent=new Date().getFullYear();}catch(e){}})();</script>
 </body>
 </html>
