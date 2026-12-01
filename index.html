@@ -7568,7 +7568,9 @@ body:not(.is-reading) #declaration { display: none; }
 </script>
 <script>
 /* Deep links: every article popup and the workbook has its own shareable URL (e.g. orbitscx.com/#workbook).
-   Opening a popup updates the address bar, closing it returns to the section behind it, and back/forward work. */
+   Opening a popup updates the address bar, closing it returns to the section behind it, and back/forward work.
+   On a cold load with a modal hash we open the dialog as soon as the DOM is ready (not after full load)
+   and only then scroll the page underneath — so the visitor never sees the main site flash and jump. */
 (function(){
   var LINKS = {
     'without-customers-there-is-no-business': ['modal-without-customers', 'insights'],
@@ -7582,18 +7584,26 @@ body:not(.is-reading) #declaration { display: none; }
   var byModal = {};
   Object.keys(LINKS).forEach(function(slug){ byModal[LINKS[slug][0]] = slug; });
 
+  // If this load is already a deep-linked article, stop the browser restoring a prior scroll position
+  // that would fight our own placement under the modal.
+  var initialHit = LINKS[decodeURIComponent(location.hash.slice(1) || '')];
+  if (initialHit && 'scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+  }
+
   function show(){
     var hit = LINKS[decodeURIComponent(location.hash.slice(1))];
     document.querySelectorAll('dialog[open]').forEach(function(d){ if (!hit || d.id !== hit[0]) d.close(); });
     if (!hit) return;
     var dlg = document.getElementById(hit[0]);
     if (!dlg || dlg.open) return;
+    // Open the modal first so the solid backdrop hides any subsequent background scroll.
+    dlg.showModal();
     var behind = document.getElementById(hit[1]);
     if (behind) {
       var pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
       window.scrollTo({ top: Math.max(0, behind.getBoundingClientRect().top + window.pageYOffset - pad), left: 0, behavior: 'instant' });
     }
-    dlg.showModal();
   }
 
   document.querySelectorAll('[data-open]').forEach(function(btn){
@@ -7607,7 +7617,12 @@ body:not(.is-reading) #declaration { display: none; }
     });
   });
   window.addEventListener('hashchange', show);
-  if (document.readyState === 'complete') show(); else window.addEventListener('load', show);
+  // Run as soon as the DOM is ready so the modal appears before images/fonts finish loading.
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', show);
+  } else {
+    show();
+  }
 })();
 </script>
 <script>
