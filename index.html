@@ -5969,7 +5969,7 @@ body:not(.is-reading) #declaration { display: none; }
       <article class="card" data-open="modal-ai-golden-rule" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Open article: “AI-ify” Your Products – And “The AI Golden Rule”">
         <div class="meta"><span>Product Leadership &amp; AI</span><time datetime="2026-09-01">Sep 1, 2026</time></div>
         <h3>“AI-ify” Your Products – And “The AI Golden Rule”</h3>
-        <p>Chasing AI hype over user needs sinks most projects. A practical filter for product leaders: AI must empower human agency.</p>
+        <p>Chasing AI hype over user needs sinks too many projects. A practical filter for product leaders in the age of agents: AI must empower human agency.</p>
       </article>
       <article class="card" data-open="modal-eliza" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Open article: AI’s Illusion and The Eliza Effect">
         <div class="meta"><span>AI &amp; Human Psychology</span><time datetime="2026-08-15">Aug 15, 2026</time></div>
@@ -6118,47 +6118,41 @@ body:not(.is-reading) #declaration { display: none; }
 <h2 class="dlg-title" id="t-golden">“AI-ify” Your Products – And “The AI Golden Rule”</h2>
 <div class="byline">By Stephen McBride</div>
 <div class="article-body">
-<p>You’re a CPO, and the board’s pushing hard to “AI-ify” your product by next quarter, googly-eyed by competitors’ “AI-powered” buzz. You roll out an AI recommendation engine, expecting a win, but users hate it: irrelevant suggestions, no control, and a 20% engagement drop in a week. Why?</p>
-<p>Chasing AI hype over user needs is a mistake that sinks 80% of AI projects (McKinsey, Gartner). Instead of racing to keep up, you can be a smarter leader, building AI that users trust and love. This blueprint shows you how, starting with a principle that delivers ROI without the fallout.</p>
-<h2>A Practical Guide for Product Leaders</h2>
-<p>With 32% of consumers switching brands after one poor experience (PwC, 2022), human-centered AI is critical. This series introduces a playbook built on a core principle that ensures your AI delivers ROI by prioritizing users.</p>
+<p>You’re a CPO, and the board is still googly-eyed over every competitor’s “AI-powered” announcement. So you ship. A recommendation engine here, an assistant there, maybe an agent that books and sends things on the user’s behalf. A few months later the questions get harder. Is anyone using it? Do they trust it? Would they let it anywhere near their money?</p>
+<p>The numbers are not kind. Gartner’s April 2026 survey of 782 infrastructure and operations leaders found that 57 percent had at least one AI project fail, and only 28 percent of use cases fully met their ROI expectations. Those are IT leaders, not product teams, but the story will sound familiar. Teams built what the technology could do, and nobody checked what the user would accept. Nobody puts “people just stopped opening it” on a slide, either.</p>
+<p>A couple of years ago the question was whether people would accept AI suggestions. The question now is whether they will let AI act. That raises the stakes, and it’s why the rule I’m about to share matters.</p>
+<h2>Where Users Stand Today</h2>
+<p>People are happy to use AI to look around. They get nervous when it reaches for the wallet. Riskified’s consumer tracker found that comfort with AI agents making purchases dropped from roughly 70 percent in late 2025 to 45 percent by early 2026, and Braze found that only about one in ten consumers will let an agent operate fully on its own. A Quinnipiac poll found just 21 percent of Americans trust AI-generated information most or almost all of the time, and a May 2026 Economist/YouGov poll found majorities in every age group saying AI is moving too fast.</p>
+<p>To me that reads as people wanting a hand on the wheel. Give them one and they’ll ride a long way with you. Take it away and they’ll find another car.</p>
 <h2>The AI Golden Rule: “AI Must Empower Human Agency”</h2>
-<p>The foundation of human-centered AI is simple: <strong>AI must empower human agency.</strong> This is a practical filter for every feature, preventing costly missteps and building trust.</p>
-<p>Grounded in Self-Determination Theory, it translates into three pillars:</p>
-<ul>
-<li><strong>Autonomy:</strong> Ensures users steer AI with opt-outs and clear choices, like GitHub Copilot’s optional code suggestions.</li>
-<li><strong>Competence:</strong> Comes from transparent explanations that build confidence, as seen in Duolingo’s adaptive feedback.</li>
-<li><strong>Relatedness:</strong> Builds collaboration and community, such as Slack’s AI nudges for team workflows.</li>
-</ul>
-<p>Together, these pillars turn AI from a gimmick into a feature users can’t live without.</p>
+<p>The filter is simple: <strong>AI must empower human agency.</strong> Before any feature ships, I ask whether it leaves the user more in control, more capable, and more connected to other people. If it doesn’t, it’s a liability wearing an “AI-powered” sticker.</p>
+<p>The idea comes from Self-Determination Theory, which says people need three things to stay motivated and engaged: autonomy, competence, and relatedness. Each one shows up in AI products in a very practical way.</p>
+<p><strong>Autonomy</strong> is about who’s in charge. For a suggestion engine that can be as simple as an opt-out, the way GitHub Copilot’s code suggestions are optional. For an agent it’s a bigger question: how much is the system allowed to do without asking? When OpenAI replaced GPT-4o with GPT-5, users organized under the hashtag #Keep4o, and a paper at CHI 2026 read the backlash as a fight between provider control and user autonomy. A lot of the anger had little to do with model quality. People relied on that tool, and it changed without their say. A Fortune column this year also noted that Meta opened its chatbots to targeted ads and gave Meta AI users no way to opt out, while polling suggests most people want to decide when an AI is allowed to sell to them.</p>
+<p>I think of autonomy as a ladder. On the bottom rung the AI suggests and the user decides. One up, it drafts and the user reviews. Then it acts, but only after a yes. Then it acts inside limits the user set and reports back. At the very top it acts on its own, and that rung is for low-stakes, easy-to-undo chores like sorting a folder, not for emailing your biggest customer. Let people pick their own rung, start them low, and make anything above the second rung undoable.</p>
+<p><strong>Competence</strong> is about whether the user feels smarter or just replaced. Transparent explanations build confidence, the way Duolingo’s adaptive feedback tells learners what they got wrong and why. A bare answer the user can’t evaluate does the opposite. It’s the math teacher who won’t give credit unless you show your work, except now the AI is the one who has to show it. “This lead ranks first because of recent engagement” beats a mystery score every time. There’s a subtler risk here too. If a product lets people skip the thinking completely, you may be training the judgment out of your own customers.</p>
+<p><strong>Relatedness</strong> is about connection. The best AI features help people work together, like Slack’s nudges that keep a team’s workflow moving. The worst swap human contact for something that never disagrees and never has a bad day. I wrote about that pull in the Eliza Effect piece. Trust belongs here too. In consumer research summarized by RSM, about three quarters of respondents said brand-sponsored recommendations would lower their trust in both the AI agent and the brand paying for the placement. Hide a commercial motive and the relationship goes sour fast.</p>
+<p>Get all three right and AI turns from a gimmick into a feature users can’t live without.</p>
 <h2>Why Human-Centered AI Wins</h2>
-<p>Chasing AI hype dooms projects. Features labeled “AI-powered” often miss real problems and undermine user control. Take Salesforce Einstein’s early models, which predicted lead scores without explanations, frustrating reps and hurting autonomy. The fix was transparent reasoning, like <em>“This lead ranks #1 due to recent engagement,”</em> and user overrides, which boosted adoption by 25%.</p>
-<p>In contrast, Spotify Discover Weekly empowers users to skip, save, or share playlists with clear logic, such as <em>“Based on your recent listens,”</em> driving 80% user engagement.</p>
-<p>Ignoring human agency leads to eroded trust (as with Alexa’s misheard commands creating unease), silent churn (where poor recommendations caused 19% of Netflix users to cut usage), and wasted resources (like IBM’s Watson Health burning $4B on misaligned features).</p>
+<p>Features labeled “AI-powered” often miss the real problem and take control away from the user. The ones that last usually do something humbler. They explain themselves, they let people override them, and they ask before doing anything that matters. That sounds slow in a board meeting. It’s a lot faster than rebuilding trust after you’ve lost it.</p>
 <h2>From Principle to Practice: Your AI Playbook</h2>
 <h3>Where AI Goes Wrong and How to Fix It</h3>
-<p>AI missteps are costly but avoidable when guided by The AI Golden Rule, which prevents three critical pitfalls:</p>
-<p><strong>1. Overreach:</strong> Happens when AI makes decisions without user consent, stripping away autonomy and breeding resentment. Instead of empowering CX, such systems feel controlling. The solution lies in prioritizing user control with clear opt-in mechanisms and customizable settings.</p>
-<p><strong>2. Silent Disengagement:</strong> Creeps in when AI delivers irrelevant or opaque outputs, undermining users’ sense of competence. Without transparency or context, users lose confidence and engage less. Addressing this requires AI to provide clear, relevant suggestions grounded in user data and explained in plain terms.</p>
-<p><strong>3. Resource Waste:</strong> Occurs when AI is built for hype rather than solving real user problems, draining budgets and missing ROI. Aligning AI with specific, user-defined needs ensures resources are invested wisely.</p>
+<p>Three mistakes show up again and again, and the Golden Rule catches all of them.</p>
+<p><strong>Overreach</strong> happens when AI makes decisions without the user’s consent. It breeds resentment, because it feels like being managed instead of helped. The fix is the ladder above, with clear opt-ins, settings people can change, and a visible undo button.</p>
+<p><strong>Silent disengagement</strong> creeps in when the output is irrelevant or opaque. Users lose confidence, then they lose interest, and you see a flat adoption curve instead of a complaint. The fix is plain-language explanations grounded in the user’s own data, and measuring what people do, not just what they say.</p>
+<p><strong>Resource waste</strong> comes from building AI for the hype instead of a real user problem. Gartner made a similar point in that April survey: AI that doesn’t fit how an organization actually operates can’t deliver ROI. Start with a specific need the user would describe in their own words, and a result you can measure.</p>
 <h2>The Solution: CX Curve + ORBITS Model</h2>
-<p>The CX Curve maps how emotions, from frustration to trust to delight, shape adoption. The ORBITS model provides a step-by-step guide to apply The AI Golden Rule:</p>
-<ul>
-<li><strong>Obstacle:</strong> Pinpoint user friction points without overstepping their autonomy. Use AI to detect inefficiencies in workflows, but ensure suggestions are optional and respect user preferences.</li>
-<li><strong>Research:</strong> Design AI to enhance decision-making confidence. Model suggestions based on anonymized user data, providing transparent reasoning to make outputs feel trustworthy.</li>
-<li><strong>Benchmark:</strong> Align AI outputs with users’ specific goals. Configure systems to adapt to individual priorities through customizable settings.</li>
-<li><strong>Invest:</strong> Support user onboarding with personalized nudges. Use AI to guide users through initial interactions with tailored prompts that adapt to their progress.</li>
-<li><strong>Transform:</strong> Build lasting habits by celebrating user milestones. Implement AI-driven rewards for small achievements to encourage engagement.</li>
-<li><strong>Share:</strong> Amplify user advocacy by enabling easy sharing of AI-generated outputs, strengthening community and connection.</li>
-</ul>
+<p>The CX Curve maps how emotions, from frustration to trust to delight, shape adoption. The ORBITS model gives you a step-by-step way to apply the Golden Rule.</p>
+<p><strong>Obstacle:</strong> Find the friction points without overstepping. Use AI to spot inefficiencies in a workflow, but keep its suggestions optional.</p>
+<p><strong>Research:</strong> Help people decide with confidence. Show the reasoning behind a suggestion and the data it came from, so the output feels trustworthy instead of magical.</p>
+<p><strong>Benchmark:</strong> Measure outputs against the user’s goals, not yours. Let people set their own priorities and their own comfort level with automation.</p>
+<p><strong>Invest:</strong> Onboard on a low rung of the ladder, with prompts that adapt to the user’s progress, and let trust build before you offer more power.</p>
+<p><strong>Transform:</strong> Build habits by celebrating small wins. Show what the AI did and the value it created, without taking credit for the user’s work.</p>
+<p><strong>Share:</strong> Make AI-generated output easy to share and attribute, so success travels through real people.</p>
+<p>Between each stage sit the Drift Zones, where customer confidence stalls. In AI products they tend to show up at two handoffs: the moment “it suggested” becomes “it did,” and the leap from “it worked in the demo” to “it works in my workflow.” Watch those first.</p>
 <h2>Trust-Focused Metrics</h2>
-<p>Success is measured through specific metrics:</p>
-<ul>
-<li><strong>Feature Adoption Rate:</strong> Tracks the percentage of users enabling AI suggestions (Target: &gt;60%).</li>
-<li><strong>User Retention:</strong> Measures the percentage of users returning after 30 days (Target: &gt;75%).</li>
-<li><strong>User Sentiment Trend (UST):</strong> Monitors real-time shifts in user sentiment via micro-surveys or behavioral signals, aiming for a consistent positive trend over 2 weeks.</li>
-</ul>
-<p>At every ORBITS step, the AI Golden Rule ensures AI respects user control, boosting ROI and loyalty.</p>
+<p>Success shows up in a few specific numbers. Feature adoption rate tells you how many eligible users turn the AI on. Retention at 30 and 90 days tells you whether they keep it on. Set your own baseline for each, then beat it.</p>
+<p>Agents call for a few more. Watch the override rate, which is how often users edit or reject what the AI produced. Zero is not the goal. A steady, healthy rate means people are still using their judgment. Watch the undo rate, because a spike means you’re overreaching. And watch whether users climb the ladder on their own. Someone who moves from reviewing drafts to approving actions without a nudge has told you, better than any survey, that you’ve earned their trust. Pair all of it with a sentiment trend from micro-surveys or behavioral signals, tracked over a couple of weeks.</p>
+<p>Before your next release, ask three questions. Can the user steer it? Can they understand it? Does it leave them closer to the people they work with? If any answer is no, you have homework before launch.</p>
 <blockquote>This article draws on principles from my book, <em>“The CX Curve: Rewiring Corporate DNA for Relentless Customer Focus”</em>.</blockquote>
 </div>
 </div>
