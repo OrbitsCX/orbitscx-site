@@ -3304,22 +3304,11 @@ dialog::backdrop {
 
 
 
-/* Featured foundational article */
-.article-featured-card {
-  position: relative;
-  background: radial-gradient(120% 120% at 100% 0%, rgba(191,132,62,.18), transparent 58%), linear-gradient(155deg, #3E1A13 0%, #1A110D 100%) !important;
-  border: 1px solid rgba(191,132,62,.34) !important;
-  color: #FFFDFC !important;
-  box-shadow: 0 18px 42px rgba(26,17,13,.16), inset 0 1px 0 rgba(255,255,255,.07);
-}
-.article-featured-card .meta { color: rgba(255,255,255,.58); }
-.article-featured-card .meta span { color: #DAB070; }
-.article-featured-card h3 { color: #FFF8EF !important; }
-.article-featured-card p { color: rgba(255,248,239,.76) !important; }
+/* Featured article card footer */
 .article-card-footer { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:auto; padding-top:18px; border-top:1px solid rgba(255,255,255,.14); color:rgba(255,248,239,.62); font-size:.72rem; line-height:1.4; }
 .article-card-footer span:last-child { color:#E5BD82; font-weight:700; white-space:nowrap; }
 .article-card-footer b { display:inline-block; margin-left:4px; transition:transform .25s var(--ease); }
-.article-featured-card:hover .article-card-footer b { transform:translateX(4px); }
+.card:hover .article-card-footer b { transform:translateX(4px); }
 .article-deck { color:var(--muted); font-family:var(--serif); font-size:1.12rem; line-height:1.5; margin:0 0 12px; max-width:54ch; }
 .article-reading-time { color:var(--muted); font-weight:500; }
 .article-foundation .article-opening { color:var(--ink-brown); font-size:1.08rem; line-height:1.8; }
@@ -6028,14 +6017,14 @@ body:not(.is-reading) #declaration { display: none; }
     <div class="insight-swipe-hint" aria-hidden="true"><span>Swipe to explore</span><span class="swipe-arrow">→</span></div>
     <div class="insight-scroller-wrap">
     <div class="insight-scroller" id="insight-scroller">
-      <article class="card featured article-featured-card" data-open="modal-without-customers" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Open article: Without Customers, There Is No Business">
+      <article class="card featured" data-open="modal-without-customers" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Open article: Without Customers, There Is No Business">
         <div class="meta"><span>Business &amp; AI</span><time datetime="2026-12-01">Dec 1, 2026</time></div>
         <h3>Without Customers, There Is No Business.</h3>
         <p>Technology is changing everything about how businesses operate. But amid the rush to adopt AI, one fundamental truth remains: the purpose of business has never changed. It is to create value for the people it serves.</p>
         <div class="article-card-footer"><span>Stephen McBride · 5 min read</span><span>Read article <b aria-hidden="true">→</b></span></div>
       </article>
 
-      <article class="card featured" data-open="modal-thriving-ai" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Open article: Thriving in the AI Age">
+      <article class="card" data-open="modal-thriving-ai" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Open article: Thriving in the AI Age">
         <div class="meta"><span>Leadership &amp; AI</span><time datetime="2026-10-14">Oct 14, 2026</time></div>
         <h3>Thriving in the AI Age</h3>
         <p>AI can speed everything up, including the loss of the judgment that keeps customer reality in view. Critical thinking is still the real advantage.</p>
