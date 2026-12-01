@@ -3312,30 +3312,6 @@ dialog::backdrop {
 .article-deck { color:var(--muted); font-family:var(--serif); font-size:1.12rem; line-height:1.5; margin:0 0 12px; max-width:54ch; }
 .article-reading-time { color:var(--muted); font-weight:500; }
 .article-foundation .article-opening { color:var(--ink-brown); font-size:1.08rem; line-height:1.8; }
-
-/* Featured customer-principle video in the article opening */
-.article-video-feature {
-  width: min(100%, 390px);
-  margin: 0 auto 30px;
-  padding: 8px;
-  border: 1px solid rgba(191,132,62,.24);
-  border-radius: 14px;
-  background: linear-gradient(145deg, #FFFDFC, #F3E9DB);
-  box-shadow: 0 16px 38px rgba(26,17,13,.12), inset 0 1px 0 rgba(255,255,255,.9);
-}
-.article-video-feature video {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 5;
-  object-fit: contain;
-  border-radius: 8px;
-  background: #1A110D;
-}
-@media (max-width:640px) {
-  .article-video-feature { width: min(100%, 340px); margin-bottom: 24px; padding: 6px; }
-}
-
 .article-foundation .article-question { margin:26px 0; padding:22px 26px; border:1px solid rgba(191,132,62,.3); border-left:4px solid var(--sandstone); border-radius:0 10px 10px 0; background:linear-gradient(135deg,#F5EBDD,#FBF7F0); color:var(--ink-brown); font:italic 1.28rem/1.5 var(--serif); }
 .article-foundation .three-laws { max-width:760px; margin:42px 0 38px; padding:clamp(22px,4vw,38px); border:1px solid rgba(218,176,112,.28); border-radius:14px; color:#FFF8EF; background:radial-gradient(110% 90% at 100% 0%,rgba(191,132,62,.2),transparent 58%),linear-gradient(155deg,#3E1A13 0%,#1A110D 100%); box-shadow:0 18px 42px rgba(26,17,13,.14),inset 0 1px 0 rgba(255,255,255,.06); }
 .three-laws-head { margin-bottom:22px; }
@@ -6213,12 +6189,6 @@ body:not(.is-reading) #declaration { display: none; }
 <h2 class="dlg-title" id="t-without-customers">Without Customers, There Is No Business.</h2>
 <p class="article-deck">The timeless principles of business and the role of technology</p>
 <div class="byline">By Stephen McBride <span class="article-reading-time">· 5 min read</span></div>
-<figure class="article-video-feature">
-  <video controls loop muted playsinline preload="metadata" aria-label="Orbits CX video: Without customers, there is no business">
-    <source src="/assets/orbits-cx-without-customers.mp4" type="video/mp4">
-    Your browser does not support the video element.
-  </video>
-</figure>
 <div class="article-body article-foundation">
 <p class="article-opening">AI is advancing at extraordinary speed. New tools, agents, assistants, and autonomous systems seem to appear every week. Businesses are racing to understand what is possible and how quickly they need to move.</p>
 <p>There is enormous potential. But amid the swirl of technology, one question should come first:</p>
@@ -6692,9 +6662,6 @@ body:not(.is-reading) #declaration { display: none; }
     var close = dlg.querySelector('.dialog-close');
     if (close) close.addEventListener('click', function(){ dlg.close(); });
     dlg.addEventListener('click', function(e){ if (e.target === dlg) dlg.close(); });
-    dlg.addEventListener('close', function(){
-      dlg.querySelectorAll('video').forEach(function(video){ video.pause(); });
-    });
   });
   document.addEventListener('keydown', function(e){
     if (e.key === 'Escape') document.querySelectorAll('dialog[open]').forEach(function(d){ d.close(); });
