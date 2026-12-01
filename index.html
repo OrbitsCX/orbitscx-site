@@ -6214,7 +6214,7 @@ body:not(.is-reading) #declaration { display: none; }
 <p class="article-deck">The timeless principles of business and the role of technology</p>
 <div class="byline">By Stephen McBride <span class="article-reading-time">· 5 min read</span></div>
 <figure class="article-video-feature">
-  <video controls loop muted playsinline preload="metadata" aria-label="Orbits CX video: Without customers, there is no business">
+  <video controls autoplay loop muted playsinline preload="auto" aria-label="Orbits CX video: Without customers, there is no business">
     <source src="orbits-cx-without-customers.mp4" type="video/mp4">
     Your browser does not support the video element.
   </video>
@@ -6677,10 +6677,21 @@ body:not(.is-reading) #declaration { display: none; }
   }, { passive: true });
 
   // Dialogs
+  function playDialogVideos(dlg) {
+    if (!dlg) return;
+    dlg.querySelectorAll('video').forEach(function(video){
+      try { video.muted = true; } catch (e) {}
+      var p = video.play();
+      if (p && p.catch) p.catch(function(){});
+    });
+  }
   document.querySelectorAll('[data-open]').forEach(function(btn){
     btn.addEventListener('click', function(){
       var dlg = document.getElementById(btn.dataset.open);
-      if (dlg) dlg.showModal();
+      if (dlg) {
+        dlg.showModal();
+        playDialogVideos(dlg);
+      }
     });
   });
   document.querySelectorAll('.card[data-open]').forEach(function(card){
@@ -6693,7 +6704,10 @@ body:not(.is-reading) #declaration { display: none; }
     if (close) close.addEventListener('click', function(){ dlg.close(); });
     dlg.addEventListener('click', function(e){ if (e.target === dlg) dlg.close(); });
     dlg.addEventListener('close', function(){
-      dlg.querySelectorAll('video').forEach(function(video){ video.pause(); });
+      dlg.querySelectorAll('video').forEach(function(video){
+        video.pause();
+        try { video.currentTime = 0; } catch (e) {}
+      });
     });
   });
   document.addEventListener('keydown', function(e){
@@ -7599,6 +7613,11 @@ body:not(.is-reading) #declaration { display: none; }
     if (!dlg || dlg.open) return;
     // Open the modal first so the solid backdrop hides any subsequent background scroll.
     dlg.showModal();
+    dlg.querySelectorAll('video').forEach(function(video){
+      try { video.muted = true; } catch (e) {}
+      var p = video.play();
+      if (p && p.catch) p.catch(function(){});
+    });
     var behind = document.getElementById(hit[1]);
     if (behind) {
       var pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
