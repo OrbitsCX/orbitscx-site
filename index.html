@@ -3303,6 +3303,49 @@ dialog::backdrop {
 
 
 
+
+/* Featured foundational article */
+.article-featured-card {
+  position: relative;
+  background: radial-gradient(120% 120% at 100% 0%, rgba(191,132,62,.18), transparent 58%), linear-gradient(155deg, #3E1A13 0%, #1A110D 100%) !important;
+  border: 1px solid rgba(191,132,62,.34) !important;
+  color: #FFFDFC !important;
+  box-shadow: 0 18px 42px rgba(26,17,13,.16), inset 0 1px 0 rgba(255,255,255,.07);
+}
+.article-featured-card .meta { color: rgba(255,255,255,.58); }
+.article-featured-card .meta span { color: #DAB070; }
+.article-featured-card h3 { color: #FFF8EF !important; }
+.article-featured-card p { color: rgba(255,248,239,.76) !important; }
+.article-card-footer { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:auto; padding-top:18px; border-top:1px solid rgba(255,255,255,.14); color:rgba(255,248,239,.62); font-size:.72rem; line-height:1.4; }
+.article-card-footer span:last-child { color:#E5BD82; font-weight:700; white-space:nowrap; }
+.article-card-footer b { display:inline-block; margin-left:4px; transition:transform .25s var(--ease); }
+.article-featured-card:hover .article-card-footer b { transform:translateX(4px); }
+.article-deck { color:var(--muted); font-family:var(--serif); font-size:1.12rem; line-height:1.5; margin:0 0 12px; max-width:54ch; }
+.article-reading-time { color:var(--muted); font-weight:500; }
+.article-foundation .article-opening { color:var(--ink-brown); font-size:1.08rem; line-height:1.8; }
+.article-foundation .article-question { margin:26px 0; padding:22px 26px; border:1px solid rgba(191,132,62,.3); border-left:4px solid var(--sandstone); border-radius:0 10px 10px 0; background:linear-gradient(135deg,#F5EBDD,#FBF7F0); color:var(--ink-brown); font:italic 1.28rem/1.5 var(--serif); }
+.article-foundation .three-laws { max-width:760px; margin:42px 0 38px; padding:clamp(22px,4vw,38px); border:1px solid rgba(218,176,112,.28); border-radius:14px; color:#FFF8EF; background:radial-gradient(110% 90% at 100% 0%,rgba(191,132,62,.2),transparent 58%),linear-gradient(155deg,#3E1A13 0%,#1A110D 100%); box-shadow:0 18px 42px rgba(26,17,13,.14),inset 0 1px 0 rgba(255,255,255,.06); }
+.three-laws-head { margin-bottom:22px; }
+.three-laws-kicker { display:block; margin-bottom:10px; color:#DAB070; font:700 .68rem/1.4 var(--sans); letter-spacing:.16em; text-transform:uppercase; }
+.article-foundation .three-laws-head h2 { margin:0 0 8px; color:#FFF8EF; font-size:clamp(1.8rem,4vw,2.45rem); }
+.article-foundation .three-laws-head p { margin:0; color:rgba(255,248,239,.7); font-size:.94rem; }
+.three-law { display:grid; grid-template-columns:54px minmax(0,1fr); gap:16px; padding:21px 0; border-top:1px solid rgba(255,255,255,.15); }
+.three-law-number { color:#DAB070; font:400 2.25rem/1 var(--serif); letter-spacing:-.04em; }
+.article-foundation .three-law h3 { margin:0 0 9px; color:#FFF8EF; font:400 clamp(1.4rem,2.6vw,1.75rem)/1.18 var(--serif); letter-spacing:-.028em; }
+.article-foundation .three-law h3::first-letter { color:#F2C142; }
+.article-foundation .three-law p { margin:0; color:rgba(255,248,239,.73); font-size:.9rem; line-height:1.65; }
+.three-laws-close { margin-top:8px; padding-top:20px; border-top:1px solid rgba(255,255,255,.2); color:#E8D3B5; font:italic 1.08rem/1.5 var(--serif); }
+.article-foundation .physics-quote,.article-foundation .article-closing-quote { border:0; border-left:4px solid var(--sandstone); border-radius:0 8px 8px 0; background:#F1E7D8; color:var(--ink-brown); padding:20px 24px; font:italic 1.18rem/1.55 var(--serif); }
+.article-foundation .article-final-line { margin-top:12px; color:var(--terracotta); font:700 1.45rem/1.35 var(--serif); }
+@media (max-width:640px) {
+  .article-card-footer { align-items:flex-start; flex-direction:column; gap:8px; }
+  .three-law { grid-template-columns:40px minmax(0,1fr); gap:12px; padding:18px 0; }
+  .three-law-number { font-size:1.9rem; }
+  .article-foundation .three-law h3 { font-size:1.35rem; }
+  .article-foundation .three-laws { margin:32px -2px; border-radius:11px; }
+  .article-foundation .three-laws-close { font-size:1rem; }
+}
+
 /* The Declaration: hero ignition button + cinematic opening + full reading */
 .hero-ignite {
   display: inline-flex;
@@ -5097,6 +5140,37 @@ body:not(.is-reading) #declaration { display: none; }
 @media (prefers-reduced-motion: reduce) { .nav-sub, .nav-caret svg { transition: none !important; } }
 </style>
 <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+
+<style>
+/* Keep the Three Laws headings crisp and readable on their dark panel.
+   This intentionally overrides the site's animated heading treatment. */
+.article-foundation .three-laws .three-laws-head h2,
+.article-foundation .three-laws .three-laws-head h2:hover,
+.article-foundation .three-laws .three-laws-head h2:focus {
+  display: block !important;
+  color: #FFF8EF !important;
+  -webkit-text-fill-color: #FFF8EF !important;
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .42) !important;
+  transform: none !important;
+  padding-block: 0 !important;
+  margin: 0 0 8px !important;
+}
+.article-foundation .three-laws .three-law h3,
+.article-foundation .three-laws .three-law h3:hover {
+  color: #FFF8EF;
+  -webkit-text-fill-color: #FFF8EF;
+  background: none;
+  background-image: none;
+  transform: none;
+}
+</style>
+
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
@@ -5268,7 +5342,7 @@ body:not(.is-reading) #declaration { display: none; }
         <li><b>Friction</b><span>Energy lost before it reaches the customer.</span></li>
         <li><b>Leverage</b><span>Output rising faster than the mass behind it.</span></li>
       </ul>
-      <div class="dc-byline">By Stephen McBride · 12 min read</div>
+      <div class="dc-byline">By Stephen McBride · 5 min read</div>
     </div>
   </div>
 
@@ -5954,6 +6028,13 @@ body:not(.is-reading) #declaration { display: none; }
     <div class="insight-swipe-hint" aria-hidden="true"><span>Swipe to explore</span><span class="swipe-arrow">→</span></div>
     <div class="insight-scroller-wrap">
     <div class="insight-scroller" id="insight-scroller">
+      <article class="card featured article-featured-card" data-open="modal-without-customers" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Open article: Without Customers, There Is No Business">
+        <div class="meta"><span>Business &amp; AI</span><time datetime="2026-12-01">Dec 1, 2026</time></div>
+        <h3>Without Customers, There Is No Business.</h3>
+        <p>Technology is changing everything about how businesses operate. But amid the rush to adopt AI, one fundamental truth remains: the purpose of business has never changed. It is to create value for the people it serves.</p>
+        <div class="article-card-footer"><span>Stephen McBride · 5 min read</span><span>Read article <b aria-hidden="true">→</b></span></div>
+      </article>
+
       <article class="card featured" data-open="modal-thriving-ai" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Open article: Thriving in the AI Age">
         <div class="meta"><span>Leadership &amp; AI</span><time datetime="2026-10-14">Oct 14, 2026</time></div>
         <h3>Thriving in the AI Age</h3>
@@ -6111,6 +6192,69 @@ body:not(.is-reading) #declaration { display: none; }
 </div>
 </div>
 </dialog>
+
+<dialog aria-labelledby="t-without-customers" id="modal-without-customers">
+<div class="dialog-inner article-dialog">
+<button aria-label="Close article" class="dialog-close" type="button">×</button>
+<div class="meta"><span>Business &amp; AI</span><time datetime="2026-12-01">December 1, 2026</time></div>
+<h2 class="dlg-title" id="t-without-customers">Without Customers, There Is No Business.</h2>
+<p class="article-deck">The timeless principles of business and the role of technology</p>
+<div class="byline">By Stephen McBride <span class="article-reading-time">· 5 min read</span></div>
+<div class="article-body article-foundation">
+<p class="article-opening">AI is advancing at extraordinary speed. New tools, agents, assistants, and autonomous systems seem to appear every week. Businesses are racing to understand what is possible and how quickly they need to move.</p>
+<p>There is enormous potential. But amid the swirl of technology, one question should come first:</p>
+<blockquote class="article-question">Are we using technology to build better businesses, or simply building businesses around technology?</blockquote>
+<p>The answer begins with a principle that has never changed:</p>
+<blockquote class="article-closing-quote"><strong>Without customers, there is no business.</strong></blockquote>
+<p>Businesses exist to create value for the people they serve. Revenue, growth, and profitability are essential, but sustainable business value comes from giving customers a reason to choose us, stay with us, and continue finding value in what we provide. Technology may change how we operate. It does not change why a business exists.</p>
+
+<h2>Three Laws for the Age of AI</h2>
+<p>AI should not be adopted simply because it is new, powerful, or available. Its purpose must be clear. These three laws offer a straightforward test for every meaningful AI investment.</p>
+<section class="three-laws" aria-labelledby="three-laws-title">
+  <div class="three-laws-head">
+    <span class="three-laws-kicker">A framework for responsible innovation</span>
+    <h2 id="three-laws-title">The Three Laws of AI</h2>
+    <p>Three principles that should guide every meaningful investment in artificial intelligence.</p>
+  </div>
+  <div class="three-law"><span class="three-law-number">01</span><div><h3>Make the Customer's Life Better.</h3><p>Help people accomplish something that matters. Make something easier, solve a problem, improve an outcome, or help customers realize more value.</p></div></div>
+  <div class="three-law"><span class="three-law-number">02</span><div><h3>Create Sustainable Business Value.</h3><p>Build lasting business results through meaningful customer value. Efficiency matters, but it is not the ultimate measure of success.</p></div></div>
+  <div class="three-law"><span class="three-law-number">03</span><div><h3>Earn and Strengthen Customer Trust.</h3><p>Use AI responsibly. Respect privacy, provide transparency and customer control, and keep people accountable.</p></div></div>
+  <div class="three-laws-close">Serve the customer. Create sustainable business value. Earn and strengthen trust.</div>
+</section>
+
+<h2>Be Helpful, Not Intrusive</h2>
+<p>AI can recognize patterns, anticipate needs, and personalize interactions. Used thoughtfully, it can help a customer find the right answer, avoid a problem, or get more from a product. Used carelessly, it can feel invasive.</p>
+<p>There is a fine line between making someone feel understood and making them feel watched. Information shared for one purpose should not automatically be treated as permission for another. A recommendation should feel relevant, not unsettling. Customers should have meaningful choices, be able to correct mistakes, and reach a person when the situation calls for it.</p>
+<blockquote><strong>The goal is to make customers feel understood, not observed.</strong></blockquote>
+<p>A useful test is simple: if customers knew how the system reached its recommendation or used their information, would they welcome it? If the answer is uncertain, pause and reconsider.</p>
+
+<h2>The Sale Is Where Value Begins</h2>
+<p>A purchase is a decision, not proof that value has been realized. The real test comes afterward, when the customer puts the product or service to work.</p>
+<p>In the <strong>Transform phase</strong> of the ORBITS model, expectations meet reality. Does the product deliver? Can the customer get started, use it successfully, solve problems, and accomplish what they set out to do? This is where technology can shine: guiding onboarding, anticipating support needs, resolving issues, improving reliability, and helping customers realize more value. It can also create new friction when automation gets in the way.</p>
+<p>A business can win the transaction and still lose the customer. The relationship grows when customers make progress, gain confidence, and continue to see value. That forward movement is what I call <strong>customer momentum</strong>. It cannot be commanded. Customers decide whether they are moving forward. The business can influence that momentum by removing obstacles and consistently delivering what matters.</p>
+
+<h2>AI Must Serve the Business, Not Become the Business</h2>
+<p>AI does not have to interact directly with a customer to improve the customer's life. It might help a manufacturer detect defects earlier, improve product consistency, or prevent a service disruption. The customer may never see the technology. They simply receive a better product or experience.</p>
+<p>The question is not whether AI is visible. It is whether its use creates meaningful value. Automating a process, reducing cost, or increasing output can be worthwhile. But activity and adoption are not proof of success. Leaders should ask what has actually improved for customers and whether those improvements contribute to sustainable business results.</p>
+
+<h2>Putting the Principles Into Practice</h2>
+<p>The CX Curve and ORBITS model provide a way to examine the customer's journey, understand where value is created or lost, and identify where progress breaks down. ORBITS follows six stages: Obstacle, Research, Benchmark, Invest, Transform, and Share. Along the way, <strong>Drift Zones</strong> can emerge: confusing information, difficult handoffs, frustrating processes, or a product that fails to deliver its expected value.</p>
+<p>AI can help reveal patterns and address these problems. It can also create new Drift Zones when poorly designed automation adds another obstacle. The answer is not to put technology everywhere. It is to understand what customers need and choose the right combination of technology, people, and process to help them move forward.</p>
+<p>This connects to what I call the <strong>Physics of Business</strong>. A company has resources, people, products, capabilities, and intellectual property. These create potential, or Mass. But potential alone does not create forward movement.</p>
+<blockquote class="physics-quote"><strong>Mass creates potential. Velocity puts it in motion. Leverage makes it compound. Alignment gives it direction.</strong></blockquote>
+<p>A business can build its Mass through investment and capability. Customer Velocity is different. Customers determine whether the value is real and whether they continue moving forward. The business cannot control that decision. It can align itself around the customer and earn the momentum that follows.</p>
+
+<h2>The Principle That Endures</h2>
+<p>We cannot know what technology will look like 100 years from now. But people will still have needs, problems to solve, goals to accomplish, and expectations about the businesses they choose.</p>
+<blockquote class="article-closing-quote"><strong>Technology will change. The purpose of business will not.</strong></blockquote>
+<p>As leaders consider what to build and where to invest, three questions should guide the decisions:</p>
+<ul><li>Will this make life or work better for the customers we serve?</li><li>Will it create sustainable business value through customer value?</li><li>Will it earn and strengthen customer trust?</li></ul>
+<p>Technology changes what is possible. The customer defines what matters.</p>
+<p class="article-final-line">Without customers, there is no business.</p>
+</div>
+</div>
+</dialog>
+
 <dialog aria-labelledby="t-golden" id="modal-ai-golden-rule">
 <div class="dialog-inner">
 <button aria-label="Close article" class="dialog-close" type="button">×</button>
@@ -7405,6 +7549,7 @@ body:not(.is-reading) #declaration { display: none; }
    Opening a popup updates the address bar, closing it returns to the section behind it, and back/forward work. */
 (function(){
   var LINKS = {
+    'without-customers-there-is-no-business': ['modal-without-customers', 'insights'],
     'thriving-in-the-ai-age': ['modal-thriving-ai', 'insights'],
     'greased-pig-theory-of-innovation': ['modal-greased-pig', 'insights'],
     'ai-golden-rule': ['modal-ai-golden-rule', 'insights'],
