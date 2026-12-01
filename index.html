@@ -4,6 +4,33 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* Hide the page immediately on deep-linked article/workbook URLs so the homepage never flashes. */
+(function () {
+  var slugs = {
+    'without-customers-there-is-no-business': 1,
+    'thriving-in-the-ai-age': 1,
+    'greased-pig-theory-of-innovation': 1,
+    'ai-golden-rule': 1,
+    'eliza-effect': 1,
+    'ai-gold-rush': 1,
+    'workbook': 1
+  };
+  var h = '';
+  try { h = decodeURIComponent((location.hash || '').slice(1)); } catch (e) { h = (location.hash || '').slice(1); }
+  if (slugs[h]) {
+    document.documentElement.classList.add('deep-modal');
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  }
+})();
+</script>
+<style>
+/* Opaque cover until the article dialog is open — matches dialog backdrop tone */
+html.deep-modal { background: #100A08; }
+html.deep-modal body { visibility: hidden; }
+html.deep-modal dialog[open],
+html.deep-modal dialog[open] * { visibility: visible; }
+</style>
 <meta name="theme-color" content="#E8D8BA">
 <title>Orbits CX</title>
 <meta name="description" content="Every business wants more momentum. Orbits CX OS works with leadership teams to find and remove Drift Zones, measure friction, and sustain momentum.">
@@ -7613,6 +7640,7 @@ body:not(.is-reading) #declaration { display: none; }
     if (!dlg || dlg.open) return;
     // Open the modal first so the solid backdrop hides any subsequent background scroll.
     dlg.showModal();
+    document.documentElement.classList.remove('deep-modal');
     dlg.querySelectorAll('video').forEach(function(video){
       try { video.muted = true; } catch (e) {}
       var p = video.play();
@@ -7636,11 +7664,18 @@ body:not(.is-reading) #declaration { display: none; }
     });
   });
   window.addEventListener('hashchange', show);
+  function bootDeepLink() {
+    show();
+    // If we never opened a modal (bad hash, missing dialog), restore the page
+    if (document.documentElement.classList.contains('deep-modal') && !document.querySelector('dialog[open]')) {
+      document.documentElement.classList.remove('deep-modal');
+    }
+  }
   // Run as soon as the DOM is ready so the modal appears before images/fonts finish loading.
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', show);
+    document.addEventListener('DOMContentLoaded', bootDeepLink);
   } else {
-    show();
+    bootDeepLink();
   }
 })();
 </script>
