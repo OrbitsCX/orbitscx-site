@@ -6517,7 +6517,7 @@ header nav.ime-nav .nv-phone:focus-visible{
 <span class="roi-tag" id="roiTag">Example numbers</span>
 <p aria-live="polite" class="roi-lead" id="roiLead">–</p>
 <div class="roi-badge" id="o-badge">Working model</div>
-<div class="big"><span id="o-pay">–</span><small id="o-pay-lbl">simple payback</small></div>
+<div class="big"><span id="o-pay">–</span><small>simple payback</small></div>
 <p class="roi-summary" id="o-summary"></p>
 <div class="roi-actions roi-actions-hero">
 <span class="roi-cta-kicker">Your deliverable</span>
@@ -7353,7 +7353,7 @@ function table(r){
 }
 function payLabel(pay,N){
   if(pay===null) return "Over "+N+" yrs";
-  if(pay<=0) return "Awaiting inputs";
+  if(pay<=0) return "Immediate";
   if(pay<1){var mo=Math.max(1,Math.round(pay*12));return mo+(mo===1?" month":" months")}
   // Months up to 3 years so scenario comparisons share a unit
   if(pay<3){var mo2=Math.round(pay*12);return mo2+(mo2===1?" month":" months")}
@@ -7392,7 +7392,6 @@ function update(){
   var r=calc();
   window.__roiLast=r;
   $("o-pay").textContent=payLabel(r.pay,r.N);
-  if(window.roiMarkExample) window.roiMarkExample();
   $("o-npv").textContent=money(r.npv);
   $("o-irr").textContent=r.irr===null?"n/a":(r.irr*100).toFixed(1)+"%";
   $("o-run").textContent=money(r.run);
@@ -7415,8 +7414,7 @@ function update(){
   var badge=$("o-badge"), sum=$("o-summary");
   if(badge){
     badge.className="roi-badge";
-    if(r.initial<=0){badge.textContent="Awaiting inputs"}
-    else if(r.pay!==null&&r.pay<=1.75){badge.textContent="Fast capital recovery";badge.classList.add("fast")}
+    if(r.pay!==null&&r.pay<=1.75){badge.textContent="Fast capital recovery";badge.classList.add("fast")}
     else if(r.pay!==null&&r.pay<=3){badge.textContent="Steady capital recovery";badge.classList.add("mid")}
     else if(r.pay!==null){badge.textContent="Longer-horizon recovery";badge.classList.add("long")}
     else{badge.textContent="Outside this analysis window";badge.classList.add("slow")}
@@ -7424,9 +7422,7 @@ function update(){
   if(sum){
     var taxPhrase=r.useTax?" after tax":"";
     var lagNote=r.lagM>0?" Benefits are modeled to begin after a "+r.lagM+"-month install/start-up lag.":"";
-    if(r.initial<=0){
-      sum.textContent="Enter a project cost to see how long the investment takes to pay back.";
-    }else if(r.pay===null){
+    if(r.pay===null){
       sum.textContent="With these assumptions the project doesn’t pay back from operating cash flow within "+r.N+" years"+taxPhrase+"."+(r.residual>0&&r.npv>=0?" Residual value at the end of the period brings the overall result positive.":"")+" That doesn’t mean automation is wrong — the scope, volume, or timing may not be right yet. We’re happy to look at it with you."+lagNote;
     }else{
       var pl=payLabel(r.pay,r.N);
@@ -7501,14 +7497,8 @@ if(resetBtn){
   resetBtn.addEventListener("click",function(){
     if(!window.confirm("Clear all calculator variables, selections, and project notes? This cannot be undone.")) return;
     var fields=document.querySelectorAll("#roi .roi-in input:not([type=button]):not([type=submit]):not([type=reset]), #roi .roi-in select, #roi .roi-in textarea");
-    // Planning assumptions go back to their defaults; a blank would read as zero (1 hour, 1 day) and understate savings.
-    var keepDefault=["hps","days","realize","uptime","ramp","esc","supp","disc","yrs","lag","taxrate","dep"];
     fields.forEach(function(el){
-      if(keepDefault.indexOf(el.id)>-1){
-        if(el.tagName==="SELECT") Array.prototype.forEach.call(el.options,function(o){o.selected=o.defaultSelected;});
-        else el.value=el.defaultValue;
-      }
-      else if(el.type==="checkbox"||el.type==="radio") el.checked=false;
+      if(el.type==="checkbox"||el.type==="radio") el.checked=false;
       else if(el.tagName==="SELECT") el.selectedIndex=0;
       else el.value="";
     });
@@ -7650,7 +7640,6 @@ function printReport(){
   var w=window.open("","_blank");
   if(!w){alert("Your browser blocked the report. Allow pop-ups for this page, then try again.");return;}
   var taxOn=!!r.useTax, tag=taxOn?"After-tax view":"Pre-tax view";
-  var isExample=!!(window.roiIsEdited&&!window.roiIsEdited()&&r.initial>0);
   var logoEl=document.querySelector('header img[alt="IME Automation"]');
   var logo=logoEl?logoEl.src:"";
   var chartSvg=$("chart")?$("chart").outerHTML:"";
@@ -7857,13 +7846,13 @@ function printReport(){
     whyLine='<p class="why"><strong>Why this project:</strong> '+escHTML(problemTxt.length>220?problemTxt.slice(0,217)+"…":problemTxt)+'</p>';
   }
   var cashCaption='<p class="cash-cap"><strong>Timing.</strong> Benefits begin after a '+escHTML(String(r.lagM))+'-month install/start-up lag. Ramp applies to the first 12 operating months, then full run rate. Simple payback excludes residual value. Annual flows are shown by calendar year.</p>';
-  var stamp='Generated from the IME ROI planner · '+escHTML(dateTxt)+' · '+escHTML(tag)+' · '+r.N+'-year horizon'+(isExample?' · Example numbers':'');
+  var stamp='Generated from the IME ROI planner · '+escHTML(dateTxt)+' · '+escHTML(tag)+' · '+r.N+'-year horizon';
   var doc='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escHTML(title)+' — ROI Planning Report | IME Automation</title><style>'+css+'</style></head><body>'+
   '<div class="bar"><span>Report preview · '+escHTML(stamp)+'</span><div class="bar-actions"><button type="button" class="ghost" onclick="try{window.close()}catch(e){};setTimeout(function(){try{if(!window.closed){if(window.history.length>1)history.back();else if(window.opener)window.opener.focus()}}catch(e){}},120)">Close</button><button type="button" onclick="window.print()">Print or save as PDF</button></div></div>'+
   '<div class="sheet">'+
   '<header><div class="cover-top">'+(logo?'<img alt="IME Automation" src="'+logo+'">':'<b>IME Automation</b>')+'<span>ROI Planning Report</span></div>'+
   '<div class="rule"></div><h1>'+escHTML(title)+'</h1>'+(company?'<p class="co">'+escHTML(company)+'</p>':'')+
-  '<div class="meta">'+(prepared?'<div>Prepared by<b>'+escHTML(prepared)+'</b></div>':'')+'<div>Date<b>'+escHTML(dateTxt)+'</b></div><div>Basis<b>'+tag+' · '+r.N+' years</b></div>'+(isExample?'<div>Inputs<b>Example numbers, not yet customized</b></div>':'')+'</div>'+
+  '<div class="meta">'+(prepared?'<div>Prepared by<b>'+escHTML(prepared)+'</b></div>':'')+'<div>Date<b>'+escHTML(dateTxt)+'</b></div><div>Basis<b>'+tag+' · '+r.N+' years</b></div></div>'+
   coverStrip+whyLine+delayTeaser+'</header>'+
   '<section class="sec"><h2>Executive summary</h2><div class="exec">'+execSummaryHtml(r,cons,band,taxOn)+'</div></section>'+
   '<section class="sec"><h2>Financial overview</h2><div class="metrics">'+primary+'</div><div class="metrics two">'+secondary+'</div>'+
@@ -11017,13 +11006,10 @@ var CORE=['capex','ops','shifts','rate'],touched={},anyEdit=false,sliders=[];
 function paint(){
  var n=Object.keys(touched).length,b=$('roiBanner'),t=$('roiBannerText'),g=$('roiTag'),p=$('roiProgress');
  if(p){if(!anyEdit){p.hidden=true;p.textContent='0 of 4';}else{p.hidden=false;p.textContent=n+' of 4';p.dataset.complete=n===4?'1':'0';}}
- window.roiMarkExample();
  if(!anyEdit){b.dataset.state='example';t.innerHTML='<strong>Showing example numbers.</strong> Edit the four answers below, or clear all fields to start fresh.';g.textContent='Example numbers';}
  else if(n<4){b.dataset.state='example';t.innerHTML='<strong>Your numbers in progress.</strong> Finish the four questions to lock the estimate to your inputs.';g.textContent='Partly your numbers';}
  else{b.dataset.state='yours';t.innerHTML='<strong>Based on your answers.</strong> Optional sections below refine the full business case.';g.textContent='Your numbers';}
 }
-window.roiMarkExample=function(){var l=$('o-pay-lbl'),r=window.__roiLast;if(!l)return;
- l.textContent=(!anyEdit&&r&&r.initial>0)?'simple payback · example':'simple payback';};
 function mark(id){touched[id]=1;anyEdit=true;var e=$(id),l=e&&e.closest('label');if(l)l.classList.add('done');paint();}
 root.addEventListener('input',function(e){if(!e.isTrusted)return;var t=e.target;if(t.classList.contains('roi-slider'))return;anyEdit=true;if(CORE.indexOf(t.id)>-1)mark(t.id);else paint();});
 root.addEventListener('change',function(e){if(!e.isTrusted)return;var t=e.target;anyEdit=true;if(CORE.indexOf(t.id)>-1)mark(t.id);else paint();});
@@ -11959,6 +11945,3 @@ header svg.tb-logo [stroke="#fff"],header svg.tb-logo [stroke="#FFF"],header svg
 #roi input::placeholder{color:#9aa3ad !important;font-weight:400}
 #roi input:focus,#roi select:focus{border-color:#476a95 !important;box-shadow:0 0 0 3px rgba(71,106,149,.14) !important}
 </style>
-<!-- v605: ROI simple payback shows "Awaiting inputs" (not "Immediate") when no project cost is entered, e.g. after Clear all fields. Built from v604. -->
-<!-- v606: ROI result tile reads "simple payback · example" while the example numbers are showing; the business case report lists "Inputs: Example numbers" in its header and preview bar until the visitor changes an input. Built from v605. -->
-<!-- v607: ROI "Clear all fields" keeps the planning assumptions (hours per shift, days per year, savings kept, uptime, ramp-up, wage increase, support, discount rate, years, start lag, tax rate, depreciation) at their defaults, so the four answers produce correct labor savings after a clear. Built from v606. -->
