@@ -5793,6 +5793,59 @@ ul.trust{display:none!important}
 </style>
 <!-- v610: Align both ROI introduction columns at the text top; preserve the ROM note divider and responsive stacking. -->
 
+
+<style id="v611-roi-sample-data-clarity">
+/* Make the prefilled demonstration data unmistakable, using the site's warm IME accent. */
+#roi .roi-banner[data-state="example"]{
+  display:flex;
+  align-items:center;
+  gap:12px 18px;
+  padding:15px 17px;
+  border-left:4px solid #9d6048;
+  background:linear-gradient(105deg,#f5eee9 0%,#faf7f4 72%,#f7f4f0 100%);
+  color:#62574f;
+}
+#roi #roiBannerText{
+  display:grid;
+  gap:4px;
+  min-width:0;
+}
+#roi .roi-sample-label{
+  display:inline-flex;
+  align-items:center;
+  width:max-content;
+  max-width:100%;
+  margin:0 0 2px;
+  padding:4px 8px;
+  border:1px solid rgba(157,96,72,.34);
+  border-radius:2px;
+  background:rgba(157,96,72,.09);
+  color:#89513d;
+  font:800 10px/1.25 Archivo,Arial,sans-serif;
+  letter-spacing:.13em;
+}
+#roi .roi-banner[data-state="example"] #roiBannerText > strong{
+  color:#231f20;
+  font:800 15px/1.35 Archivo,Arial,sans-serif;
+}
+#roi .roi-banner-detail{
+  display:block;
+  color:#625b56;
+  font-size:14px;
+  line-height:1.45;
+}
+#roi .roi-tag{
+  border-left:3px solid #9d6048;
+  background:#f5eee9;
+  color:#89513d;
+}
+@media(max-width:600px){
+  #roi .roi-banner[data-state="example"]{align-items:flex-start;padding:13px 12px}
+  #roi .roi-sample-label{font-size:9px;letter-spacing:.1em}
+}
+</style>
+<!-- v611: Clearly label all prefilled ROI values and calculated outputs as illustrative sample data, not visitor project data. -->
+
 </head>
 <body>
 <a class="skip-link" href="#top">Skip to content</a>
@@ -6482,7 +6535,7 @@ header nav.ime-nav .nv-phone:focus-visible{
 <div class="roi">
 <div class="roi-in">
 <div class="roi-reset-row"><button aria-label="Clear all ROI calculator fields" class="roi-reset" id="roiReset" type="button">Clear all fields</button><button aria-label="Restore the original ROI planning values" class="roi-reset" id="roiRestore" type="button">Restore defaults</button></div>
-<div class="roi-banner" data-state="example" id="roiBanner"><span id="roiBannerText"><strong>Showing example numbers.</strong> Edit the four answers below, or clear all fields to start fresh.</span><span class="roi-progress" hidden="" id="roiProgress">0 of 4</span></div>
+<div class="roi-banner" data-state="example" id="roiBanner"><span id="roiBannerText"><span class="roi-sample-label">ILLUSTRATIVE EXAMPLE · NOT YOUR PROJECT DATA</span><strong>These are sample numbers—not your project’s numbers.</strong><span class="roi-banner-detail">The inputs and results are prefilled to demonstrate how the calculator works. Replace them with your own project assumptions to build your estimate.</span></span><span class="roi-progress" hidden="" id="roiProgress">0 of 4</span></div>
 <fieldset class="roi-quick"><legend>Four answers → live payback</legend>
 <label class="roi-core" data-q="1"><span class="roi-q-meta"><span aria-hidden="true" class="roi-qnum">1</span><span class="roi-qtitle">What is the project cost?</span></span><span class="roi-qhelp">Use your formal IME quote when available. Before that, enter a ROM estimate or preliminary planning figure.</span><span class="u"><i>$</i><input autocomplete="off" data-money="" id="capex" inputmode="numeric" type="text" value="850,000"/></span></label>
 <div class="two">
@@ -6547,7 +6600,7 @@ header nav.ime-nav .nv-phone:focus-visible{
 </div>
 <div aria-live="polite" class="roi-out">
 <div class="roi-report">
-<span class="roi-tag" id="roiTag">Example numbers</span>
+<span class="roi-tag" id="roiTag">Sample scenario · illustrative results</span>
 <p aria-live="polite" class="roi-lead" id="roiLead">–</p>
 <div class="roi-badge" id="o-badge">Working model</div>
 <div class="big"><span id="o-pay">–</span><small id="o-pay-lbl">simple payback</small></div>
@@ -11082,9 +11135,9 @@ function paint(){
  var n=Object.keys(touched).length,b=$('roiBanner'),t=$('roiBannerText'),g=$('roiTag'),p=$('roiProgress');
  if(p){if(!anyEdit){p.hidden=true;p.textContent='0 of 4';}else{p.hidden=false;p.textContent=n+' of 4';p.dataset.complete=n===4?'1':'0';}}
  window.roiMarkExample();
- if(!anyEdit){b.dataset.state='example';t.innerHTML='<strong>Showing example numbers.</strong> Edit the four answers below, or clear all fields to start fresh.';g.textContent='Example numbers';}
- else if(n<4){b.dataset.state='example';t.innerHTML='<strong>Your numbers in progress.</strong> Finish the four questions to lock the estimate to your inputs.';g.textContent='Partly your numbers';}
- else{b.dataset.state='yours';t.innerHTML='<strong>Based on your answers.</strong> Optional sections below refine the full business case.';g.textContent='Your numbers';}
+ if(!anyEdit){b.dataset.state='example';t.innerHTML='<span class="roi-sample-label">ILLUSTRATIVE EXAMPLE · NOT YOUR PROJECT DATA</span><strong>These are sample numbers—not your project’s numbers.</strong><span class="roi-banner-detail">The inputs and results are prefilled to demonstrate how the calculator works. Replace them with your own project assumptions to build your estimate.</span>';g.textContent='Sample scenario';}
+ else if(n<4){b.dataset.state='example';t.innerHTML='<strong>Your numbers in progress.</strong><span class="roi-banner-detail">Complete all four questions. The estimate will update when your required inputs are ready.</span>';g.textContent='In progress';}
+ else{b.dataset.state='yours';t.innerHTML='<strong>Based on your answers.</strong><span class="roi-banner-detail">Optional sections below refine the full business case.</span>';g.textContent='Your numbers';}
 }
 window.roiMarkExample=function(){var l=$('o-pay-lbl'),r=window.__roiLast;if(!l)return;
  l.textContent=(!anyEdit&&r&&r.initial>0)?'simple payback · example':'simple payback';};
