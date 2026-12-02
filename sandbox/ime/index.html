@@ -7,6 +7,11 @@
 <script>try{var q=location.search+location.hash;if(/intro/.test(q)){sessionStorage.removeItem("imeIntro");document.documentElement.classList.remove("sp-off")}else if(sessionStorage.getItem("imeIntro")||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)){document.documentElement.classList.add("sp-off")}}catch(e){}</script>
 <style id="sp-pre">html:not(.sp-off),html:not(.sp-off) body{background:#0e1419!important;animation:spPre 0s linear 14s forwards}@keyframes spPre{to{background:#fff}}
 
+
+
+/* ROI status badge: give lowercase descenders such as the "g" in Awaiting room. */
+#o-badge{line-height:1.5;min-height:36px;padding-top:8px;padding-bottom:8px;overflow:visible}
+#o-badge::after{flex:0 0 20px}
 </style>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>IME Automation</title>
@@ -5760,6 +5765,34 @@ ul.trust{display:none!important}
 #roi .roi-rom-note strong{color:var(--ink)}
 @media(max-width:760px){#start .rom-start{padding:22px 20px}#start .rom-quote-grid{grid-template-columns:1fr;gap:10px}#start .rom-quote-card{padding:17px 18px}#roi .roi-rom-note{font-size:14px}}
 </style>
+
+<style id="roi-project-save-style">
+#roi .roi-project-save{display:grid;grid-template-columns:minmax(180px,1fr) auto;gap:8px 14px;align-items:end;margin:0 0 18px;padding:13px 15px;border:1px solid #ded9d3;background:#fbfaf8}
+#roi .roi-project-name{display:grid;gap:4px;min-width:0;grid-column:1;grid-row:1}
+#roi .roi-project-name label{font:700 11px/1.2 Archivo,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#716b66}
+#roi .roi-project-name input{width:100%;min-width:0;height:36px;box-sizing:border-box;padding:9px 10px;border:1px solid #c9c2bb;border-radius:3px;background:#fff;color:#476a95;font:600 14px Archivo,sans-serif}
+#roi .roi-project-status{font:600 12px/1.35 "Source Sans 3",Arial,sans-serif;color:#6c746e;grid-column:1/-1;grid-row:2;min-height:16px}
+#roi .roi-project-actions{display:flex;gap:8px;flex-wrap:nowrap;justify-content:flex-end;align-items:center;grid-column:2;grid-row:1;align-self:end}
+#roi .roi-project-actions button{appearance:none;min-height:36px;white-space:nowrap;border:1px solid #476a95;border-radius:3px;background:#fff;color:#365678;padding:9px 11px;font:700 12px Archivo,sans-serif;cursor:pointer}
+#roi .roi-project-actions button.primary{background:#476a95;color:#fff}
+#roi .roi-project-actions button:hover{filter:brightness(.94)}
+#roi .roi-project-actions button:focus-visible,#roi .roi-project-name input:focus-visible{outline:3px solid rgba(71,106,149,.3);outline-offset:2px}
+@media(max-width:560px){#roi .roi-project-save{grid-template-columns:1fr}#roi .roi-project-name{grid-column:1;grid-row:1}#roi .roi-project-actions{grid-column:1;grid-row:2;justify-content:flex-start;flex-wrap:wrap}#roi .roi-project-status{grid-column:1;grid-row:3}}
+</style>
+
+
+<style id="v610-roi-intro-columns-aligned">
+/* Align the ROM note's text with the first line of the left intro column. */
+@media (min-width: 901px) {
+  #roi > .wrap > .section-head-major > .roi-rom-note {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    align-self: start;
+  }
+}
+</style>
+<!-- v610: Align both ROI introduction columns at the text top; preserve the ROM note divider and responsive stacking. -->
+
 </head>
 <body>
 <a class="skip-link" href="#top">Skip to content</a>
@@ -7389,6 +7422,33 @@ function renderScenarios(r){
 function update(){
   var taxrow=$("taxrow");
   if(taxrow) taxrow.hidden=!($("tax")&&$("tax").checked);
+  // Do not show a calculated payback until all four core questions are answered.
+  var coreIds=["capex","ops","shifts","rate"];
+  var missingCore=coreIds.some(function(id){
+    var el=$(id);
+    return !el || String(el.value).trim()==="";
+  });
+  var badge=$("o-badge"), sum=$("o-summary");
+  if(missingCore){
+    window.__roiLast=null;
+    $("o-pay").textContent="Your estimate will appear here";
+    if(badge){badge.className="roi-badge";badge.textContent="Ready when you are";}
+    if(sum) sum.textContent="Add the four basic details above to see your estimated payback and ROI. Your results will appear as soon as they’re complete.";
+    ["o-npv","o-irr","o-run","o-net","o-fte","o-hrs","o-lab"].forEach(function(id){var el=$(id);if(el)el.textContent="—";});
+    ["o-drv-labor","o-drv-other","o-drv-cost"].forEach(function(id){var el=$(id);if(el)el.textContent="—";});
+    var basis=$("o-basis");if(basis)basis.textContent="Complete all four basic inputs to calculate your estimate.";
+    var wait=$("o-wait");if(wait)wait.textContent="Your cost-of-delay estimate will appear once all four basic inputs are complete.";
+    var nl=$("o-nl");if(nl)nl.textContent="Net gain over period";
+    var chartEl=$("chart"),tblEl=$("tbl"),grid=$("scenarioGrid"),be=$("roiBreakEven");
+    if(chartEl)chartEl.innerHTML="";
+    if(tblEl)tblEl.innerHTML="";
+    if(grid)grid.innerHTML="";
+    if(be)be.innerHTML="";
+    var echo=$("laborEcho");if(echo){echo.hidden=true;echo.innerHTML="";echo.dataset.state="idle";}
+    window.__roiLead={ready:false,pay:"—",net:0,tax:false};
+    if(window.roiLeadUpdate)window.roiLeadUpdate();
+    return;
+  }
   var r=calc();
   window.__roiLast=r;
   $("o-pay").textContent=payLabel(r.pay,r.N);
@@ -7415,7 +7475,7 @@ function update(){
   var badge=$("o-badge"), sum=$("o-summary");
   if(badge){
     badge.className="roi-badge";
-    if(r.initial<=0){badge.textContent="Awaiting inputs"}
+    if(r.initial<=0){badge.textContent="Ready when you are"}
     else if(r.pay!==null&&r.pay<=1.75){badge.textContent="Fast capital recovery";badge.classList.add("fast")}
     else if(r.pay!==null&&r.pay<=3){badge.textContent="Steady capital recovery";badge.classList.add("mid")}
     else if(r.pay!==null){badge.textContent="Longer-horizon recovery";badge.classList.add("long")}
@@ -7468,7 +7528,7 @@ function update(){
     }
   }
   var cta=$("o-cta"); if(cta) cta.innerHTML="";
-  window.__roiLead={pay:payLabel(r.pay,r.N),net:delayInfo(r).netYr,tax:!!r.useTax};if(window.roiLeadUpdate)window.roiLeadUpdate();
+  window.__roiLead={ready:true,pay:payLabel(r.pay,r.N),net:delayInfo(r).netYr,tax:!!r.useTax};if(window.roiLeadUpdate)window.roiLeadUpdate();
   chart(r); table(r); renderScenarios(r);
 }
 ids.forEach(function(i){
@@ -7523,9 +7583,11 @@ if(resetBtn){
     resetBtn.focus();
   });
 }
-/* Reapply the authored planning defaults on every fresh page load.
-   This protects the opening calculator state from stale or browser-restored field values. */
+/* Reapply the authored example defaults on every fresh page load, then
+   run the calculator once so the sample outputs are populated immediately.
+   Input/change handlers keep every output synchronized after visitor edits. */
 restoreRoiDefaults();
+update();
 var printBtn=$("roiPrint");
 function escHTML(v){
   return String(v==null?"":v).replace(/[&<>"']/g,function(c){
@@ -7879,6 +7941,8 @@ function printReport(){
   w.document.open();w.document.write(doc);w.document.close();
 }
 if(printBtn) printBtn.addEventListener("click",printReport);
+// Expose the calculator refresh so project restore can always repaint every output.
+window.roiRecalculate=update;
 update();
 })();
 </script>
@@ -11041,6 +11105,7 @@ var cap=$('capex');
  n.addEventListener('input',function(){s.value=n.value});sliders.push([n,s]);});
 window.roiIsEdited=function(){return anyEdit};
 window.roiCoreTouched=function(id){return !!touched[id];};
+window.roiRestoreEditState=function(state){state=state||{};anyEdit=!!state.anyEdit;touched={};CORE.forEach(function(id){if(state.touched&&state.touched.indexOf(id)>-1)touched[id]=1;var e=$(id),l=e&&e.closest('label');if(l)l.classList.toggle('done',!!touched[id]);});paint();};
 window.roiReset=function(){touched={};anyEdit=false;root.querySelectorAll('.roi-core').forEach(function(l){l.classList.remove('done')});
  sliders.forEach(function(p){p[1].value=p[0].value});
  var echo=$('laborEcho'); if(echo){echo.hidden=true;echo.dataset.state='idle';echo.innerHTML='';}
@@ -11051,6 +11116,7 @@ stick.innerHTML='<div><small>Estimated payback</small><strong id="roiStickVal">�
 document.body.appendChild(stick);
 var out=document.querySelector('#roi .roi-out'),wrap=document.querySelector('#roi .roi');out.id='roiResults';out.style.scrollMarginTop='80px';
 window.roiLeadUpdate=function(){var d=window.__roiLead;if(!d)return;var lead=$('roiLead');
+ if(!d.ready){lead.textContent="Complete all four basic inputs to see estimated payback and annual savings.";$('roiStickVal').textContent="—";return;}
  lead.innerHTML=d.net>0?'Estimated payback: <strong>'+d.pay+'</strong>, with about <strong>'+m(d.net)+'</strong> in net savings per year'+(d.tax?' after tax':'')+'.':'At these numbers the project doesn’t yet produce net savings. Try adjusting the inputs above.';
  $('roiStickVal').textContent=d.pay;};
 var inW=false,inO=false;function sv(){stick.classList.toggle('on',inW&&!inO)}
@@ -11936,6 +12002,99 @@ ime-cue::after{content:"";flex:0 0 auto;width:22px;height:9px;background:url("da
   }catch(err){}
 })();
 </script>
+<script id="roi-project-save-script">
+(function(){
+  'use strict';
+  var roi=document.getElementById('roi');
+  if(!roi)return;
+  var KEY='imeAutomation.roiProject.v1',timer=null,restoring=false;
+  var controls= function(){return Array.prototype.slice.call(roi.querySelectorAll('input[id],select[id],textarea[id]'));};
+  var nameInput, statusEl;
+  var panel=document.createElement('div');
+  panel.className='roi-project-save';
+  panel.innerHTML='<div class="roi-project-name"><label for="roiProjectName">Project name</label><input id="roiProjectName" type="text" maxlength="90" placeholder="e.g. Line 2 automation business case" autocomplete="off"></div><div class="roi-project-status" id="roiProjectStatus" role="status" aria-live="polite">Your work saves automatically on this device.</div><div class="roi-project-actions"><button class="primary" id="roiProjectDownload" type="button">Download project</button><button id="roiProjectOpen" type="button">Open project</button></div><input id="roiProjectFile" type="file" accept=".json,application/json" hidden>';
+  var anchor=roi.querySelector('.roi-reset-row');
+  if(anchor)anchor.insertAdjacentElement('afterend',panel);else roi.querySelector('.roi-in').prepend(panel);
+  nameInput=document.getElementById('roiProjectName');
+  statusEl=document.getElementById('roiProjectStatus');
+  var fileInput=document.getElementById('roiProjectFile');
+  function say(msg){if(statusEl)statusEl.textContent=msg;}
+  function snapshot(){
+    var values={};
+    controls().forEach(function(el){
+      if(el.type==='file'||el.type==='button'||el.type==='submit'||el.type==='reset')return;
+      values[el.id]=el.type==='checkbox'||el.type==='radio'?{checked:!!el.checked}:{value:el.value};
+    });
+    return {format:'ime-roi-project',version:1,savedAt:new Date().toISOString(),projectName:nameInput.value.trim(),values:values,editState:{anyEdit:!!(window.roiIsEdited&&window.roiIsEdited()),touched:['capex','ops','shifts','rate'].filter(function(id){return !!(window.roiCoreTouched&&window.roiCoreTouched(id));})},openSections:Array.prototype.map.call(roi.querySelectorAll('.roi-section-more'),function(d){return !!d.open;})};
+  }
+  function saveLocal(){
+    if(restoring)return;
+    try{localStorage.setItem(KEY,JSON.stringify(snapshot()));say('Saved automatically on this device');}
+    catch(e){say('Automatic saving is unavailable in this browser. Download a project copy to keep your work.');}
+  }
+  function scheduleSave(){if(restoring)return; say('Saving…');clearTimeout(timer);timer=setTimeout(saveLocal,350);}
+  function applyProject(data){
+    if(!data||data.format!=='ime-roi-project'||data.version!==1||!data.values||typeof data.values!=='object')throw new Error('This does not look like a supported IME ROI project file.');
+    restoring=true;
+    var byId={};controls().forEach(function(el){byId[el.id]=el;});
+    Object.keys(data.values).forEach(function(id){
+      var el=byId[id],v=data.values[id];if(!el||!v)return;
+      if(el.type==='checkbox'||el.type==='radio')el.checked=!!v.checked;
+      else if(typeof v.value==='string'||typeof v.value==='number')el.value=String(v.value);
+    });
+    if(typeof data.projectName==='string')nameInput.value=data.projectName.slice(0,90);
+    if(Array.isArray(data.openSections))roi.querySelectorAll('.roi-section-more').forEach(function(d,i){d.open=!!data.openSections[i];});
+    controls().forEach(function(el){el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));});
+    if(window.roiRestoreEditState)window.roiRestoreEditState(data.editState||{anyEdit:true,touched:['capex','ops','shifts','rate']});
+    restoring=false;
+    // Recalculate once after every saved field has been restored; this keeps
+    // the KPI tiles, chart, cash-flow table and scenario cards in sync.
+    if(window.roiRecalculate)window.roiRecalculate();
+    saveLocal();
+  }
+  // Restore a saved working copy, but never let a previously cleared (all-blank)
+  // calculator replace the example defaults on a fresh visit.
+  try{
+    var saved=localStorage.getItem(KEY);
+    if(saved){
+      var parsed=JSON.parse(saved),vals=parsed&&parsed.values||{};
+      var coreBlank=['capex','ops','shifts','rate'].every(function(id){
+        var item=vals[id];return !item||String(item.value==null?'':item.value).trim()==='';
+      });
+      if(coreBlank){localStorage.removeItem(KEY);}
+      else{applyProject(parsed);say('Restored your last saved project from this device');}
+    }
+  }catch(e){say('Could not restore the saved project. Your current entries are unchanged.');}
+  // Repaint the authored example on a fresh visit, or the restored project
+  // after autosave has been applied.
+  if(window.roiRecalculate)window.roiRecalculate();
+  roi.addEventListener('input',scheduleSave);
+  roi.addEventListener('change',scheduleSave);
+  nameInput.addEventListener('input',scheduleSave);
+  roi.addEventListener('click',function(e){
+    if(!e.target)return;
+    if(e.target.id==='roiReset'){
+      clearTimeout(timer);
+      // Clearing is a temporary blank state, not a saved project. Removing the
+      // autosave lets the example defaults return on the next fresh page load.
+      try{localStorage.removeItem(KEY);}catch(_){}
+    }else if(e.target.id==='roiRestore'){setTimeout(scheduleSave,80);}
+  });
+  document.getElementById('roiProjectDownload').addEventListener('click',function(){
+    clearTimeout(timer);saveLocal();
+    var data=snapshot(),blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+    var base=(data.projectName||'IME-ROI-project').replace(/[^a-z0-9_-]+/gi,'-').replace(/^-+|-+$/g,'')||'IME-ROI-project';
+    a.href=url;a.download=base+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},1000);say('Project file prepared for download');
+  });
+  document.getElementById('roiProjectOpen').addEventListener('click',function(){fileInput.click();});
+  fileInput.addEventListener('change',function(){
+    var file=fileInput.files&&fileInput.files[0];if(!file)return;
+    var reader=new FileReader();reader.onload=function(){try{applyProject(JSON.parse(String(reader.result||'')));say('Project opened and saved on this device');}catch(e){say(e.message||'Unable to open that project file.');}};
+    reader.onerror=function(){say('The selected project file could not be read.');};reader.readAsText(file);fileInput.value='';
+  });
+  window.addEventListener('pagehide',function(){clearTimeout(timer);saveLocal();});
+})();
+</script>
 </body>
 </html>
 
@@ -11959,6 +12118,7 @@ header svg.tb-logo [stroke="#fff"],header svg.tb-logo [stroke="#FFF"],header svg
 #roi input::placeholder{color:#9aa3ad !important;font-weight:400}
 #roi input:focus,#roi select:focus{border-color:#476a95 !important;box-shadow:0 0 0 3px rgba(71,106,149,.14) !important}
 </style>
+<!-- v609: Recalculate all ROI outputs after initial defaults and saved-project restoration; keep example values and outputs synchronized. -->
 <!-- v605: ROI simple payback shows "Awaiting inputs" (not "Immediate") when no project cost is entered, e.g. after Clear all fields. Built from v604. -->
 <!-- v606: ROI result tile reads "simple payback · example" while the example numbers are showing; the business case report lists "Inputs: Example numbers" in its header and preview bar until the visitor changes an input. Built from v605. -->
 <!-- v607: ROI "Clear all fields" keeps the planning assumptions (hours per shift, days per year, savings kept, uptime, ramp-up, wage increase, support, discount rate, years, start lag, tax rate, depreciation) at their defaults, so the four answers produce correct labor savings after a clear. Built from v606. -->
