@@ -543,9 +543,9 @@ T(start,2200);
 <div class="journey-head">
 <div class="journey-head-left">
 <span aria-level="2" class="journey-kicker" role="heading">The IME Project Journey</span>
-<p class="journey-sub">We stay engaged through startup, ramp-up, production support and whatever comes next.</p>
+<p class="journey-sub">Your project. Your operation. One IME engineering team alongside you from first design through startup, ramp-up and production support.</p>
 </div>
-<p class="journey-pop">We are there for you every step of the way.</p>
+<p class="journey-pop">One team. Your goals. No handoffs.</p>
 </div>
 <div class="journey-foot"><i></i><span>Same engineering team, start to finish · Each step opens a fuller description</span><i></i></div> <div class="journey-track-wrap">
 <div aria-label="IME project journey" class="journey-track" role="tablist">
@@ -677,9 +677,9 @@ T(start,2200);
 <label class="chk"><input id="stScale" type="checkbox"/> First cell in a multi-cell or multi-site roadmap</label>
 </div></fieldset></details>
 <details class="roi-section-more"><summary><span><strong>Personalize your report</strong><small>Company, project name and notes (optional)</small></span><span aria-hidden="true" class="roi-chevron">+</span></summary><fieldset><legend>Business case details</legend>
-<label>Company / facility (optional)<input id="bcCompany" placeholder="Company or plant name" type="text"/></label>
-<label>Project name (optional)<input id="bcProject" placeholder="e.g., Case packing automation" type="text"/></label>
-<label>Prepared by (optional)<input id="bcPrepared" placeholder="Name and role" type="text"/></label>
+<label>Company / facility (optional)<input id="bcCompany" placeholder="Your company or plant name" type="text"/></label>
+<label>Project name (optional)<input id="bcProject" placeholder="Name this automation project" type="text"/></label>
+<label>Prepared by (optional)<input id="bcPrepared" placeholder="Your name and role" type="text"/></label>
 <label>Business problem / current constraint<textarea id="bcProblem" placeholder="What is limiting output, increasing cost, creating risk, or making staffing difficult?" rows="3"></textarea></label>
 <label>Risks, dependencies or decision notes<textarea id="bcNotes" placeholder="List assumptions to validate, implementation risks, dependencies, or the decision being requested." rows="3"></textarea></label>
 </fieldset></details>
@@ -693,7 +693,7 @@ T(start,2200);
 <p class="roi-summary" id="o-summary"></p>
 <div class="roi-actions roi-actions-hero">
 <span class="roi-cta-kicker">Your deliverable</span>
-<button class="btn" id="roiPrint" type="button"><svg aria-hidden="true" class="roi-cta-ico" viewbox="0 0 24 24"><path d="M6 2h8l4 4v16H6z"></path><path d="M14 2v4h4M9 12h6M9 16h6M9 8h2"></path></svg><span class="roi-cta-text">View business case report<small>A professional PDF summary of your results</small></span><svg aria-hidden="true" class="roi-cta-arrow" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+<button class="btn" id="roiPrint" type="button"><svg aria-hidden="true" class="roi-cta-ico" viewbox="0 0 24 24"><path d="M6 2h8l4 4v16H6z"></path><path d="M14 2v4h4M9 12h6M9 16h6M9 8h2"></path></svg><span class="roi-cta-text">View your business case report<small>A professional PDF summary of your project assumptions and results</small></span><svg aria-hidden="true" class="roi-cta-arrow" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
 </div>
 <details class="roi-section-more roi-full" open=""><summary><span><strong>See the full analysis</strong><small>NPV, IRR, value drivers, cash-flow chart and sensitivity</small></span><span aria-hidden="true" class="roi-chevron">+</span></summary>
 <div class="roi-full-body">
@@ -765,8 +765,8 @@ T(start,2200);
 <div>
 <div class="section-head-major">
 <span class="section-kicker">START A CONVERSATION</span>
-<h2>Tell us what you’re trying to improve.</h2>
-<p>You don’t need to have a large project or all the answers. Whether it’s one machine, one process or a complete system, share what you’re trying to improve and an engineer will help explore the right next step.</p>
+<h2>Tell us what’s happening on your floor.</h2>
+<p>You don’t need a finished specification or a fully defined project to start. Whether it’s one machine, one process or a complete system, tell us what you’re trying to improve. An IME engineer will help you work out the right next step.</p>
 <p class="fine" style="margin-top:12px">You’ll talk with an engineer, not a call center. No sales pitch: if automation isn’t the right fit, we’ll tell you.</p>
 <p class="ime-confidential-note">Planning a multi-line or multi-site rollout? Say so in your note and we will set up the first conversation to match. Not sure it will work? Ask about a paid proof of concept, credited toward the project if you go ahead. Start with a high-level description. Sensitive drawings, specifications and customer details can wait until the appropriate confidentiality arrangements are in place.</p></div>
 </div>
@@ -797,7 +797,20 @@ T(start,2200);
 <option>Something else</option>
 </select></label>
 </div>
-<label>Project details<span class="fine" style="font-weight:400;display:block;margin-top:2px">What is limiting output, cost, staffing, or quality? Rough volume or timeline helps.</span><textarea name="Details" placeholder="A few sentences is enough."></textarea></label>
+<label>What is driving your interest in automation? <span class="fine" style="font-weight:400">(Optional)</span>
+<select name="Primary reason">
+<option value="">Select what matters most right now…</option>
+<option>Increase production capacity or throughput</option>
+<option>Reduce labor constraints or staffing pressure</option>
+<option>Improve quality, consistency or traceability</option>
+<option>Automate repetitive or physically demanding work</option>
+<option>Reduce scrap, rework or operating costs</option>
+<option>Connect processes or build a complete production line</option>
+<option>Plan a new facility, line or multi-site rollout</option>
+<option>Explore what automation could make possible</option>
+<option>Other / still defining the opportunity</option>
+</select></label>
+<label>Tell us what is happening on your floor<span class="fine" style="font-weight:400;display:block;margin-top:2px">What are you trying to improve? A rough description of the process, constraint, volume or timeline is enough to start.</span><textarea name="Details" placeholder="For example: We run two shifts and need to increase output without adding another manual station."></textarea></label>
 <p class="fine" style="margin-top:12px">We aim to respond promptly.</p>
 </form>
 </div>
@@ -1919,8 +1932,13 @@ function paint(){
  if(p){if(!anyEdit){p.hidden=true;p.textContent='0 of 4';}else{p.hidden=false;p.textContent=n+' of 4';p.dataset.complete=n===4?'1':'0';}}
  window.roiMarkExample();
  if(!anyEdit){b.dataset.state='example';t.innerHTML='<span class="roi-sample-label">ILLUSTRATIVE EXAMPLE · NOT YOUR PROJECT DATA</span><strong>These are sample numbers—not your project’s numbers.</strong><span class="roi-banner-detail">The inputs and results are prefilled to demonstrate how the calculator works. To start your own project, select <strong>Clear all fields</strong>, then enter your project assumptions. Or simply replace the sample values with your own.</span>';g.textContent='Sample scenario';}
- else if(n<4){b.dataset.state='example';t.innerHTML='<strong>Your numbers in progress.</strong><span class="roi-banner-detail">Complete all four questions. The estimate will update when your required inputs are ready.</span>';g.textContent='In progress';}
- else{b.dataset.state='yours';t.innerHTML='<strong>Based on your answers.</strong><span class="roi-banner-detail">Optional sections below refine the full business case.</span>';g.textContent='Your numbers';}
+ else if(n<4){
+  var next=CORE.filter(function(id){return !touched[id];})[0],prompts={capex:'Add your project cost or preliminary ROM estimate.',ops:'Next, tell us how many people are assigned to this work on one shift.',shifts:'Next, select how many shifts run each day.',rate:'Next, enter the fully burdened hourly cost per worker.'};
+  b.dataset.state='example';
+  t.innerHTML='<strong>Good start. Your business case is taking shape.</strong><span class="roi-banner-detail">'+(prompts[next]||'Continue with the remaining required inputs.')+' Your estimate will update when all four required answers are complete.</span>';
+  g.textContent='In progress';
+ }
+ else{b.dataset.state='yours';t.innerHTML='<strong>Your initial business case is taking shape.</strong><span class="roi-banner-detail">Your four core answers are complete. The live estimate is based on your inputs; open the optional sections to refine production assumptions, operating costs and additional benefits before sharing it with your team.</span>';g.textContent='Your numbers';}
 }
 window.roiMarkExample=function(){var l=$('o-pay-lbl'),r=window.__roiLast;if(!l)return;
  l.textContent=(!anyEdit&&r&&r.initial>0)?'simple payback · example':'simple payback';};
@@ -2195,6 +2213,7 @@ sliders.forEach(function(p){p[1].value=p[0].value});paint();window.roiLeadUpdate
   window.addEventListener('pagehide',function(){clearTimeout(timer);saveLocal();});
 })();
 </script>
+<!-- v612: Customer-centered personalization: ROI progress guidance, report prompts, project journey language and contact-form operational driver. -->
 </body>
 </html>
 
