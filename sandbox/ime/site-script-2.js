@@ -1,6 +1,6 @@
 (function(){
 var $=function(i){return document.getElementById(i)};
-var ids=["capex","setup","training","disruption","supp","maintenance","software","consumables","ops","realize","shifts","hps","days","rate","esc","uptime","ramp","quality","overtime","throughput","avoided","other","disc","yrs","lag","residual","tax","taxrate","dep","stSafety","stQuality","stStaffing","stCapacity","stShift","stScale"];
+var ids=["capex","setup","training","disruption","supp","maintenance","software","consumables","ops","realize","shifts","hps","days","rate","esc","uptime","ramp","quality","overtime","throughput","avoided","other","safetyClaims","safetyLostTime","safetyAdmin","safetyReduction","disc","yrs","lag","residual","tax","taxrate","dep","stSafety","stQuality","stStaffing","stCapacity","stShift","stScale"];
 function num(i){
   var el=$(i); if(!el) return 0;
   var v=parseFloat(String(el.value).replace(/,/g,""));
@@ -58,6 +58,12 @@ function calc(){
   var up=clamp(num("uptime"),0,100)/100;
   var ramp=clamp(num("ramp"),0,100)/100;
   var other=Math.max(0,num("other"));
+  var safetyClaims=Math.max(0,num("safetyClaims"));
+  var safetyLostTime=Math.max(0,num("safetyLostTime"));
+  var safetyAdmin=Math.max(0,num("safetyAdmin"));
+  var safetyBase=safetyClaims+safetyLostTime+safetyAdmin;
+  var safetyReduction=clamp(num("safetyReduction"),0,100)/100;
+  var safetyBenefit=safetyBase*safetyReduction;
   var supp=clamp(num("supp"),0,30)/100;
   var disc=clamp(num("disc"),0,40)/100;
   var lagM=clamp(num("lag"),0,24);
@@ -71,7 +77,7 @@ function calc(){
   var laborBase=ops*sh*hps*days*rate;
   // Full-run annual savings (year-0 dollars): labor adjusted for uptime + other
   var fullLabor=laborBase*up*realize;
-  var fullBenefits=(fullLabor+quality+overtime+throughput+avoided+other)*scenario;
+  var fullBenefits=(fullLabor+quality+overtime+throughput+avoided+other+safetyBenefit)*scenario;
   var fullRun=fullBenefits;
 
   // Work in months so commissioning, first-year ramp-up, operating costs and support
@@ -87,7 +93,7 @@ function calc(){
     // Ramp is the average benefit level during the first 12 months after production begins.
     var benefitFactor=(rampMonths*ramp+fullMonths)/12;
     var labor=laborBase*Math.pow(1+esc,t-1)*up*realize*scenario;
-    var nonLabor=(quality+overtime+throughput+avoided+other)*scenario;
+    var nonLabor=(quality+overtime+throughput+avoided+other+safetyBenefit)*scenario;
     var sav=(labor+nonLabor)*benefitFactor;
     // Operating costs begin when the system enters production; support begins after its first 12 live months.
     var supportMonths=overlapMonths(yearStart,yearEnd,lagM+12,yearEnd);
@@ -142,10 +148,12 @@ function calc(){
     npv:npv(cf,disc),irr:rr,
     run:fullRun,net:cum[cum.length-1],N:N,capex:capex,initial:initial,setup:setup,training:training,disruption:disruption,
     maintenance:maintenance,software:software,consumables:consumables,realize:realize,quality:quality,overtime:overtime,throughput:throughput,avoided:avoided,other:other,
+    safetyClaims:safetyClaims,safetyLostTime:safetyLostTime,safetyAdmin:safetyAdmin,safetyBase:safetyBase,safetyReduction:safetyReduction,safetyBenefit:safetyBenefit,
     laborBase:laborBase,hoursYr:hoursYr,fte:fte,useTax:useTax,discount:disc,
     lagM:lagM,residual:residual,depYrs:depYrs,
     laborRun:fullLabor*scenario,
     otherRun:(quality+overtime+throughput+avoided+other)*scenario,
+    safetyRun:safetyBenefit*scenario,
     annualOpEx:maintenance+software+consumables,annualSupport:capex*supp,taxRate:tr
   };
 }
@@ -257,7 +265,7 @@ function update(){
   var taxrow=$("taxrow");
   if(taxrow) taxrow.hidden=!($("tax")&&$("tax").checked);
   // Do not show a calculated payback until all four core questions are answered.
-  var coreIds=["capex","ops","shifts","rate"];
+  var coreIds=["capex"];
   var missingCore=coreIds.some(function(id){
     var el=$(id);
     return !el || String(el.value).trim()==="";
@@ -269,8 +277,8 @@ function update(){
     if(badge){badge.className="roi-badge";badge.textContent="Ready when you are";}
     if(sum) sum.textContent="Add the four basic details above to see your estimated payback and ROI. Your results will appear as soon as they’re complete.";
     ["o-npv","o-irr","o-run","o-net","o-fte","o-hrs","o-lab"].forEach(function(id){var el=$(id);if(el)el.textContent="—";});
-    ["o-drv-labor","o-drv-other","o-drv-cost"].forEach(function(id){var el=$(id);if(el)el.textContent="—";});
-    var basis=$("o-basis");if(basis)basis.textContent="Complete all four basic inputs to calculate your estimate.";
+    ["o-drv-labor","o-drv-safety","o-drv-other","o-drv-cost"].forEach(function(id){var el=$(id);if(el)el.textContent="—";});
+    var basis=$("o-basis");if(basis)basis.textContent="Enter the IME project cost to calculate your estimate. Labor assumptions are optional when there is no current staffing baseline.";
     var wait=$("o-wait");if(wait)wait.textContent="Your cost-of-delay estimate will appear once all four basic inputs are complete.";
     var nl=$("o-nl");if(nl)nl.textContent="Net gain over period";
     var chartEl=$("chart"),tblEl=$("tbl"),grid=$("scenarioGrid"),be=$("roiBreakEven");
@@ -295,7 +303,7 @@ function update(){
   var basis=$("o-basis");
   if(basis){
     var taxNote=r.useTax?" NPV, IRR and net cash flows are after tax; annual benefits are shown pre-tax.":" ";
-    basis.textContent="Based on "+r.hoursYr.toLocaleString("en-US",{maximumFractionDigits:0})+" labor-hours a year at full staffing ("+money(r.laborBase,true)+" before uptime)."+taxNote;
+    basis.textContent=(r.hoursYr>0?"Based on "+r.hoursYr.toLocaleString("en-US",{maximumFractionDigits:0})+" labor-hours a year at full staffing ("+money(r.laborBase,true)+" before uptime).":"No current labor baseline entered; labor savings are zero and the model uses the other quantified benefits.")+taxNote;
   }
   // Clarify KPI row labels for tax mode
   var npvDt=document.querySelector('#roi .kpi dt');
@@ -344,6 +352,7 @@ function update(){
   // Value drivers
   var dl=$("o-drv-labor"), dor=$("o-drv-other"), dc=$("o-drv-cost");
   if(dl) dl.innerHTML=money(r.laborRun)+"<small>after uptime &amp; capture %</small>";
+  var ds=$("o-drv-safety"); if(ds) ds.innerHTML=money(r.safetyRun)+"<small>attributable costs × reduction %</small>";
   if(dor) dor.innerHTML=money(r.otherRun)+"<small>quality, OT, capacity, other</small>";
   if(dc) dc.innerHTML=money(r.annualOpEx+r.annualSupport)+"<small>maintenance, software, consumables, support after first 12 production months</small>";
   // Displacement snapshot
@@ -352,6 +361,7 @@ function update(){
   if(hrsEl) hrsEl.textContent=r.hoursYr.toLocaleString("en-US",{maximumFractionDigits:0});
   if(labEl) labEl.textContent=money(r.laborBase);
   // Cost of waiting
+  var safetyPreview=$("safetyBenefitPreview"); if(safetyPreview) safetyPreview.textContent="Estimated annual safety-related savings: "+money(r.safetyBenefit,true)+" ("+money(r.safetyBase,true)+" attributable annual costs × "+Math.round(r.safetyReduction*100)+"% expected reduction).";
   var waitEl=$("o-wait");
   if(waitEl){
     var dly=delayInfo(r);
@@ -429,12 +439,12 @@ function escHTML(v){
   });
 }
 function reportAssumptions(taxOn){
-  var MONEY={capex:1,setup:1,training:1,disruption:1,maintenance:1,software:1,consumables:1,quality:1,overtime:1,throughput:1,avoided:1,other:1,residual:1};
-  var PCT={realize:1,esc:1,uptime:1,ramp:1,disc:1,taxrate:1};
+  var MONEY={capex:1,setup:1,training:1,disruption:1,maintenance:1,software:1,consumables:1,quality:1,overtime:1,throughput:1,avoided:1,other:1,residual:1,safetyClaims:1,safetyLostTime:1,safetyAdmin:1};
+  var PCT={realize:1,esc:1,uptime:1,ramp:1,disc:1,taxrate:1,safetyReduction:1};
   var groups=[
     {title:"Investment and ownership costs",rows:[["capex","Cell and installation cost"],["setup","Customer-side costs outside the IME quote (one-time)"],["training","Training and changeover (one-time)"],["disruption","Production loss during install"],["maintenance","Annual maintenance and repairs"],["software","Annual software and licenses"],["consumables","Annual tooling, consumables and other operating costs"],["supp","Annual support after first 12 production months"]]},
     {title:"Labor and staffing",rows:[["ops","Operator assignments per shift"],["shifts","Shifts per day"],["hps","Hours per shift"],["days","Operating days per year"],["rate","Burdened labor rate"],["esc","Yearly wage growth"],["realize","Share of labor value captured"]]},
-    {title:"Performance and annual benefits",rows:[["uptime","System availability"],["ramp","Ramp during first 12 months of production"],["quality","Scrap and rework reduction"],["overtime","Overtime and temporary labor reduction"],["throughput","Value of added capacity or speed"],["avoided","Avoided future hires or vacancies"],["other","Other annual benefits"]]},
+    {title:"Performance and annual benefits",rows:[["uptime","System availability"],["ramp","Ramp during first 12 months of production"],["quality","Scrap and rework reduction"],["overtime","Overtime and temporary labor reduction"],["throughput","Value of added capacity or speed"],["avoided","Avoided future hires or vacancies"],["other","Other annual benefits"],["safetyClaims","Medical and workers’ compensation costs attributable to this process"],["safetyLostTime","Lost-time, replacement labor and disruption costs"],["safetyAdmin","Incident administration and other documented costs"],["safetyReduction","Expected reduction in attributable safety costs"]]},
     {title:"Financial settings",rows:[["disc","Discount rate"],["yrs","Analysis period"],["lag","Months until benefits start"],["residual","Residual value at end of period"],["tax","Income tax effects"],["taxrate","Tax rate"],["dep","Depreciation period (straight-line, cell cost only)"]]}
   ];
   var html="";
@@ -468,7 +478,7 @@ function reportContext(){
   var strat=[["stSafety","Safety or ergonomics exposure"],["stQuality","Quality consistency, scrap or traceability"],["stStaffing","Recruiting, retention or attendance difficulty"],["stCapacity","Known demand beyond current capacity"],["stShift","Path to additional shifts or lights-out"],["stScale","First cell in a multi-cell or multi-site roadmap"]];
   var chips="";
   strat.forEach(function(s){var el=$(s[0]); if(el&&el.checked) chips+='<li>'+escHTML(s[1])+'</li>';});
-  if(chips) out+='<div class="note"><h3>Strategic factors flagged</h3><ul class="chips">'+chips+'</ul><p class="muted">Non-cash decision drivers. They are not included in NPV, IRR or payback.</p></div>';
+  if(chips) out+='<div class="note"><h3>Strategic factors flagged</h3><ul class="chips">'+chips+'</ul><p class="muted">These flags provide decision context. Only separately quantified dollar benefits are included in NPV, IRR and payback.</p></div>';
   return out;
 }
 function payBand(pay,N){
@@ -584,7 +594,7 @@ function printReport(){
     return '<div class="scen'+(s.label==="Expected"?' base':'')+'"><h3>'+s.label+'</h3><strong>'+escHTML(money(q.npv,true))+'</strong><span>'+(taxOn?"NPV after tax":"NPV")+'</span><p>Payback: '+escHTML(payLabel(q.pay,q.N))+'<br>IRR: '+(q.irr===null?"n/a":(q.irr*100).toFixed(1)+"%")+'</p><em>'+s.desc+'</em></div>';
   }).join("");
   // value streams
-  var streams=[["Labor savings (after uptime and capture %)",r.laborRun],["Scrap and rework reduction",r.quality],["Overtime and temporary labor reduction",r.overtime],["Value of added capacity or speed",r.throughput],["Avoided hires or vacancies",r.avoided],["Other annual benefits",r.other]];
+  var streams=[["Labor savings (after uptime and capture %)",r.laborRun],["Safety and injury cost reduction",r.safetyRun],["Scrap and rework reduction",r.quality],["Overtime and temporary labor reduction",r.overtime],["Value of added capacity or speed",r.throughput],["Avoided hires or vacancies",r.avoided],["Other annual benefits",r.other]];
   var sRows="";
   streams.forEach(function(s){if(s[1]>0) sRows+='<tr><td>'+escHTML(s[0])+'</td><td>'+escHTML(money(s[1],true))+'</td></tr>';});
   sRows+='<tr class="sub"><td>Annual benefits at full run rate</td><td>'+escHTML(money(r.run,true))+'</td></tr>';
@@ -600,6 +610,7 @@ function printReport(){
     var taxTag=taxOn?" after tax":"";
     var benefitParts=[
       ["Labor savings (after uptime and capture %)",r.laborRun],
+      ["Safety and injury cost reduction",r.safetyRun],
       ["Scrap and rework reduction",r.quality],
       ["Overtime and temporary labor reduction",r.overtime],
       ["Value of added capacity or speed",r.throughput],
