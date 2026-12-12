@@ -7837,3 +7837,46 @@ box-shadow:0 0 0 5px rgba(71,106,149,.16),0 8px 18px rgba(14,20,25,.2),inset 0 1
   color:#fff7f0!important;stroke:#fff7f0!important;opacity:1!important;
   filter:drop-shadow(0 1px 1px rgba(35,20,14,.4))!important;
 }
+
+
+/* v617 — make the three people tiles use the same complete card treatment as Paid Discovery Work. */
+.people-promise-grid article.start-step{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  padding:32px 30px 36px!important;
+  background:linear-gradient(180deg,#151c24,#0e1419)!important;
+  border:1px solid rgba(255,255,255,.14)!important;
+  border-top:1px solid rgba(255,255,255,.14)!important;
+  border-radius:2px!important;color:#fff!important;
+  box-shadow:0 18px 44px rgba(14,20,25,.18)!important;
+  cursor:default!important;
+  transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .3s!important;
+}
+.people-promise-grid article.start-step:hover{
+  transform:translateY(-6px)!important;
+  border-color:rgba(255,255,255,.34)!important;
+  box-shadow:0 26px 56px rgba(14,20,25,.28)!important;
+}
+.people-promise-grid article.start-step::before{display:none!important}
+.people-promise-grid article.start-step::after{
+  content:""!important;position:absolute!important;left:0!important;right:auto!important;
+  top:0!important;bottom:auto!important;width:100%!important;height:3px!important;
+  border:0!important;border-radius:0!important;
+  background:#a9705a!important;transform:scaleX(0)!important;
+  transform-origin:left!important;transition:transform .45s cubic-bezier(.2,.7,.2,1)!important;
+  box-shadow:none!important;pointer-events:none!important;
+}
+.people-promise-grid article.start-step:hover::after{transform:scaleX(1)!important}
+.people-promise-grid article.start-step>span.start-icon{width:56px!important;height:56px!important;margin:0 0 22px!important}
+.people-promise-grid article.start-step h3{
+  max-width:none!important;margin:0 0 12px!important;color:#fff!important;
+  font:800 clamp(22px,2.2vw,26px)/1.1 Archivo,sans-serif!important;letter-spacing:-.015em!important;
+}
+.people-promise-grid article.start-step p{
+  max-width:none!important;margin:0!important;color:#cfcac5!important;
+  font-size:16.5px!important;line-height:1.6!important;
+}
+@media(max-width:760px){.people-promise-grid article.start-step{padding:26px 24px 30px!important}}
+@media(prefers-reduced-motion:reduce){
+  .people-promise-grid article.start-step,.people-promise-grid article.start-step::after{transition:none!important}
+  .people-promise-grid article.start-step:hover{transform:none!important}
+}
