@@ -449,6 +449,11 @@ function escHTML(v){
     return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
   });
 }
+function rSafetyMethodInactive(id){
+  var method=$("safetyMethod")?$("safetyMethod").value:"history";
+  if(method==="history") return ["safetyFrequency","safetyIncidentCost","safetyRiskReduction"].indexOf(id)>-1;
+  return ["safetyClaims","safetyLostTime","safetyAdmin","safetyReduction"].indexOf(id)>-1;
+}
 function reportAssumptions(taxOn){
   var MONEY={capex:1,setup:1,training:1,disruption:1,maintenance:1,software:1,consumables:1,quality:1,overtime:1,throughput:1,avoided:1,other:1,residual:1,safetyClaims:1,safetyLostTime:1,safetyAdmin:1,safetyIncidentCost:1};
   var PCT={realize:1,esc:1,uptime:1,ramp:1,disc:1,taxrate:1,safetyReduction:1,safetyRiskReduction:1};
@@ -464,6 +469,7 @@ function reportAssumptions(taxOn){
     g.rows.forEach(function(p){
       var id=p[0],el=$(id); if(!el) return;
       if((id==="taxrate"||id==="dep")&&!taxOn) return;
+      if(rSafetyMethodInactive(id)) return;
       var v;
       if(id==="tax") v=taxOn?"Included (after-tax results)":"Not included (pre-tax results)";
       else if(el.tagName==="SELECT") v=el.options[el.selectedIndex].text;
