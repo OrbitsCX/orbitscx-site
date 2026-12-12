@@ -280,11 +280,11 @@ function update(){
     window.__roiLast=null;
     $("o-pay").textContent="Your estimate will appear here";
     if(badge){badge.className="roi-badge";badge.textContent="Ready when you are";}
-    if(sum) sum.textContent="Add the four basic details above to see your estimated payback and ROI. Your results will appear as soon as they’re complete.";
+    if(sum) sum.textContent="Enter the IME project cost above to see estimated payback and ROI. Labor assumptions are optional, so you can build a case without an existing staffing baseline.";
     ["o-npv","o-irr","o-run","o-net","o-fte","o-hrs","o-lab"].forEach(function(id){var el=$(id);if(el)el.textContent="—";});
     ["o-drv-labor","o-drv-safety","o-drv-other","o-drv-cost"].forEach(function(id){var el=$(id);if(el)el.textContent="—";});
     var basis=$("o-basis");if(basis)basis.textContent="Enter the IME project cost to calculate your estimate. Labor assumptions are optional when there is no current staffing baseline.";
-    var wait=$("o-wait");if(wait)wait.textContent="Your cost-of-delay estimate will appear once all four basic inputs are complete.";
+    var wait=$("o-wait");if(wait)wait.textContent="Your cost-of-delay estimate will appear once the IME project cost is entered.";
     var nl=$("o-nl");if(nl)nl.textContent="Net gain over period";
     var chartEl=$("chart"),tblEl=$("tbl"),grid=$("scenarioGrid"),be=$("roiBreakEven");
     if(chartEl)chartEl.innerHTML="";
