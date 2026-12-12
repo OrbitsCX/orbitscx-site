@@ -7819,3 +7819,21 @@ box-shadow:0 0 0 5px rgba(71,106,149,.16),0 8px 18px rgba(14,20,25,.2),inset 0 1
   .people-promise-grid article{padding:23px 21px 25px}
   .people-promise-grid article>span{margin-bottom:18px}
 }
+
+
+/* v616 — restore the Paid Discovery Work icon badge treatment on the people tiles.
+   The broader article > span rule was overriding the icon discs and reducing contrast. */
+.people-promise-grid article>span.start-icon{
+  position:relative!important;display:grid!important;place-items:center!important;
+  width:56px!important;height:56px!important;min-width:56px!important;
+  margin:0 0 22px!important;padding:0!important;border:0!important;border-radius:50%!important;
+  color:#f3ebe3!important;font:inherit!important;letter-spacing:normal!important;
+  text-transform:none!important;
+  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 42%),linear-gradient(160deg,#c08468 0%,#a9705a 48%,#8a5440 100%)!important;
+  box-shadow:0 0 0 2px #d9ab96,0 8px 18px rgba(14,20,25,.22),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -2px 3px rgba(14,20,25,.28)!important;
+}
+.people-promise-grid article>span.start-icon svg{
+  display:block!important;width:26px!important;height:26px!important;
+  color:#fff7f0!important;stroke:#fff7f0!important;opacity:1!important;
+  filter:drop-shadow(0 1px 1px rgba(35,20,14,.4))!important;
+}
