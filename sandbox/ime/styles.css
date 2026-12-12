@@ -7736,12 +7736,14 @@ header svg.tb-logo [stroke="#fff"],header svg.tb-logo [stroke="#FFF"],header svg
 .people-promise-head h2{font-size:clamp(30px,3.8vw,46px);line-height:1.08;letter-spacing:-.025em;margin-bottom:15px;color:var(--ink)}
 .people-promise-head p{max-width:none;margin:0;color:var(--mut);font-size:18px;line-height:1.6}
 @media(min-width:1100px){.people-promise-head h2{white-space:nowrap}}
-.people-promise-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.people-promise-grid article{padding:24px 24px 26px;background:#fff;border:1px solid #ddd7d0;border-top:3px solid var(--sand);min-width:0}
-.people-promise-grid article>span{display:block;margin-bottom:17px;color:var(--sand);font:800 12px Archivo,sans-serif;letter-spacing:.12em}
-.people-promise-grid h3{font-size:22px;line-height:1.15;margin-bottom:10px;color:var(--ink)}
-.people-promise-grid p{font-size:16px;line-height:1.55;color:var(--mut)}
-@media(max-width:760px){.people-promise{padding:48px 0}.people-promise-head{text-align:left}.people-promise-head p{margin:0}.people-promise-grid{grid-template-columns:1fr}.people-promise-grid article{padding:20px}}
+/* Match the Paid Discovery Work tile treatment; these are editorial panels, not controls. */
+.people-promise-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.people-promise-grid article{position:relative;padding:30px 28px 30px;background:#fff;border:1px solid var(--line);border-top:3px solid var(--sand);box-shadow:0 14px 34px rgba(14,20,25,.06);min-width:0;cursor:default}
+.people-promise-grid article>span{display:block;margin:0 0 18px;color:var(--sand);font:800 13px Archivo,sans-serif;letter-spacing:.12em}
+.people-promise-grid h3{font:800 clamp(22px,2.2vw,26px)/1.1 Archivo,sans-serif;letter-spacing:-.02em;margin:0 0 12px;color:var(--ink)}
+.people-promise-grid p{margin:0;font-size:17px;line-height:1.55;color:var(--mut)}
+@media(max-width:900px){.people-promise-grid{grid-template-columns:1fr;gap:16px}}
+@media(max-width:760px){.people-promise{padding:48px 0}.people-promise-head{text-align:left}.people-promise-head p{margin:0}.people-promise-grid article{padding:24px 22px}}
 .roi-path-guide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 18px}
 .roi-path-guide>div{display:grid;gap:5px;padding:13px 15px;background:#f7f5f2;border:1px solid var(--line);border-left:3px solid var(--blue)}
 .roi-path-guide strong{font:700 14px Archivo,sans-serif;color:var(--ink)}
