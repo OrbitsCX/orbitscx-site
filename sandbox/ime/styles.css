@@ -7731,10 +7731,10 @@ header svg.tb-logo [stroke="#fff"],header svg.tb-logo [stroke="#FFF"],header svg
 
 /* v613 — employee safety, workforce and production value */
 .people-promise{padding:66px 0 72px;background:#f3f1ee;border-top:1px solid #e5e0da;border-bottom:1px solid #e5e0da}
-.people-promise-head{max-width:850px;margin:0 auto 30px;text-align:center}
+.people-promise-head{max-width:850px;margin:0 0 30px;text-align:left}
 .people-promise-head .section-kicker{display:block;margin-bottom:13px;color:var(--sand)}
 .people-promise-head h2{font-size:clamp(30px,3.8vw,46px);line-height:1.08;letter-spacing:-.025em;margin-bottom:15px;color:var(--ink)}
-.people-promise-head p{max-width:760px;margin:0 auto;color:var(--mut);font-size:18px;line-height:1.6}
+.people-promise-head p{max-width:760px;margin:0;color:var(--mut);font-size:18px;line-height:1.6}
 .people-promise-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .people-promise-grid article{padding:24px 24px 26px;background:#fff;border:1px solid #ddd7d0;border-top:3px solid var(--sand);min-width:0}
 .people-promise-grid article>span{display:block;margin-bottom:17px;color:var(--sand);font:800 12px Archivo,sans-serif;letter-spacing:.12em}
