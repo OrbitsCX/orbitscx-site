@@ -1,6 +1,6 @@
 (function(){
 var $=function(i){return document.getElementById(i)};
-var ids=["capex","setup","training","disruption","supp","maintenance","software","consumables","ops","realize","shifts","hps","days","rate","esc","uptime","ramp","quality","overtime","throughput","avoided","other","safetyClaims","safetyLostTime","safetyAdmin","safetyReduction","disc","yrs","lag","residual","tax","taxrate","dep","stSafety","stQuality","stStaffing","stCapacity","stShift","stScale"];
+var ids=["capex","setup","training","disruption","supp","maintenance","software","consumables","ops","realize","shifts","hps","days","rate","esc","uptime","ramp","quality","overtime","throughput","avoided","other","safetyClaims","safetyLostTime","safetyAdmin","safetyReduction","safetyMethod","safetyFrequency","safetyIncidentCost","safetyRiskReduction","disc","yrs","lag","residual","tax","taxrate","dep","stSafety","stQuality","stStaffing","stCapacity","stShift","stScale"];
 function num(i){
   var el=$(i); if(!el) return 0;
   var v=parseFloat(String(el.value).replace(/,/g,""));
@@ -58,11 +58,14 @@ function calc(){
   var up=clamp(num("uptime"),0,100)/100;
   var ramp=clamp(num("ramp"),0,100)/100;
   var other=Math.max(0,num("other"));
-  var safetyClaims=Math.max(0,num("safetyClaims"));
-  var safetyLostTime=Math.max(0,num("safetyLostTime"));
-  var safetyAdmin=Math.max(0,num("safetyAdmin"));
-  var safetyBase=safetyClaims+safetyLostTime+safetyAdmin;
-  var safetyReduction=clamp(num("safetyReduction"),0,100)/100;
+  var safetyMethod=$("safetyMethod")?$("safetyMethod").value:"history";
+  var safetyClaims=safetyMethod==="history"?Math.max(0,num("safetyClaims")):0;
+  var safetyLostTime=safetyMethod==="history"?Math.max(0,num("safetyLostTime")):0;
+  var safetyAdmin=safetyMethod==="history"?Math.max(0,num("safetyAdmin")):0;
+  var safetyFrequency=safetyMethod==="expected"?Math.max(0,num("safetyFrequency")):0;
+  var safetyIncidentCost=safetyMethod==="expected"?Math.max(0,num("safetyIncidentCost")):0;
+  var safetyBase=safetyMethod==="history"?safetyClaims+safetyLostTime+safetyAdmin:safetyFrequency*safetyIncidentCost;
+  var safetyReduction=clamp(num(safetyMethod==="history"?"safetyReduction":"safetyRiskReduction"),0,100)/100;
   var safetyBenefit=safetyBase*safetyReduction;
   var supp=clamp(num("supp"),0,30)/100;
   var disc=clamp(num("disc"),0,40)/100;
@@ -148,7 +151,7 @@ function calc(){
     npv:npv(cf,disc),irr:rr,
     run:fullRun,net:cum[cum.length-1],N:N,capex:capex,initial:initial,setup:setup,training:training,disruption:disruption,
     maintenance:maintenance,software:software,consumables:consumables,realize:realize,quality:quality,overtime:overtime,throughput:throughput,avoided:avoided,other:other,
-    safetyClaims:safetyClaims,safetyLostTime:safetyLostTime,safetyAdmin:safetyAdmin,safetyBase:safetyBase,safetyReduction:safetyReduction,safetyBenefit:safetyBenefit,
+    safetyMethod:safetyMethod,safetyClaims:safetyClaims,safetyLostTime:safetyLostTime,safetyAdmin:safetyAdmin,safetyFrequency:safetyFrequency,safetyIncidentCost:safetyIncidentCost,safetyBase:safetyBase,safetyReduction:safetyReduction,safetyBenefit:safetyBenefit,
     laborBase:laborBase,hoursYr:hoursYr,fte:fte,useTax:useTax,discount:disc,
     lagM:lagM,residual:residual,depYrs:depYrs,
     laborRun:fullLabor*scenario,
@@ -262,6 +265,8 @@ function renderScenarios(r){
   be.innerHTML='<h3>Break-even sensitivity</h3><p class="fine">'+breakEven(r).txt+' This is a mathematical sensitivity, not a forecast; validate the benefit assumptions with operations and finance.</p>';
 }
 function update(){
+  var safetyMethodEl=$("safetyMethod");
+  if(safetyMethodEl){var hist=$("safetyHistoryFields"),expected=$("safetyExpectedFields");if(hist)hist.hidden=safetyMethodEl.value!=="history";if(expected)expected.hidden=safetyMethodEl.value!=="expected";}
   var taxrow=$("taxrow");
   if(taxrow) taxrow.hidden=!($("tax")&&$("tax").checked);
   // Do not show a calculated payback until all four core questions are answered.
@@ -361,7 +366,13 @@ function update(){
   if(hrsEl) hrsEl.textContent=r.hoursYr.toLocaleString("en-US",{maximumFractionDigits:0});
   if(labEl) labEl.textContent=money(r.laborBase);
   // Cost of waiting
-  var safetyPreview=$("safetyBenefitPreview"); if(safetyPreview) safetyPreview.textContent="Estimated annual safety-related savings: "+money(r.safetyBenefit,true)+" ("+money(r.safetyBase,true)+" attributable annual costs × "+Math.round(r.safetyReduction*100)+"% expected reduction).";
+  var safetyHistory=$("safetyHistoryFields"),safetyExpected=$("safetyExpectedFields");
+  if(safetyHistory)safetyHistory.hidden=r.safetyMethod!=="history";
+  if(safetyExpected)safetyExpected.hidden=r.safetyMethod!=="expected";
+  var safetyPreview=$("safetyBenefitPreview");
+  if(safetyPreview)safetyPreview.textContent=r.safetyMethod==="history"
+    ?"Estimated annual safety-related savings: "+money(r.safetyBenefit,true)+" ("+money(r.safetyBase,true)+" documented annual costs × "+Math.round(r.safetyReduction*100)+"% expected reduction)."
+    :"Estimated annual safety-related savings: "+money(r.safetyBenefit,true)+" ("+r.safetyFrequency.toFixed(2)+" incidents/year × "+money(r.safetyIncidentCost,true)+" per incident × "+Math.round(r.safetyReduction*100)+"% expected reduction).";
   var waitEl=$("o-wait");
   if(waitEl){
     var dly=delayInfo(r);
@@ -439,12 +450,12 @@ function escHTML(v){
   });
 }
 function reportAssumptions(taxOn){
-  var MONEY={capex:1,setup:1,training:1,disruption:1,maintenance:1,software:1,consumables:1,quality:1,overtime:1,throughput:1,avoided:1,other:1,residual:1,safetyClaims:1,safetyLostTime:1,safetyAdmin:1};
-  var PCT={realize:1,esc:1,uptime:1,ramp:1,disc:1,taxrate:1,safetyReduction:1};
+  var MONEY={capex:1,setup:1,training:1,disruption:1,maintenance:1,software:1,consumables:1,quality:1,overtime:1,throughput:1,avoided:1,other:1,residual:1,safetyClaims:1,safetyLostTime:1,safetyAdmin:1,safetyIncidentCost:1};
+  var PCT={realize:1,esc:1,uptime:1,ramp:1,disc:1,taxrate:1,safetyReduction:1,safetyRiskReduction:1};
   var groups=[
     {title:"Investment and ownership costs",rows:[["capex","Cell and installation cost"],["setup","Customer-side costs outside the IME quote (one-time)"],["training","Training and changeover (one-time)"],["disruption","Production loss during install"],["maintenance","Annual maintenance and repairs"],["software","Annual software and licenses"],["consumables","Annual tooling, consumables and other operating costs"],["supp","Annual support after first 12 production months"]]},
     {title:"Labor and staffing",rows:[["ops","Operator assignments per shift"],["shifts","Shifts per day"],["hps","Hours per shift"],["days","Operating days per year"],["rate","Burdened labor rate"],["esc","Yearly wage growth"],["realize","Share of labor value captured"]]},
-    {title:"Performance and annual benefits",rows:[["uptime","System availability"],["ramp","Ramp during first 12 months of production"],["quality","Scrap and rework reduction"],["overtime","Overtime and temporary labor reduction"],["throughput","Value of added capacity or speed"],["avoided","Avoided future hires or vacancies"],["other","Other annual benefits"],["safetyClaims","Medical and workers’ compensation costs attributable to this process"],["safetyLostTime","Lost-time, replacement labor and disruption costs"],["safetyAdmin","Incident administration and other documented costs"],["safetyReduction","Expected reduction in attributable safety costs"]]},
+    {title:"Performance and annual benefits",rows:[["uptime","System availability"],["ramp","Ramp during first 12 months of production"],["quality","Scrap and rework reduction"],["overtime","Overtime and temporary labor reduction"],["throughput","Value of added capacity or speed"],["avoided","Avoided future hires or vacancies"],["other","Other annual benefits"],["safetyMethod","Safety valuation method"],["safetyClaims","Medical and workers’ compensation costs attributable to this process"],["safetyLostTime","Lost-time, replacement labor and disruption costs"],["safetyAdmin","Incident administration and other documented costs"],["safetyReduction","Expected reduction in attributable safety costs"],["safetyFrequency","Estimated incidents per year"],["safetyIncidentCost","Estimated total cost per incident"],["safetyRiskReduction","Expected reduction in exposure"]]},
     {title:"Financial settings",rows:[["disc","Discount rate"],["yrs","Analysis period"],["lag","Months until benefits start"],["residual","Residual value at end of period"],["tax","Income tax effects"],["taxrate","Tax rate"],["dep","Depreciation period (straight-line, cell cost only)"]]}
   ];
   var html="";
