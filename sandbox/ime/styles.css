@@ -7966,3 +7966,10 @@ box-shadow:0 0 0 5px rgba(71,106,149,.16),0 8px 18px rgba(14,20,25,.2),inset 0 1
   .start-steps .start-step:hover,.people-promise-grid article.start-step:hover,
   .start-steps .start-step:hover>.start-icon,.people-promise-grid article.start-step:hover>.start-icon{transform:none!important}
 }
+
+
+/* v619: tighten the space between the icon badge and heading to match the other capability tiles. */
+.start-steps .start-step>.start-icon,
+.people-promise-grid article.start-step>.start-icon{margin-bottom:12px!important}
+.start-steps .start-step h3,
+.people-promise-grid article.start-step h3{margin-top:0!important}
