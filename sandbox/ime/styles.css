@@ -7753,3 +7753,13 @@ header svg.tb-logo [stroke="#fff"],header svg.tb-logo [stroke="#FFF"],header svg
 .roi-safety-preview{margin:12px 0 4px;padding:10px 12px;background:#fff;border:1px solid var(--line);font:700 15px Archivo,sans-serif;color:var(--blue-d)}
 .roi-drivers{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:760px){.roi-path-guide{grid-template-columns:1fr}.roi-drivers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* v614 — keep ROI results alongside the longer input column while scrolling. */
+@media(min-width:901px){
+  #roi .roi{overflow:visible!important}
+  #roi .roi-out{position:sticky!important;top:112px;align-self:start}
+}
+@media(max-width:900px){
+  #roi .roi-out{position:static!important}
+}
