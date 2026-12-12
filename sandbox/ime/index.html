@@ -631,7 +631,7 @@ T(start,2200);
 <div class="section-head-major">
 <span class="section-kicker">ROI &amp; BUSINESS CASE</span>
 <h2>Build your automation business case</h2>
-<p>Start with your IME quote or ROM project cost. Add current staffing and labor assumptions when the process has an existing labor baseline. If the project creates new capacity or automates a process that is not currently staffed, leave those labor fields blank and build the case with capacity, avoided hires, safety and other measurable benefits.</p>
+<p>Manufacturers often reach an automation tipping point when a process becomes difficult to staff, exposes people to risk, or cannot keep pace with production needs. Start with your IME quote or ROM project cost, then build the case around the value that matters in this operation: labor productivity, avoided hires, additional capacity, quality and safety risk reduction. A current labor baseline is not required.</p>
 <p class="roi-rom-note"><strong>Using a ROM estimate?</strong> Treat the results as an early planning case; the project cost is still a preliminary assumption. Once IME issues a formal quote for the agreed scope, use that quoted price as your project-cost input. IME stands behind its formal quote for that scope. Any proposed scope change—and its cost or schedule impact—is discussed with you before proceeding.</p>
 </div>
 </div>
@@ -676,8 +676,12 @@ T(start,2200);
 <div class="two"><label>Annual value of additional capacity / speed<span class="u"><i>$</i><input autocomplete="off" data-money="" id="throughput" inputmode="numeric" type="text" value="10,000"/></span></label><label>Avoided future hires / vacancies<span class="u"><i>$</i><input autocomplete="off" data-money="" id="avoided" inputmode="numeric" type="text" value="0"/></span></label></div>
 <label>Other annual benefits (document separately)<span class="u"><i>$</i><input autocomplete="off" data-money="" id="other" inputmode="numeric" type="text" value="0"/></span></label>
 <div class="roi-safety-panel">
-<div class="roi-input-group-title">Safety &amp; injury cost reduction</div>
-<p class="fine">Enter annual costs attributable to the specific process being automated. Use actual claim and operating data where available. If there is no injury history, leave these amounts at zero and document the exposure as a strategic safety benefit below.</p>
+<div class="roi-input-group-title">Safety risk &amp; injury cost reduction</div>
+<p class="fine">Safety can be a reason to automate even when a process has not produced a claim. Choose the method that best reflects the evidence you have. Use one method for a given exposure—not both.</p>
+<label>How would you like to value the current safety exposure?
+<select id="safetyMethod"><option value="history" selected>Actual incident and operating-cost history</option><option value="expected">Expected cost of a potential incident</option></select></label>
+<div id="safetyHistoryFields">
+<p class="fine">Use annual costs attributable to this process, based on claims and operating records.</p>
 <div class="two">
 <label>Medical and workers’ compensation costs<span class="u"><i>$</i><input autocomplete="off" data-money="" id="safetyClaims" inputmode="numeric" type="text" value="0"/></span></label>
 <label>Lost-time, replacement labor and disruption costs<span class="u"><i>$</i><input autocomplete="off" data-money="" id="safetyLostTime" inputmode="numeric" type="text" value="0"/></span></label>
@@ -686,8 +690,18 @@ T(start,2200);
 <label>Incident administration, training and other documented costs<span class="u"><i>$</i><input autocomplete="off" data-money="" id="safetyAdmin" inputmode="numeric" type="text" value="0"/></span></label>
 <label>Expected reduction attributable to automation<span class="u"><input id="safetyReduction" max="100" min="0" step="5" type="number" value="0"/><i>%</i></span></label>
 </div>
+</div>
+<div id="safetyExpectedFields" hidden>
+<p class="fine">For a known hazard with limited incident history, estimate the average frequency and total cost of a potential incident. A frequency of 0.10 means one incident in ten years on average.</p>
+<div class="two">
+<label>Estimated incidents per year<span class="u"><input id="safetyFrequency" min="0" max="10" step="0.01" type="number" value="0"/></span></label>
+<label>Estimated total cost per incident<span class="u"><i>$</i><input autocomplete="off" data-money="" id="safetyIncidentCost" inputmode="numeric" type="text" value="0"/></span></label>
+</div>
+<label>Expected reduction in this exposure from automation<span class="u"><input id="safetyRiskReduction" max="100" min="0" step="5" type="number" value="0"/><i>%</i></span></label>
+<p class="fine">Base frequency and cost assumptions on your safety assessment, incident history, insurer or other documented source. This is an expected financial-loss model—not a complete safety assessment or a valuation of human life.</p>
+</div>
 <p aria-live="polite" class="roi-safety-preview" id="safetyBenefitPreview">Estimated annual safety-related savings: $0</p>
-<p class="fine">The model applies the expected reduction only to the costs entered here. Do not include general insurance premiums unless your insurer has confirmed a specific reduction. Avoid counting the same overtime, replacement labor or lost production in another benefit field.</p>
+<p class="fine">The selected method feeds the safety benefit into the financial model. Do not assume insurance premiums fall unless your insurer confirms a specific reduction. Avoid counting the same overtime, replacement labor or lost production in another benefit field. Do not include fines, penalties or speculative legal costs.</p>
 </div>
 </fieldset></details>
 <details class="roi-section-more"><summary><span><strong>Fine-tune for finance and leadership (optional)</strong><small>Discount rate, analysis period, tax and strategic factors</small></span><span aria-hidden="true" class="roi-chevron">+</span></summary><fieldset><legend>Financial assumptions</legend>
