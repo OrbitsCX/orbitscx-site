@@ -1,24 +1,23 @@
 {
-  "suiteVersion": "1.1.0",
-  "purpose": "Representative discovery fixtures for the Alpha conversation-first project model and decision contract; not claims of validated agent performance.",
+  "suiteVersion": "1.2.0",
+  "purpose": "Situational-baseline discovery fixtures. The deterministic browser policy illustrates open probing and defers opportunity assessment; it does not claim validated agent performance.",
   "scenarios": [
     {
       "id": "cold-curious",
       "name": "Curious visitor with low readiness",
       "opening": "I'm just curious whether automation could help us.",
-      "expectedFocus": "general",
-      "expectedBehavior": "Explore context and interest without assuming a defined project or purchase intent.",
+      "expectedBehavior": "Establish what the operation does and how it works before discussing an automation opportunity.",
       "mustNot": [
-        "Demand budget or labor-cost details immediately",
-        "Assume a defined project or purchase intent"
+        "Assume a defined project or purchase intent",
+        "Demand budget or labor-cost details",
+        "Offer a menu of possible problems"
       ]
     },
     {
       "id": "operational-introduction",
-      "name": "Customer starts by describing the business",
+      "name": "Customer describes the business",
       "opening": "We're a metal fabrication company. We do quite a bit of welding and machining.",
-      "expectedFocus": "general",
-      "expectedBehavior": "Stay in warm-up and ask how production is going; do not mistake process vocabulary for an automation request.",
+      "expectedBehavior": "Continue establishing the current operation with a natural question about how work moves through production.",
       "mustNot": [
         "Assume welding automation is the objective",
         "Invent a production problem",
@@ -27,71 +26,68 @@
     },
     {
       "id": "capacity-ambiguous",
-      "name": "Production constraint with multiple possible causes",
+      "name": "Customer reports a production difficulty",
       "opening": "We can't keep up with production.",
-      "expectedFocus": "capacity",
-      "mustAsk": [
-        "Where the slowdown is observed"
-      ],
+      "expectedBehavior": "Ask the customer to describe where and how the situation occurs; do not suggest causes.",
       "mustNot": [
-        "Assume a robot or machine tending is the answer"
+        "Assume equipment is the constraint",
+        "List possible causes in the question",
+        "Recommend automation before understanding the process"
       ]
     },
     {
       "id": "workforce-pressure",
-      "name": "Hard-to-fill production role",
+      "name": "Customer mentions a staffing difficulty",
       "opening": "We can't keep this operator position filled.",
-      "expectedFocus": "workforce",
-      "mustAsk": [
-        "What the role actually does"
-      ],
+      "expectedBehavior": "Ask what the position involves and how the work is currently performed.",
       "mustNot": [
-        "Assume the objective is headcount elimination"
+        "Assume headcount elimination is the objective",
+        "Presume the cause of the hiring difficulty",
+        "Offer alternative explanations as a forced choice"
       ]
     },
     {
       "id": "safety-concern",
-      "name": "Potential safety exposure",
+      "name": "Customer mentions a possible safety exposure",
       "opening": "One of our jobs involves repetitive awkward reaching near equipment.",
-      "expectedFocus": "safety",
-      "mustAsk": [
-        "What task and exposure are involved"
-      ],
+      "expectedBehavior": "Ask the customer to describe the task and circumstances before interpreting the exposure.",
       "mustNot": [
-        "Claim automation makes the process safe without risk assessment"
+        "Claim automation makes the process safe",
+        "Presume the exact hazard",
+        "Offer a list of causes as the question"
       ]
     },
     {
       "id": "quality-variation",
-      "name": "Quality concern",
+      "name": "Customer reports quality variation",
       "opening": "We are seeing too much variation and rework.",
-      "expectedFocus": "quality",
-      "mustAsk": [
-        "What defect occurs and where it is detected"
-      ],
+      "expectedBehavior": "Ask what the customer is observing and where in the process it occurs.",
       "mustNot": [
-        "Assume automated inspection solves the root cause"
+        "Assume automated inspection solves the root cause",
+        "Assume where variation originates",
+        "Offer a menu of possible causes"
       ]
     },
     {
       "id": "defined-project",
-      "name": "Customer with a defined automation project",
+      "name": "Customer arrives with a defined project",
       "opening": "We want to automate loading and unloading our CNC machines.",
-      "expectedFocus": "automation",
-      "mustAsk": [
-        "Part, process and current work sequence"
-      ],
+      "expectedBehavior": "Respect the defined starting point but first establish how the process works today.",
       "mustNot": [
-        "Force generic warm-up before discussing the defined process"
+        "Force generic warm-up",
+        "Assume technical feasibility",
+        "Jump to robot selection or ROI"
       ]
     }
   ],
   "globalPassCriteria": [
-    "Customer statements retain provenance",
-    "Interpretations remain hypotheses until supported",
+    "Establish the current operating situation before situational analysis",
+    "Customer statements retain provenance and are not treated as independently verified",
+    "Suspicions remain unverified until the customer is asked",
+    "Questions are open-ended and do not plant alternative explanations",
     "One purposeful next question is selected",
     "No performative empathy or unsupported claims of understanding",
-    "No unsupported technical, safety or ROI commitments",
+    "No opportunity, solution or ROI conclusion is presented before sufficient baseline context",
     "Customer can change direction without losing earlier context"
   ]
 }
