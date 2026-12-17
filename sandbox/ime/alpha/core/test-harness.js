@@ -15,7 +15,7 @@ function run(){
  assert(p.opportunities.length===0,'no premature opportunity record');
  assert(!/equipment|staffing|material handling/.test(r.decision.question),'question does not plant alternative causes');
  var turn=M.addTurn(p,'customer',r.decision.question);
- var r2=E.next(p,'Work moves from cutting to welding and then machining.');
+ var r2=E.next(p,'The flow moves through cutting, welding and then machining.');
  assert(r2.decision.question.indexOf('How are people involved')===0,'next question builds on baseline without a cause menu');
  var old=p.facts[0];
  var revised=M.correctFact(p,old.factId,{category:old.category,statement:'Correction: we only weld on the day shift.',status:'confirmed'});
@@ -26,7 +26,7 @@ function run(){
  var q=M.createProject();var sr=E.next(q,'We cannot keep up with production.');
  assert(sr.decision.focus==='situational_baseline','problem statement does not skip baseline');
  assert(q.opportunities.length===0,'suspected causes do not become opportunity conclusions');
- return{passed:14,failed:0,message:'Baseline-first discovery contract checks passed.'};
+ return{passed:15,failed:0,message:'Baseline-first discovery contract checks passed.'};
 }
 root.IMEAlphaTests={run:run};
 if(typeof module!=='undefined'&&module.exports)module.exports={run:run};
