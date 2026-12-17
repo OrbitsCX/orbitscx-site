@@ -28,5 +28,10 @@ The production model adapter must return schema-constrained structured output. P
 ## Security and integration boundary
 Never place model-provider API keys in browser JavaScript. Production connection requires server-side orchestration, authentication and authorization, rate limits, input/output validation, secure secret management, privacy disclosures and controlled persistence. This static Alpha keeps project state in current page memory and does not transmit it.
 
+## Conversational behavior: listen, assess, advance
+The opening is conversational, not a menu or questionnaire. The agent invites the customer to describe the operation in their own terms. It then assesses what was actually said and selects one relevant next contribution. If the customer is only describing the business, the demo stays in warm-up and asks about the operation rather than inventing a problem. If the customer identifies a concern or a defined automation idea, the next question probes that subject directly.
+
+The agent does not perform empathy, claim understanding, presume feelings or repeat statements merely to sound attentive. Psychological awareness informs question selection, pacing and depth; it is not expressed as simulated emotional intimacy. Warmth comes from respectful, relevant and useful conversation. The deterministic browser demo illustrates this rule but is not a substitute for a model capable of contextual interpretation.
+
 ## Next milestone
-Replace the deterministic demonstration policy with a server-side model adapter while preserving this project schema and decision contract. Add durable project storage only after identity, consent, retention and deletion behavior are defined.
+Replace the deterministic demonstration policy with a server-side model adapter that implements the listen-assess-advance decision contract while preserving this project schema. Add durable project storage only after identity, consent, retention and deletion behavior are defined.
