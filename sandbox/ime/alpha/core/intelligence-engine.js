@@ -12,7 +12,7 @@ function derive(p){
  var assembly=/\b(assembl\w*|put together|kit(?:ting)?|packag\w*)\b/i.test(text);
  var components=/\b(components?|parts|items|pieces|supplies|materials|kits?)\b/i.test(text);
  var steps=/\b(first|then|next|after that|finally|steps?|sequence|process starts|process begins)\b/i.test(text);
- var equipment=/\b(machine|equipment|conveyor|robot|press|cnc|fixture|tooling|workstation|table|sealer|labeler)\b/i.test(text);
+ var equipment=/\b(machine|equipment|conveyor|robot|press|cnc|fixture|tooling|workstation|sealer|labeler)\b/i.test(text);
  var people=/\b(people|employees|operators|workers|staff|team|assembler|assemblers)\b/i.test(text);
  var production=/\b(per shift|per day|per week|volume|units|orders|demand|throughput|capacity|cycle time|takt|shifts?)\b/i.test(text);
  var conditions=/\b(difficult|problem|issue|concern|behind|delay|downtime|scrap|rework|quality|safety|risk|shortage|struggl|can't|cannot|constraint|bottleneck)\b/i.test(text);
