@@ -30,7 +30,7 @@
     <section class="conversation-panel" aria-label="Conversation with the IME advisor">
       <div class="panel-heading">
         <div><span class="section-index">01 / SITUATIONAL DISCOVERY</span><h2>Establish the current situation.</h2></div>
-        <span class="live-state"><i></i> Ready when you are</span>
+        <span class="live-state"><i></i> Model connection required</span>
       </div>
       <div class="conversation" id="conversation" aria-live="polite">
         <div class="message agent-message">
@@ -44,8 +44,8 @@
       </div>
       <form class="composer" id="composer">
         <label class="sr-only" for="reply">Describe what's happening in your operation</label>
-        <textarea id="reply" rows="1" placeholder="Tell us a little about what's happening…" maxlength="1600"></textarea>
-        <button class="send" type="submit" aria-label="Send message"><span>Continue</span><b>↑</b></button>
+        <textarea id="reply" rows="1" placeholder="The advisor will be available when its model service is connected…" maxlength="1600" disabled></textarea>
+        <button class="send" type="submit" aria-label="Send message" disabled><span>Continue</span><b>↑</b></button>
         <div class="composer-foot"><span>We’ll build the picture from what you tell me, one part at a time.</span><span id="charCount">0 / 1600</span></div>
       </form>
       <div class="privacy-note"><span class="lock">⌑</span><span><strong id="saveState">Saved on this device.</strong> Saved conversations remain in this browser on this device. When connected, conversation content is sent to the configured AI model provider to generate responses; it does not sync across devices.</span></div>
