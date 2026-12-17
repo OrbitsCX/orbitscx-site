@@ -36,7 +36,10 @@ Output: selected next action, one next question, concise decision reason, update
 The production model adapter must return schema-constrained structured output. Private chain-of-thought is neither requested nor stored; concise decision metadata is sufficient for audit and evaluation.
 
 ## Security and integration boundary
-Never place model-provider API keys in browser JavaScript. Production connection requires server-side orchestration, authentication and authorization, rate limits, input/output validation, secure secret management, privacy disclosures and controlled persistence. This static Alpha keeps project state in current page memory and does not transmit it.
+Never place model-provider API keys in browser JavaScript. Production connection requires server-side orchestration, authentication and authorization, rate limits, input/output validation, secure secret management, privacy disclosures and controlled persistence. The Alpha now stores each project in browser localStorage and restores the most recently active conversation on return. Customers can open My conversations, resume an earlier project or start a separate conversation. This is device- and browser-specific storage, not account-based synchronization or a production backup; clearing browser storage can remove it. The demo does not transmit conversation content to IME.
+
+## Conversation continuity in Alpha
+The browser prototype auto-saves the structured project after each customer contribution and agent response. Multiple projects are kept separately under a versioned local storage key. The conversation transcript is reconstructed from project turns when resumed, and the situational baseline panel is rebuilt from saved evidence. This is a convenience prototype only: production continuity requires authenticated customer identity, server-side persistence, access controls, retention/deletion policy, encryption, and conflict/version handling for concurrent sessions.
 
 ## Next milestone
 Replace the deterministic demonstration policy with a server-side model adapter that implements situational-baseline discovery and the Listen → Assess → Advance contract while preserving project evidence provenance and customer control.
