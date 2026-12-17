@@ -12,7 +12,8 @@ function derive(p){
  var assembly=/\b(assembl\w*|put together|kit(?:ting)?|packag\w*)\b/i.test(text);
  var components=/\b(components?|parts|items|pieces|supplies|materials|kits?)\b/i.test(text);
  var steps=/\b(first|then|next|after that|finally|steps?|sequence|process starts|process begins)\b/i.test(text);
- var equipment=/\b(machine|equipment|conveyor|robot|press|cnc|fixture|tooling|workstation|sealer|labeler)\b/i.test(text);\n var workSurface=/\b(tables?|benches|workbenches)\b/i.test(text);
+ var equipment=/\b(machine|equipment|conveyor|robot|press|cnc|fixture|tooling|workstation|sealer|labeler)\b/i.test(text);
+ var workSurface=/\b(tables?|benches|workbenches)\b/i.test(text);
  var people=/\b(people|employees|operators|workers|staff|team|assembler|assemblers)\b/i.test(text);
  var production=/\b(per shift|per day|per week|volume|units|orders|demand|throughput|capacity|cycle time|takt|shifts?)\b/i.test(text);
  var conditions=/\b(difficult|problem|issue|concern|behind|delay|downtime|scrap|rework|quality|safety|risk|shortage|struggl|can't|cannot|constraint|bottleneck)\b/i.test(text);
@@ -22,7 +23,8 @@ function derive(p){
  if(assembly)known.push({label:'Work performed',value:manual?'Assembly is performed manually':'Assembly or kit preparation is part of the work'});
  if(components)known.push({label:'Materials',value:'The operation works with components, parts or materials'});
  if(steps)known.push({label:'Process detail',value:'Some process sequence or steps have been described'});
- if(workSurface)known.push({label:'Work surface',value:'Tables or benches have been mentioned as work surfaces'});\n if(equipment)known.push({label:'Equipment',value:'Production equipment or tools have been mentioned'});
+ if(workSurface)known.push({label:'Work surface',value:'Tables or benches have been mentioned as work surfaces'});
+ if(equipment)known.push({label:'Equipment',value:'Production equipment or tools have been mentioned'});
  if(people)known.push({label:'People',value:'People or operators have been mentioned'});
  if(production)known.push({label:'Production',value:'Production volume, demand or scheduling has been mentioned'});
  if(conditions)known.push({label:'Operating conditions',value:'A current operating condition or concern has been raised'});
