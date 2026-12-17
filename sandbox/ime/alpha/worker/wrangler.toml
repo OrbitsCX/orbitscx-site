@@ -1,0 +1,7 @@
+name = "ime-adaptive-agent-alpha"
+main = "worker.mjs"
+compatibility_date = "2026-12-17"
+workers_dev = true
+
+[vars]
+ALLOWED_ORIGINS = "https://orbitscx.com"
