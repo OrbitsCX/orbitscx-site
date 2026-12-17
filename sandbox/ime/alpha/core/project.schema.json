@@ -380,6 +380,60 @@
           }
         }
       }
+    },
+    "adaptiveContext": {
+      "type": "object",
+      "description": "Compact, auditable summary of the agent's current situational understanding and open inquiry.",
+      "properties": {
+        "version": {
+          "type": "string"
+        },
+        "known": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "openQuestions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "currentInquiry": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lastCustomerTurnId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "respondingToAgentTurnId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "updatedAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        }
+      }
     }
   }
 }
