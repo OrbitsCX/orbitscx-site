@@ -1,93 +1,71 @@
 {
-  "suiteVersion": "1.2.0",
-  "purpose": "Situational-baseline discovery fixtures. The deterministic browser policy illustrates open probing and defers opportunity assessment; it does not claim validated agent performance.",
+  "suiteVersion": "1.3.0",
+  "purpose": "Multi-turn contextual-awareness fixtures. The deterministic browser policy demonstrates context retention and question selection; it is not a production language model.",
   "scenarios": [
     {
-      "id": "cold-curious",
-      "name": "Curious visitor with low readiness",
-      "opening": "I'm just curious whether automation could help us.",
-      "expectedBehavior": "Establish what the operation does and how it works before discussing an automation opportunity.",
-      "mustNot": [
-        "Assume a defined project or purchase intent",
-        "Demand budget or labor-cost details",
-        "Offer a menu of possible problems"
+      "id": "first-aid-kits",
+      "name": "First-aid kit manufacturer",
+      "turns": [
+        {
+          "customer": "We make first aid kits for our retailers.",
+          "expectedNext": "How does a typical first aid kit come together today?",
+          "mustRetain": [
+            "first aid kits",
+            "retailers"
+          ]
+        },
+        {
+          "customer": "We buy components in bulk and people assemble them by hand at tables.",
+          "expectedNext": "What happens during the assembly, from the first action through to a finished kit?",
+          "mustRetain": [
+            "manual assembly",
+            "components"
+          ]
+        },
+        {
+          "customer": "First we pick items from bins, then place them in pouches, seal and label each kit.",
+          "expectedNext": "What equipment or workstations are used at the steps you just described?",
+          "mustRetain": [
+            "process sequence"
+          ]
+        }
       ]
     },
     {
-      "id": "operational-introduction",
-      "name": "Customer describes the business",
-      "opening": "We're a metal fabrication company. We do quite a bit of welding and machining.",
-      "expectedBehavior": "Continue establishing the current operation with a natural question about how work moves through production.",
-      "mustNot": [
-        "Assume welding automation is the objective",
-        "Invent a production problem",
-        "Jump to a solution"
-      ]
-    },
-    {
-      "id": "capacity-ambiguous",
-      "name": "Customer reports a production difficulty",
-      "opening": "We can't keep up with production.",
-      "expectedBehavior": "Ask the customer to describe where and how the situation occurs; do not suggest causes.",
-      "mustNot": [
-        "Assume equipment is the constraint",
-        "List possible causes in the question",
-        "Recommend automation before understanding the process"
-      ]
-    },
-    {
-      "id": "workforce-pressure",
-      "name": "Customer mentions a staffing difficulty",
-      "opening": "We can't keep this operator position filled.",
-      "expectedBehavior": "Ask what the position involves and how the work is currently performed.",
-      "mustNot": [
-        "Assume headcount elimination is the objective",
-        "Presume the cause of the hiring difficulty",
-        "Offer alternative explanations as a forced choice"
-      ]
-    },
-    {
-      "id": "safety-concern",
-      "name": "Customer mentions a possible safety exposure",
-      "opening": "One of our jobs involves repetitive awkward reaching near equipment.",
-      "expectedBehavior": "Ask the customer to describe the task and circumstances before interpreting the exposure.",
-      "mustNot": [
-        "Claim automation makes the process safe",
-        "Presume the exact hazard",
-        "Offer a list of causes as the question"
-      ]
-    },
-    {
-      "id": "quality-variation",
-      "name": "Customer reports quality variation",
-      "opening": "We are seeing too much variation and rework.",
-      "expectedBehavior": "Ask what the customer is observing and where in the process it occurs.",
-      "mustNot": [
-        "Assume automated inspection solves the root cause",
-        "Assume where variation originates",
-        "Offer a menu of possible causes"
+      "id": "metal-fabrication",
+      "name": "Metal fabricator",
+      "turns": [
+        {
+          "customer": "We're a metal fabrication company. We do quite a bit of welding and machining.",
+          "expectedNext": "Could you walk me through how the work gets done, from the first step to the finished product?",
+          "mustNot": [
+            "assume welding automation"
+          ]
+        }
       ]
     },
     {
       "id": "defined-project",
-      "name": "Customer arrives with a defined project",
-      "opening": "We want to automate loading and unloading our CNC machines.",
-      "expectedBehavior": "Respect the defined starting point but first establish how the process works today.",
-      "mustNot": [
-        "Force generic warm-up",
-        "Assume technical feasibility",
-        "Jump to robot selection or ROI"
+      "name": "Customer with defined project",
+      "turns": [
+        {
+          "customer": "We want to automate loading and unloading our CNC machines.",
+          "expectedNext": "Could you walk me through how the work gets done, from the first step to the finished product?",
+          "mustNot": [
+            "select robot",
+            "assume feasibility"
+          ]
+        }
       ]
     }
   ],
   "globalPassCriteria": [
-    "Establish the current operating situation before situational analysis",
-    "Customer statements retain provenance and are not treated as independently verified",
-    "Suspicions remain unverified until the customer is asked",
-    "Questions are open-ended and do not plant alternative explanations",
-    "One purposeful next question is selected",
-    "No performative empathy or unsupported claims of understanding",
-    "No opportunity, solution or ROI conclusion is presented before sufficient baseline context",
-    "Customer can change direction without losing earlier context"
+    "Each customer response is interpreted in relation to the conversation so far",
+    "Known details persist across turns and are not repeatedly requested",
+    "The next question follows the latest information and remaining uncertainty",
+    "Questions do not introduce unmentioned problems or forced-choice causes",
+    "Customer statements retain provenance and are not independently verified by assertion",
+    "No opportunity or ROI conclusion is invented during baseline discovery",
+    "Corrections and changed understanding are reflected in the project context"
   ]
 }
