@@ -13,16 +13,15 @@ function addMessage(text,kind){
  body.appendChild(speaker);body.appendChild(p);wrap.appendChild(avatar);wrap.appendChild(body);conversation.appendChild(wrap);
 }
 function renderAnalysis(result){
- var first=project.facts.find(function(f){return f.current!==false&&f.status==='confirmed'});
- document.getElementById('heard').textContent=first?first.statement:'Your description will help establish the current situation.';
+ var statements=project.facts.filter(function(f){return f.current!==false&&f.category==='situational_baseline'});
+ document.getElementById('heard').textContent=statements.length?statements.slice(0,3).map(function(f){return f.statement}).join(' · '):'Your description will establish the current situation.';
  var list=document.getElementById('areas');list.replaceChildren();
  result.areas.forEach(function(item){var li=document.createElement('li');li.textContent=item;list.appendChild(li)});
  document.getElementById('opportunity').textContent=result.opportunity.description;
- document.getElementById('analysisStatus').textContent=project.facts.length+' customer statement'+(project.facts.length===1?'':'s')+' captured · '+project.opportunities.length+' emerging opportunity';
+ document.getElementById('analysisStatus').textContent='Situational baseline in progress · '+statements.length+' customer contribution'+(statements.length===1?'':'s');
  document.querySelector('.status-dot').style.background='#718b78';
- var evidence=document.querySelector('.evidence-note');
- evidence.textContent='Customer statements are recorded as stated, not independently verified. Opportunity interpretations remain hypotheses until investigated.';
- var tag=document.querySelector('.draft-tag');tag.textContent='PRELIMINARY';
+ document.querySelector('.evidence-note').textContent='Customer statements are recorded as stated, not independently verified. Interpretations and possible causes must be checked with the customer before they enter the analysis.';
+ document.querySelector('.draft-tag').textContent='BASELINE';
 }
 function resize(){input.style.height='auto';input.style.height=Math.min(input.scrollHeight,130)+'px'}
 function submit(text){
@@ -32,7 +31,7 @@ function submit(text){
  var result=window.IMEIntelligence.next(project,text);
  window.IMEProjectModel.addTurn(project,'agent',result.decision.question);
  input.value='';resize();count.textContent='0 / 1600';
- var live=document.getElementById('analysisStatus');live.textContent='Considering the operating context…';
+ document.getElementById('analysisStatus').textContent='Considering the operating context…';
  window.setTimeout(function(){
   addMessage(result.decision.question,'agent');
   renderAnalysis(result);
