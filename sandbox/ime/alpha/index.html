@@ -35,8 +35,8 @@
         <div class="message agent-message">
           <div class="avatar">IME</div>
           <div class="message-body">
-            <span class="speaker">IME ADVISOR <span>·</span> HERE TO HELP</span>
-            <p>Let's start by understanding the operation as it runs today. What do you make, and how does the work get done?</p>
+            <span class="speaker">IME ADVISOR <span>·</span> CONTEXTUAL DEMO</span>
+            <p>Let’s start with the operation itself. What do you make, and who do you make it for?</p>
             <p class="message-support">We’ll build the picture from what you tell me, one part at a time.</p>
           </div>
         </div>
@@ -57,19 +57,24 @@
       <p class="analysis-intro">This working summary records what we establish about the operation before assessing causes or opportunities.</p>
       <div class="analysis-status"><span class="status-dot"></span><span id="analysisStatus">Waiting for your description</span></div>
       <div class="analysis-section">
-        <div class="analysis-label"><span>01</span> WHAT YOU'VE DESCRIBED</div>
+        <div class="analysis-label"><span>01</span> WHAT THE AGENT HAS ESTABLISHED</div>
         <p id="heard" class="empty-copy">Your description will help establish the current situation.</p>
+        <div id="known" class="context-list"><p class="empty-copy">No details established yet.</p></div>
       </div>
       <div class="analysis-section">
-        <div class="analysis-label"><span>02</span> BASELINE STILL TO ESTABLISH</div>
+        <div class="analysis-label"><span>02</span> STILL TO UNDERSTAND</div>
         <ul id="areas" class="analysis-list"><li class="muted-item">Operational context</li><li class="muted-item">What is creating the constraint</li></ul>
       </div>
       <div class="analysis-section">
-        <div class="analysis-label"><span>03</span> OPPORTUNITY ASSESSMENT</div>
+        <div class="analysis-label"><span>03</span> CURRENT LINE OF INQUIRY</div>
+        <p id="nextFocus" class="empty-copy">Awaiting the first description.</p>
+      </div>
+      <div class="analysis-section">
+        <div class="analysis-label"><span>04</span> OPPORTUNITY ASSESSMENT</div>
         <p id="opportunity" class="empty-copy">Deferred until the current operating situation is sufficiently understood.</p>
       </div>
       <div class="analysis-section evidence-section">
-        <div class="analysis-label"><span>04</span> UNDERSTANDING &amp; EVIDENCE</div>
+        <div class="analysis-label"><span>05</span> UNDERSTANDING &amp; EVIDENCE</div>
         <div class="evidence-legend"><span><i class="ev confirmed"></i> Confirmed</span><span><i class="ev estimate"></i> Estimate</span><span><i class="ev hypothesis"></i> Hypothesis</span><span><i class="ev unknown"></i> Unknown</span></div>
         <p class="evidence-note">Findings will be identified by how they are known—not presented as established before they're supported.</p>
       </div>
@@ -89,6 +94,7 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="core/project-model.js"></script>
-<script src="core/intelligence-engine.js"></script>\n<script src="app.js"></script>
+<script src="core/intelligence-engine.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
