@@ -64,7 +64,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url), origin = request.headers.get("Origin") || "", headers = responseHeaders(origin, env);
     if (request.method === "OPTIONS") return headers ? new Response(null, { status: 204, headers }) : new Response(null, { status: 403 });
-    if (url.pathname.endsWith("/health") && request.method === "GET") return json({ ok: true, service: "ime-adaptive-agent-alpha", modelConfigured: !!env.OPENAI_MODEL }, 200, headers || {});
+    if (url.pathname.endsWith("/health") && request.method === "GET") return json({ ok: true, service: "ime-adaptive-agent-alpha", modelConfigured: !!env.OPENAI_MODEL, apiKeyConfigured: !!env.OPENAI_API_KEY }, 200, headers || {});
     if (!headers) return json({ error: "Origin not permitted." }, 403);
     if (request.method !== "POST" || !url.pathname.endsWith("/chat")) return json({ error: "Not found." }, 404, headers);
     if (!env.OPENAI_API_KEY || !env.OPENAI_MODEL) return json({ error: "The model service is not configured." }, 503, headers);
