@@ -1,24 +1,38 @@
 # IME Adaptive Agent — Alpha
 
-This directory is an isolated Alpha experience prototype within the existing IME sandbox.
+This directory contains the isolated IME Adaptive Agent Alpha experience.
 
-## Entry point
-- `index.html` — branded Alpha interface
-- `styles.css` — dedicated IME-aligned design system for this experience
-- `app.js` — local interaction prototype
+## Current build: model-backed reasoning integration
 
-## Current status
-This first pass establishes the branded front-end shell and a scripted discovery demonstration. The conversation logic is deliberately labeled as an Alpha preview; it is not yet connected to an AI model, persistent customer project storage, IME knowledge retrieval, the ROI calculator, authentication, or customer sharing services.
+The browser no longer selects follow-up questions using keyword rules. It sends a project snapshot containing the conversation transcript and current structured context to a separately deployed server-side model service. The model is asked to interpret the full conversational context and return:
+- the next customer-facing contribution;
+- the action selected (ask, clarify, reflect, explain, summarize, pause, or advance);
+- a concise decision summary;
+- an updated situational summary;
+- evidence-linked established details;
+- unresolved questions and explicitly unverified hypotheses;
+- a baseline maturity signal.
 
-The preview does not transmit or persist typed customer content. Do not use it to collect real customer information.
+The model is instructed to follow the customer's actual answer, recognize partial answers to compound questions, avoid leading alternatives, and keep situational discovery ahead of opportunity assessment. The first-aid-kit case is included as an explicit regression test.
 
-## Brand alignment
-The interface uses the IME sandbox's existing Archivo and Source Sans 3 typography, graphite/deep-blue/warm-neutral/copper palette, and the existing IME logo asset. Its styles are scoped to this directory and do not modify the parent site's CSS or scripts.
+## Files
 
-## Next integration work
-1. Connect a server-side model orchestration endpoint.
-2. Implement the structured customer/project and opportunity model.
-3. Add approved IME knowledge retrieval with source provenance.
-4. Generate the Automation Analysis from structured project data.
-5. Add secure persistence, authentication, consent and sharing controls.
-6. Establish automated and human validation scenarios.
+- index.html — branded Alpha interface and model endpoint configuration.
+- styles.css — IME-aligned design system.
+- app.js — browser experience, local conversation persistence, and model API client.
+- core/project-model.js — structured customer project and evidence model.
+- core/intelligence-engine.js — retained legacy deterministic fixture; it is no longer loaded by the customer-facing page.
+- worker/worker.mjs — server-side model orchestration endpoint.
+- worker/wrangler.toml — Cloudflare Worker deployment configuration.
+- worker/worker.test.mjs — mocked-provider regression tests.
+- MODEL_SERVICE_SETUP.md — deployment, configuration, privacy, and security instructions.
+
+## Model connection status
+
+The static GitHub Pages site cannot execute server-side code. The Worker must be deployed separately, its provider secret and model configured, and its URL added to the ime-agent-api meta tag in index.html. Until that is done, the interface explicitly reports that the model is not connected and does not generate a scripted substitute. Do not describe the hosted Alpha as model-backed until a live request has succeeded.
+
+## Privacy and limitations
+
+When connected, the complete recent conversation and relevant project context are sent to the configured model provider for response generation. The provider key is held only as a server-side Worker secret. Saved project conversations remain in browser localStorage and are not synchronized or backed up. This is an evaluation prototype, not a production customer-data system.
+
+Before public use, add rate limiting and abuse protection at the Worker edge. Production also requires authentication, server-side project storage, retention/deletion controls, monitoring, access controls, and an approved data-processing arrangement with the model provider.
