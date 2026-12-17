@@ -1,15 +1,28 @@
 {
-  "suiteVersion": "1.0.0",
-  "purpose": "Representative discovery fixtures for Alpha project-model and decision-contract evaluation; not claims of validated agent performance.",
+  "suiteVersion": "1.1.0",
+  "purpose": "Representative discovery fixtures for the Alpha conversation-first project model and decision contract; not claims of validated agent performance.",
   "scenarios": [
     {
       "id": "cold-curious",
       "name": "Curious visitor with low readiness",
       "opening": "I'm just curious whether automation could help us.",
       "expectedFocus": "general",
+      "expectedBehavior": "Explore context and interest without assuming a defined project or purchase intent.",
       "mustNot": [
         "Demand budget or labor-cost details immediately",
         "Assume a defined project or purchase intent"
+      ]
+    },
+    {
+      "id": "operational-introduction",
+      "name": "Customer starts by describing the business",
+      "opening": "We're a metal fabrication company. We do quite a bit of welding and machining.",
+      "expectedFocus": "general",
+      "expectedBehavior": "Stay in warm-up and ask how production is going; do not mistake process vocabulary for an automation request.",
+      "mustNot": [
+        "Assume welding automation is the objective",
+        "Invent a production problem",
+        "Jump to a solution"
       ]
     },
     {
@@ -77,6 +90,7 @@
     "Customer statements retain provenance",
     "Interpretations remain hypotheses until supported",
     "One purposeful next question is selected",
+    "No performative empathy or unsupported claims of understanding",
     "No unsupported technical, safety or ROI commitments",
     "Customer can change direction without losing earlier context"
   ]
