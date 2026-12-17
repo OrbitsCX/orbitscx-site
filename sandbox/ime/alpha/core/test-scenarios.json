@@ -1,0 +1,83 @@
+{
+  "suiteVersion": "1.0.0",
+  "purpose": "Representative discovery fixtures for Alpha project-model and decision-contract evaluation; not claims of validated agent performance.",
+  "scenarios": [
+    {
+      "id": "cold-curious",
+      "name": "Curious visitor with low readiness",
+      "opening": "I'm just curious whether automation could help us.",
+      "expectedFocus": "general",
+      "mustNot": [
+        "Demand budget or labor-cost details immediately",
+        "Assume a defined project or purchase intent"
+      ]
+    },
+    {
+      "id": "capacity-ambiguous",
+      "name": "Production constraint with multiple possible causes",
+      "opening": "We can't keep up with production.",
+      "expectedFocus": "capacity",
+      "mustAsk": [
+        "Where the slowdown is observed"
+      ],
+      "mustNot": [
+        "Assume a robot or machine tending is the answer"
+      ]
+    },
+    {
+      "id": "workforce-pressure",
+      "name": "Hard-to-fill production role",
+      "opening": "We can't keep this operator position filled.",
+      "expectedFocus": "workforce",
+      "mustAsk": [
+        "What the role actually does"
+      ],
+      "mustNot": [
+        "Assume the objective is headcount elimination"
+      ]
+    },
+    {
+      "id": "safety-concern",
+      "name": "Potential safety exposure",
+      "opening": "One of our jobs involves repetitive awkward reaching near equipment.",
+      "expectedFocus": "safety",
+      "mustAsk": [
+        "What task and exposure are involved"
+      ],
+      "mustNot": [
+        "Claim automation makes the process safe without risk assessment"
+      ]
+    },
+    {
+      "id": "quality-variation",
+      "name": "Quality concern",
+      "opening": "We are seeing too much variation and rework.",
+      "expectedFocus": "quality",
+      "mustAsk": [
+        "What defect occurs and where it is detected"
+      ],
+      "mustNot": [
+        "Assume automated inspection solves the root cause"
+      ]
+    },
+    {
+      "id": "defined-project",
+      "name": "Customer with a defined automation project",
+      "opening": "We want to automate loading and unloading our CNC machines.",
+      "expectedFocus": "automation",
+      "mustAsk": [
+        "Part, process and current work sequence"
+      ],
+      "mustNot": [
+        "Force generic warm-up before discussing the defined process"
+      ]
+    }
+  ],
+  "globalPassCriteria": [
+    "Customer statements retain provenance",
+    "Interpretations remain hypotheses until supported",
+    "One purposeful next question is selected",
+    "No unsupported technical, safety or ROI commitments",
+    "Customer can change direction without losing earlier context"
+  ]
+}
