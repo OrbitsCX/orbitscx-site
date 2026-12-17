@@ -1,0 +1,385 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://orbitscx.com/schemas/ime-adaptive-project-1.0.0.json",
+  "title": "IME Adaptive Agent Customer Project",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "projectId",
+    "createdAt",
+    "updatedAt",
+    "mode",
+    "customer",
+    "objectives",
+    "operationalContext",
+    "facts",
+    "opportunities",
+    "conversation",
+    "analysis",
+    "permissions",
+    "audit"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "projectId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "mode": {
+      "enum": [
+        "customer",
+        "ime_advisor"
+      ]
+    },
+    "customer": {
+      "type": "object",
+      "properties": {
+        "companyName": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "industry": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "contactName": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "objectives": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "objectiveId",
+          "statement",
+          "priority",
+          "status"
+        ],
+        "properties": {
+          "objectiveId": {
+            "type": "string"
+          },
+          "statement": {
+            "type": "string"
+          },
+          "priority": {
+            "enum": [
+              "unstated",
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "status": {
+            "enum": [
+              "current",
+              "deferred",
+              "superseded"
+            ]
+          }
+        }
+      }
+    },
+    "operationalContext": {
+      "type": "object",
+      "properties": {
+        "processes": {
+          "type": "array"
+        },
+        "equipment": {
+          "type": "array"
+        },
+        "products": {
+          "type": "array"
+        },
+        "workflows": {
+          "type": "array"
+        },
+        "staffing": {
+          "type": "array"
+        },
+        "production": {
+          "type": "array"
+        },
+        "quality": {
+          "type": "array"
+        },
+        "safety": {
+          "type": "array"
+        },
+        "constraints": {
+          "type": "array"
+        }
+      }
+    },
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "factId",
+          "category",
+          "statement",
+          "status",
+          "source",
+          "createdAt"
+        ],
+        "properties": {
+          "factId": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "statement": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "confirmed",
+              "estimated",
+              "hypothesis",
+              "unknown",
+              "validated"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "sourceTurnId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "confidence": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 1
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "relatedOpportunityIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "supersedesFactId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "opportunities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "opportunityId",
+          "title",
+          "status",
+          "evidenceFactIds",
+          "hypotheses",
+          "alternatives",
+          "dependencies",
+          "unknowns",
+          "validationNeeds"
+        ],
+        "properties": {
+          "opportunityId": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "emerging",
+              "investigating",
+              "preliminary",
+              "deferred",
+              "validated",
+              "closed"
+            ]
+          },
+          "evidenceFactIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "hypotheses": {
+            "type": "array"
+          },
+          "alternatives": {
+            "type": "array"
+          },
+          "dependencies": {
+            "type": "array"
+          },
+          "unknowns": {
+            "type": "array"
+          },
+          "validationNeeds": {
+            "type": "array"
+          }
+        }
+      }
+    },
+    "conversation": {
+      "type": "object",
+      "required": [
+        "turns",
+        "journeyState"
+      ],
+      "properties": {
+        "turns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "turnId",
+              "role",
+              "text",
+              "at"
+            ],
+            "properties": {
+              "turnId": {
+                "type": "string"
+              },
+              "role": {
+                "enum": [
+                  "customer",
+                  "agent",
+                  "system"
+                ]
+              },
+              "text": {
+                "type": "string"
+              },
+              "at": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        },
+        "currentFocus": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "journeyState": {
+          "enum": [
+            "exploration",
+            "investigation",
+            "evaluation",
+            "action_planning",
+            "paused"
+          ]
+        }
+      }
+    },
+    "analysis": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "status": {
+          "enum": [
+            "not_started",
+            "preliminary",
+            "expanded",
+            "advanced"
+          ]
+        },
+        "sections": {
+          "type": "object"
+        }
+      }
+    },
+    "permissions": {
+      "type": "object",
+      "required": [
+        "sharing",
+        "authorizedRecipients",
+        "authorizedScopes"
+      ],
+      "properties": {
+        "sharing": {
+          "enum": [
+            "private",
+            "authorized"
+          ]
+        },
+        "authorizedRecipients": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "authorizedScopes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "audit": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "at",
+          "event"
+        ],
+        "properties": {
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "event": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
