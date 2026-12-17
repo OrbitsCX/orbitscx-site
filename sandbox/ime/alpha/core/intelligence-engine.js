@@ -39,7 +39,7 @@ function nextQuestion(p,c){
  var turns=customerTurns(p),last=turns.length?turns[turns.length-1].text:'';
  if(!turns.length)return{question:'What does your operation make, and who do you make it for?',focus:'operation_and_product',reason:'Establish the product and the market it serves.'};
  if(turns.length===1){
-  if(c.product)return{question:'How does a typical '+c.product.replace(/^a |^an /i,'')+' come together today?',focus:'manufacturing_process',reason:'The customer identified the product and its customers; the manufacturing process is still unknown.'};
+  if(c.product)return{question:'How does a typical '+c.product.replace(/^a |^an /i,'').replace(/s$/,'')+' come together today?',focus:'manufacturing_process',reason:'The customer identified the product and its customers; the manufacturing process is still unknown.'};
   return{question:'Could you walk me through how the work gets done, from the first step to the finished product?',focus:'manufacturing_process',reason:'The product or work has been introduced, so the next step is to understand how it is carried out.'};
  }
  if(!c.assembly&&!c.steps)return{question:'What are the main steps involved in making the product?',focus:'manufacturing_process',reason:'The process itself remains unclear; ask for the work sequence without suggesting causes.'};
