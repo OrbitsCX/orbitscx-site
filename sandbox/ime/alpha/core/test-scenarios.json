@@ -24,7 +24,7 @@
         },
         {
           "customer": "First we pick items from bins, then place them in pouches, seal and label each kit.",
-          "expectedNext": "What equipment or workstations are used at the steps you just described?",
+          "expectedNext": "Besides the tables you mentioned, what tools or equipment are used during those steps?",
           "mustRetain": [
             "process sequence"
           ]
