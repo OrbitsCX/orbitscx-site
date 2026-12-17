@@ -12,7 +12,7 @@ function derive(p){
  var assembly=/\b(assembl\w*|put together|kit(?:ting)?|packag\w*)\b/i.test(text);
  var components=/\b(components?|parts|items|pieces|supplies|materials|kits?)\b/i.test(text);
  var steps=/\b(first|then|next|after that|finally|steps?|sequence|process starts|process begins)\b/i.test(text);
- var equipment=/\b(machine|equipment|conveyor|robot|press|cnc|fixture|tooling|workstation|sealer|labeler)\b/i.test(text);
+ var equipment=/\b(machine|equipment|conveyor|robot|press|cnc|fixture|tooling|workstation|sealer|labeler)\b/i.test(text);\n var workSurface=/\b(tables?|benches|workbenches)\b/i.test(text);
  var people=/\b(people|employees|operators|workers|staff|team|assembler|assemblers)\b/i.test(text);
  var production=/\b(per shift|per day|per week|volume|units|orders|demand|throughput|capacity|cycle time|takt|shifts?)\b/i.test(text);
  var conditions=/\b(difficult|problem|issue|concern|behind|delay|downtime|scrap|rework|quality|safety|risk|shortage|struggl|can't|cannot|constraint|bottleneck)\b/i.test(text);
@@ -22,7 +22,7 @@ function derive(p){
  if(assembly)known.push({label:'Work performed',value:manual?'Assembly is performed manually':'Assembly or kit preparation is part of the work'});
  if(components)known.push({label:'Materials',value:'The operation works with components, parts or materials'});
  if(steps)known.push({label:'Process detail',value:'Some process sequence or steps have been described'});
- if(equipment)known.push({label:'Equipment',value:'Equipment or workstations have been mentioned'});
+ if(workSurface)known.push({label:'Work surface',value:'Tables or benches have been mentioned as work surfaces'});\n if(equipment)known.push({label:'Equipment',value:'Production equipment or tools have been mentioned'});
  if(people)known.push({label:'People',value:'People or operators have been mentioned'});
  if(production)known.push({label:'Production',value:'Production volume, demand or scheduling has been mentioned'});
  if(conditions)known.push({label:'Operating conditions',value:'A current operating condition or concern has been raised'});
@@ -33,7 +33,7 @@ function derive(p){
  if(!people)gaps.push('How people are involved');
  if(!production)gaps.push('Production organization and volume');
  if(!conditions)gaps.push('Current operating conditions and priorities');
- return{turnCount:turns.length,product:product,customer:customer,manual:manual,assembly:assembly,components:components,steps:steps,equipment:equipment,people:people,production:production,conditions:conditions,known:known,gaps:gaps,rawText:text,lowerText:low};
+ return{turnCount:turns.length,product:product,customer:customer,manual:manual,assembly:assembly,components:components,steps:steps,equipment:equipment,workSurface:workSurface,people:people,production:production,conditions:conditions,known:known,gaps:gaps,rawText:text,lowerText:low};
 }
 function nextQuestion(p,c){
  var turns=customerTurns(p),last=turns.length?turns[turns.length-1].text:'';
@@ -44,7 +44,7 @@ function nextQuestion(p,c){
  }
  if(!c.assembly&&!c.steps)return{question:'What are the main steps involved in making the product?',focus:'manufacturing_process',reason:'The process itself remains unclear; ask for the work sequence without suggesting causes.'};
  if(c.assembly&&!c.steps)return{question:'What happens during the assembly, from the first action through to a finished kit?',focus:'process_detail',reason:'Assembly has been identified, but the actual sequence is not yet established.'};
- if(c.steps&&!c.equipment)return{question:'What equipment or workstations are used at the steps you just described?',focus:'equipment_and_workstations',reason:'The customer has begun describing the process; now establish the equipment involved.'};
+ if(c.steps&&!c.equipment)return{question:c.workSurface?'Besides the tables you mentioned, what tools or equipment are used during those steps?':'What equipment or workstations are used at the steps you just described?',focus:'equipment_and_workstations',reason:'The customer has begun describing the process; now establish the equipment involved without repeating details already provided.'};
  if(c.steps&&!c.people)return{question:'Who carries out those steps, and how is the work organized across the operation?',focus:'people_and_work_organization',reason:'The process sequence is emerging; understand how people are involved without assuming a staffing issue.'};
  if(c.steps&&!c.production)return{question:'How is that work scheduled and managed across a typical day or shift?',focus:'production_organization',reason:'The process is partly understood; establish how production is organized.'};
  if(!c.conditions)return{question:'What should I understand about the way this operation runs day to day?',focus:'operating_conditions',reason:'The operating baseline is developing; invite the customer to identify relevant conditions in their own terms.'};
