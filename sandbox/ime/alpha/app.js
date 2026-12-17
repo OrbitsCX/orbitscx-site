@@ -33,7 +33,7 @@ function renderAnalysis(){
  var env=document.querySelector('.environment');if(env)env.textContent=modelConnected?'ALPHA · MODEL CONNECTED':(endpoint?'ALPHA · CHECKING MODEL':'ALPHA · MODEL NOT CONNECTED');
  var foot=form.querySelector('.composer-foot span');if(foot)foot.textContent=modelConnected?'Your response is considered in the context of the full conversation.':(endpoint?'Checking the secure model service…':'The adaptive model service must be connected before discovery can run.');
 }
-async function checkModelConnection(){if(!endpoint){modelConnected=false;renderAnalysis();return}try{var healthUrl=endpoint.replace(/\/chat\/?$/,'/health');var response=await fetch(healthUrl,{method:'GET'});if(!response.ok)throw Error('health check failed');var status=await response.json();modelConnected=!!status.ok&&!!status.modelConfigured}catch(e){modelConnected=false}renderAnalysis();document.querySelectorAll('.agent-message .speaker').forEach(function(el){el.textContent=modelConnected?'IME ADVISOR · ADAPTIVE MODEL':'IME ADVISOR · MODEL NOT CONNECTED'})}
+async function checkModelConnection(){modelConnected=false;input.disabled=true;form.querySelector('.send').disabled=true;if(!endpoint){renderAnalysis();document.getElementById('analysisStatus').textContent='Model service not connected · Discovery is unavailable';return}try{var healthUrl=endpoint.replace(/\/chat\/?$/,'/health');var response=await fetch(healthUrl,{method:'GET',cache:'no-store'});if(!response.ok)throw Error('health check failed');var status=await response.json();modelConnected=!!status.ok&&!!status.modelConfigured&&!!status.apiKeyConfigured}catch(e){modelConnected=false}input.disabled=!modelConnected;form.querySelector('.send').disabled=!modelConnected;renderAnalysis();document.querySelectorAll('.agent-message .speaker').forEach(function(el){el.textContent=modelConnected?'IME ADVISOR · ADAPTIVE MODEL':'IME ADVISOR · MODEL NOT CONNECTED'});if(!modelConnected)showToast('The adaptive model service is not ready. Discovery is paused until the service is connected.')}
 function resize(){input.style.height='auto';input.style.height=Math.min(input.scrollHeight,130)+'px'}
 function applyModelResult(target,result){
  var M=window.IMEProjectModel;
@@ -64,7 +64,7 @@ function applyModelResult(target,result){
 }
 async function submit(text){
  text=(text||'').trim();if(!text||busy)return;
- if(!endpoint){showToast('The AI model service is not connected. No scripted response will be generated.');renderAnalysis();return}
+ if(!endpoint||!modelConnected){showToast('The adaptive model service is not connected. Your response has not been submitted.');renderAnalysis();return}
  busy=true;input.disabled=true;form.querySelector('.send').disabled=true;
  document.getElementById('analysisStatus').textContent='Considering the complete conversation…';
  var candidate=window.IMEProjectModel.snapshot(project);
@@ -73,7 +73,7 @@ async function submit(text){
   var response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({project:candidate})});
   var data=await response.json();
   if(!response.ok)throw new Error(data&&data.error?data.error:'The model service could not complete the request.');
-  if(!data||typeof data.assistant_message!=='string'||!data.assistant_message.trim())throw new Error('The model returned an incomplete response. Please try again.');
+  if(!data||typeof data.assistant_message!=='string'||!data.assistant_message.trim())throw new Error('The model returned an incomplete response. Please try again.'); var normalizedReply=data.assistant_message.trim().replace(/\s+/g,' ').toLowerCase();var normalizedCustomer=text.replace(/\s+/g,' ').trim().toLowerCase();var previousAgent=candidate.conversation.turns.slice(0,-1).reverse().find(function(t){return t.role==='agent'});var normalizedPrevious=previousAgent?previousAgent.text.trim().replace(/\s+/g,' ').toLowerCase():'';if(normalizedReply===normalizedCustomer||normalizedReply===normalizedPrevious)throw new Error('The model did not advance the conversation. Your response has not been saved; please try again.');
   applyModelResult(candidate,data);project=candidate;
   input.value='';resize();count.textContent='0 / 1600';
   addMessage(text,'customer');addMessage(data.assistant_message,'agent');
