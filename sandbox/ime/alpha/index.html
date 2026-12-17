@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="ime-agent-api" content="">
 <meta name="theme-color" content="#171d24">
 <title>IME Adaptive Agent — Alpha</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +15,7 @@
 <body>
 <header class="topbar">
   <a class="brand" href="../" aria-label="IME Automation sandbox"><img src="../img-f948b73e7f9d8e3a.png" alt="IME Automation"></a>
-  <div class="topbar-right"><button class="sessions-trigger" id="sessionsTrigger" type="button">My conversations <span id="sessionCount">0</span></button><span class="environment"><i></i> ALPHA · DECISION DEMO</span><span class="topbar-rule"></span><span class="topbar-label">A more thoughtful way to explore automation</span></div>
+  <div class="topbar-right"><button class="sessions-trigger" id="sessionsTrigger" type="button">My conversations <span id="sessionCount">0</span></button><span class="environment"><i></i> ALPHA · MODEL NOT CONNECTED</span><span class="topbar-rule"></span><span class="topbar-label">A more thoughtful way to explore automation</span></div>
 </header>
 <main class="shell">
   <section class="intro">
@@ -35,8 +36,8 @@
         <div class="message agent-message">
           <div class="avatar">IME</div>
           <div class="message-body">
-            <span class="speaker">IME ADVISOR <span>·</span> CONTEXTUAL DEMO</span>
-            <p>Let’s start with the operation itself. What do you make, and who do you make it for?</p>
+            <span class="speaker">IME ADVISOR <span>·</span> MODEL NOT CONNECTED</span>
+            <p>Let’s start by understanding the operation as it runs today. What do you make, and how does the work get done?</p>
             <p class="message-support">We’ll build the picture from what you tell me, one part at a time.</p>
           </div>
         </div>
@@ -45,9 +46,9 @@
         <label class="sr-only" for="reply">Describe what's happening in your operation</label>
         <textarea id="reply" rows="1" placeholder="Tell us a little about what's happening…" maxlength="1600"></textarea>
         <button class="send" type="submit" aria-label="Send message"><span>Continue</span><b>↑</b></button>
-        <div class="composer-foot"><span>Your starting point. No preparation needed.</span><span id="charCount">0 / 1600</span></div>
+        <div class="composer-foot"><span>We’ll build the picture from what you tell me, one part at a time.</span><span id="charCount">0 / 1600</span></div>
       </form>
-      <div class="privacy-note"><span class="lock">⌑</span><span><strong id="saveState">Saved on this device.</strong> Conversations are stored in this browser on this device. This demo does not send them to IME or sync them across devices.</span></div>
+      <div class="privacy-note"><span class="lock">⌑</span><span><strong id="saveState">Saved on this device.</strong> Saved conversations remain in this browser on this device. When connected, conversation content is sent to the configured AI model provider to generate responses; it does not sync across devices.</span></div>
     </section>
     <aside class="analysis-panel" aria-label="Developing automation analysis">
       <div class="analysis-top">
@@ -94,7 +95,6 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="core/project-model.js"></script>
-<script src="core/intelligence-engine.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
