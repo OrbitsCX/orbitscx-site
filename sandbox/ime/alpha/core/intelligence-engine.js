@@ -33,7 +33,7 @@ var PROFILES={
   'What would you most like to make easier or more dependable?'
  ],opportunity:'No specific automation opportunity has been established. Understanding the operation and its priorities comes first.',hypothesis:'There may be opportunities to improve the operation, but the relevant process and desired outcome have not yet been identified.'}
 };
-function hasProblemSignal(t){return /\b(can't|cannot|struggl|difficult|hard to|problem|issue|concern|risk|unsafe|behind|bottleneck|slow|shortage|not enough|too much|scrap|rework|variation|quality|hire|staff|labor|labour|injur|hazard|automate|automation|robot|looking at|considering)\b/i.test(t)}
+function hasProblemSignal(t){return /\b(can't|cannot|struggl|difficult|hard to|problem|issue|concern|risk|unsafe|behind|bottleneck|slow|shortage|not enough|too much|scrap|rework|variation|quality|hire|staff|labor|labour|injur|hazard|awkward|repetitive|ergonomic|automate|automation|robot|looking at|considering)\b/i.test(t)}
 function classify(s){
  var t=s.toLowerCase();
  if(/safety|hazard|injur|awkward|repetitive|lift|ergonomic|unsafe/.test(t))return'safety';
