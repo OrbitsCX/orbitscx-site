@@ -1,65 +1,55 @@
 (function(root){
 'use strict';
 var M=root.IMEProjectModel;
-var PROFILES={
- capacity:{focus:'production constraint',areas:['Where work waits or accumulates','Machine and operator availability','Material movement and production sequence'],questions:[
-  'Where do you notice the slowdown most clearly—in front of a particular machine, between operations, or somewhere else?',
-  'What tends to happen at that point? For example, is equipment waiting, are parts waiting for the next operation, or is an operator being pulled in several directions?',
-  'How often does that condition occur, and what does it affect downstream?'
- ],opportunity:'A capacity or material-flow improvement may be worth exploring. The source of the constraint is not established yet.',hypothesis:'The constraint may relate to machine utilization, operator availability, material flow or an upstream/downstream process.'},
- workforce:{focus:'staffing and task demands',areas:['Tasks performed during the shift','Effect when the position is unfilled','Work that could be reassigned or supported'],questions:[
-  'What does the person in that position spend most of the shift doing?',
-  'When the position is unfilled, what work slows down or gets redistributed to other people?',
-  'Is the difficulty mainly finding qualified people, retaining them, or the nature of the work itself?'
- ],opportunity:'Automation may support repeatable or physically demanding tasks and free experienced employees for other work. The task and its wider impact need to be understood first.',hypothesis:'Repeatable, physically demanding or difficult-to-staff tasks may be candidates for process improvement or automation.'},
- safety:{focus:'task exposure and safeguards',areas:['Specific task and potential exposure','Frequency and people involved','Existing safeguards and work practices'],questions:[
-  'What is happening during the work that concerns you—reaching near moving equipment, lifting, repetitive motion, or something different?',
-  'When does that exposure occur, and who typically performs the task?',
-  'What safeguards or process changes are already in place?'
- ],opportunity:'A process change or automation application may reduce exposure. Any safety benefit requires an appropriate risk assessment.',hypothesis:'A process change or automation application may reduce exposure, subject to an appropriate risk assessment.'},
- automation:{focus:'candidate automation process',areas:['Product, part and process','Current work sequence','Volume, variation and changeovers'],questions:[
-  'What product or part is involved, and what operation are you considering automating?',
-  'Walk me through how that part moves through the operation today.',
-  'What makes this process a candidate for automation now?'
- ],opportunity:'A potential automation application is emerging. Feasibility will depend on the process, volume, variation and surrounding equipment.',hypothesis:'The application may be suitable for further automation discovery, subject to process and engineering requirements.'},
- quality:{focus:'quality and rework',areas:['Defect or variation type','Where defects enter the process','Inspection, rework and scrap impact'],questions:[
-  'What kind of quality issue are you seeing, and where in the process is it usually detected?',
-  'Do you have a sense of where the variation is introduced, or is that part of what needs to be understood?',
-  'How is it affecting the operation—scrap, rework time, delivery, or something else?'
- ],opportunity:'Process improvement, handling changes or automated inspection may be worth exploring after the source of variation is understood.',hypothesis:'Process consistency, handling or inspection may be contributing factors; the cause is not yet established.'},
- general:{focus:'operational discovery',areas:['How production is organized','Where work flows smoothly or becomes difficult','What the customer considers important'],questions:[
-  'How is production going at the moment? Are there parts of the operation that are becoming harder to manage as the business changes?',
-  'Which part of the operation takes the most attention to keep running smoothly?',
-  'What would you most like to make easier or more dependable?'
- ],opportunity:'No specific automation opportunity has been established. Understanding the operation and its priorities comes first.',hypothesis:'There may be opportunities to improve the operation, but the relevant process and desired outcome have not yet been identified.'}
-};
-function hasProblemSignal(t){return /\b(can't|cannot|struggl|difficult|hard to|problem|issue|concern|risk|unsafe|behind|bottleneck|slow|shortage|not enough|too much|scrap|rework|variation|quality|hire|staff|labor|labour|injur|hazard|awkward|repetitive|ergonomic|automate|automation|robot|looking at|considering)\b/i.test(t)}
-function classify(s){
- var t=s.toLowerCase();
- if(/safety|hazard|injur|awkward|repetitive|lift|ergonomic|unsafe/.test(t))return'safety';
- if(/staff|labor|labour|hire|employee|operator|workforce|position|people|retention/.test(t))return'workforce';
- if(/production|throughput|capacity|bottleneck|keep up|behind|output|demand|cycle time|slowdown/.test(t))return'capacity';
- if(/quality|scrap|reject|rework|inspection|variation/.test(t))return'quality';
- if(/automate|automation|robot|machine tending|load and unload|loading and unloading/.test(t))return'automation';
- return'general';
+function allCustomerText(p){return p.facts.filter(function(f){return f.current!==false&&f.source==='customer_statement'}).map(function(f){return f.statement}).join(' ').toLowerCase()}
+function contains(t,re){return re.test(t)}
+function dimensions(t){
+ return {
+  operation:contains(t, /\b(make|manufactur|produc|build|fabricat|assemble|machine|weld|process|product|part)\w*\b/),
+  flow:contains(t, /\b(flow|sequence|move through|step|upstream|downstream|route)\b/),
+  equipment:contains(t, /\b(machine|equipment|press|lathe|mill|cnc|robot|conveyor|furnace|welder|saw|line|cell)\w*\b/),
+  people:contains(t, /\b(people|employee|operator|worker|staff|welder|machinist|technician|team|shift)\w*\b/),
+  production:contains(t, /\b(shift|volume|output|demand|schedule|production rate|cycle time|throughput|orders|capacity|units)\b/),
+  conditions:contains(t, /\b(difficult|hard|problem|issue|concern|behind|delay|downtime|scrap|rework|quality|safety|risk|shortage|struggl|can't|cannot|variation|constraint|bottleneck)\b/)
+ };
+}
+function nextQuestion(p,text,turnCount){
+ var t=allCustomerText(p),d=dimensions(t),latest=text.toLowerCase();
+ if(turnCount===1&&contains(latest,/\b(automate|automation|robot|machine tending|load and unload)\b/))
+  return 'Could you walk me through how that process is performed today, from start to finish?';
+ if(turnCount===1&&d.conditions&&!d.operation)
+  return 'Could you describe the operation and where this situation is occurring?';
+ if(!d.operation)
+  return 'What does the operation make, and what are the main activities involved in producing it?';
+ if(!d.flow)
+  return 'How does work move through the operation, from the first step to the finished product?';
+ if(!d.equipment)
+  return 'What equipment is used in the process you have described?';
+ if(!d.people)
+  return 'How are people involved in carrying out that work during a typical shift?';
+ if(!d.production)
+  return 'How is production organized over a typical shift or workday?';
+ if(!d.conditions)
+  return 'What parts of the current operation require the most attention to keep production running as it does today?';
+ return 'What else about the current operation would be important to understand before assessing it?';
 }
 function next(p,text){
  var customerTurns=p.conversation.turns.filter(function(t){return t.role==='customer'}).length;
- var topic;
- if(customerTurns===0) topic=hasProblemSignal(text)?classify(text):'general';
- else topic=p.conversation.currentFocus||'general';
- var play=PROFILES[topic]||PROFILES.general;
  var turn=M.addTurn(p,'customer',text);
- var fact=M.addFact(p,{category:'customer_statement',statement:text,status:'confirmed',source:'customer_statement',sourceTurnId:turn.turnId,limitations:['Records what the customer stated; it is not independent operational verification.']});
- var opp=p.opportunities.find(function(o){return o.title===play.focus});
- if(!opp)opp=M.addOpportunity(p,{title:play.focus,description:play.opportunity,status:topic==='general'?'discovery':'emerging',evidenceFactIds:[fact.factId],hypotheses:[{statement:play.hypothesis,confidence:'low',status:'unvalidated'}],unknowns:play.areas,validationNeeds:topic==='safety'?['Appropriate safety risk assessment']:['Further operational discovery']});
- else{opp.evidenceFactIds.push(fact.factId);opp.updatedAt=new Date().toISOString()}
- var qIndex=customerTurns===0?0:Math.min(customerTurns,play.questions.length-1);
- var q=play.questions[qIndex];
- var d={focus:topic,journeyState:topic==='general'?'warm_up':customerTurns<2?'exploration':'investigation',action:'ask_follow_up',question:q,reason:'Assess the customer’s actual contribution and select a relevant next question without assuming the cause or desired solution.',evidenceFactId:fact.factId,opportunityId:opp.opportunityId};
- M.recordDecision(p,d);
- return{decision:d,project:p,opportunity:opp,latestFact:fact,topic:topic,areas:play.areas,provisionalOpportunity:play.opportunity};
+ var fact=M.addFact(p,{category:'situational_baseline',statement:text,status:'confirmed',source:'customer_statement',sourceTurnId:turn.turnId,limitations:['Records what the customer stated; it is not independent operational verification.']});
+ var q=nextQuestion(p,text,customerTurns+1);
+ var t=allCustomerText(p),d=dimensions(t),areas=[];
+ if(!d.operation)areas.push('Products and manufacturing activities');
+ if(!d.flow)areas.push('How work moves through the operation');
+ if(!d.equipment)areas.push('Equipment and production systems');
+ if(!d.people)areas.push('How people carry out the work');
+ if(!d.production)areas.push('Production organization and operating conditions');
+ if(!d.conditions)areas.push('Current operating challenges and priorities');
+ if(!areas.length)areas.push('Clarify important details and verify emerging observations');
+ var decision={focus:'situational_baseline',journeyState:'exploration',action:'ask_baseline_question',question:q,reason:'Establish the current operating situation before interpreting it or assessing opportunities.',evidenceFactId:fact.factId,opportunityId:null};
+ M.recordDecision(p,decision);
+ return{decision:decision,project:p,latestFact:fact,areas:areas,baseline:{status:'in_progress',dimensions:d,customerStatementCount:customerTurns+1},opportunity:{description:'Opportunity assessment is intentionally deferred until the current operating situation is sufficiently understood.'}};
 }
 function inspect(p){return{projectId:p.projectId,turnCount:p.conversation.turns.length,customerTurnCount:p.conversation.turns.filter(function(t){return t.role==='customer'}).length,factCount:p.facts.length,opportunityCount:p.opportunities.length,currentFocus:p.conversation.currentFocus,journeyState:p.conversation.journeyState}}
-root.IMEIntelligence={version:'0.2.0-conversation-demo',next:next,inspect:inspect,classify:classify};
+root.IMEIntelligence={version:'0.3.0-situational-baseline-demo',next:next,inspect:inspect,dimensions:dimensions};
 })(typeof window!=='undefined'?window:globalThis);
