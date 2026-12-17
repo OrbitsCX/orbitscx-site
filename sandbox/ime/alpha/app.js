@@ -2,7 +2,7 @@
 'use strict';
 var conversation=document.getElementById('conversation'),form=document.getElementById('composer'),input=document.getElementById('reply'),count=document.getElementById('charCount'),toast=document.getElementById('toast');
 var overlay=document.getElementById('sessionOverlay'),sessionList=document.getElementById('sessionList'),sessionCount=document.getElementById('sessionCount'),saveState=document.getElementById('saveState');
-var STORAGE_KEY='ime-adaptive-alpha-conversations-v1',project=null,busy=false;
+var STORAGE_KEY='ime-adaptive-alpha-conversations-v1',project=null,busy=false,modelConnected=false;
 var endpoint=(document.querySelector('meta[name="ime-agent-api"]')||{}).content||'';
 endpoint=endpoint.trim();
 function showToast(message){toast.textContent=message;toast.classList.add('show');window.setTimeout(function(){toast.classList.remove('show')},3600)}
@@ -23,14 +23,15 @@ function renderAnalysis(){
  var turns=project.conversation.turns.filter(function(t){return t.role==='customer'}).length;
  document.getElementById('heard').textContent=turns?(model&&model.situationSummary?model.situationSummary:turns+' customer contributions saved; model understanding is pending.'):'Your description will establish the current situation.';
  document.getElementById('opportunity').textContent=model&&model.offerAnalysis?'The current baseline may support a preliminary Automation Analysis. The customer should decide whether to explore it.':'Opportunity assessment is deferred until the current operating situation is sufficiently understood.';
- document.getElementById('analysisStatus').textContent=endpoint?(turns?'Model understanding updated · '+turns+' customer contribution'+(turns===1?'':'s'):'Model connected · Ready for discovery'):'Model service not connected · No scripted fallback';
- document.querySelector('.status-dot').style.background=endpoint?'#718b78':'#b8aa9d';
- document.querySelector('.evidence-note').textContent=endpoint?'Details are extracted from the conversation and linked to source turns. Customer-stated does not mean independently verified.':'This preview will not generate scripted questions. Connect the server-side model service to begin adaptive discovery.';
+ document.getElementById('analysisStatus').textContent=modelConnected?(turns?'Model understanding updated · '+turns+' customer contribution'+(turns===1?'':'s'):'Model connected · Ready for discovery'):(endpoint?'Checking model service…':'Model service not connected · No scripted fallback');
+ document.querySelector('.status-dot').style.background=modelConnected?'#718b78':'#b8aa9d';
+ document.querySelector('.evidence-note').textContent=modelConnected?'Details are extracted from the conversation and linked to source turns. Customer-stated does not mean independently verified.':'This preview will not generate scripted questions. Connect the server-side model service to begin adaptive discovery.';
  document.querySelector('.draft-tag').textContent=model?(model.baselineProgress||'IN PROGRESS').replace(/_/g,' ').toUpperCase():'MODEL REQUIRED';
  document.getElementById('nextFocus').textContent=model&&model.currentInquiry?model.currentInquiry.replace(/_/g,' '):'Awaiting model connection and the first contribution';
- var env=document.querySelector('.environment');if(env)env.textContent=endpoint?'ALPHA · MODEL CONNECTED':'ALPHA · MODEL NOT CONNECTED';
- var foot=form.querySelector('.composer-foot span');if(foot)foot.textContent=endpoint?'Your response is considered in the context of the full conversation.':'The adaptive model service must be connected before discovery can run.';
+ var env=document.querySelector('.environment');if(env)env.textContent=modelConnected?'ALPHA · MODEL CONNECTED':(endpoint?'ALPHA · CHECKING MODEL':'ALPHA · MODEL NOT CONNECTED');
+ var foot=form.querySelector('.composer-foot span');if(foot)foot.textContent=modelConnected?'Your response is considered in the context of the full conversation.':(endpoint?'Checking the secure model service…':'The adaptive model service must be connected before discovery can run.');
 }
+async function checkModelConnection(){if(!endpoint){modelConnected=false;renderAnalysis();return}try{var healthUrl=endpoint.replace(/\/chat\/?$/,'/health');var response=await fetch(healthUrl,{method:'GET'});if(!response.ok)throw Error('health check failed');var status=await response.json();modelConnected=!!status.ok&&!!status.modelConfigured}catch(e){modelConnected=false}renderAnalysis()}
 function resize(){input.style.height='auto';input.style.height=Math.min(input.scrollHeight,130)+'px'}
 function applyModelResult(target,result){
  var M=window.IMEProjectModel;
@@ -91,5 +92,6 @@ function resumeProject(id){var item=readSessions().find(function(x){return x.pro
 form.addEventListener('submit',function(e){e.preventDefault();submit(input.value)});input.addEventListener('input',function(){resize();count.textContent=input.value.length+' / 1600'});input.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey&&window.innerWidth>620){e.preventDefault();form.requestSubmit()}});
 document.getElementById('sessionsTrigger').addEventListener('click',openSessions);document.getElementById('sessionsClose').addEventListener('click',closeSessions);document.getElementById('newSession').addEventListener('click',startProject);overlay.addEventListener('click',function(e){if(e.target===overlay)closeSessions()});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!overlay.hidden)closeSessions()});document.querySelector('.brand').addEventListener('click',function(e){e.preventDefault();showToast('You are viewing the isolated IME Alpha experience.')});
 var saved=readSessions().sort(function(a,b){return new Date(b.updatedAt)-new Date(a.updatedAt)});if(saved.length){project=saved[0].project;renderConversation();renderAnalysis();updateSessionCount(saved.length);saveState.textContent='Saved on this device.'}else{project=window.IMEProjectModel.createProject({mode:'customer'});saveProject();renderConversation();renderAnalysis()}
-window.IMEAlphaDemo={getProject:function(){return window.IMEProjectModel.snapshot(project)},inspect:function(){return{projectId:project.projectId,turnCount:project.conversation.turns.length,facts:project.facts.length,modelUnderstanding:project.adaptiveContext&&project.adaptiveContext.modelUnderstanding||null}},context:function(){return project.adaptiveContext&&project.adaptiveContext.modelUnderstanding||null},reset:function(){localStorage.removeItem(STORAGE_KEY);window.location.reload()},save:saveProject,openConversations:openSessions,modelEndpointConfigured:!!endpoint};
+window.IMEAlphaDemo={getProject:function(){return window.IMEProjectModel.snapshot(project)},inspect:function(){return{projectId:project.projectId,turnCount:project.conversation.turns.length,facts:project.facts.length,modelUnderstanding:project.adaptiveContext&&project.adaptiveContext.modelUnderstanding||null}},context:function(){return project.adaptiveContext&&project.adaptiveContext.modelUnderstanding||null},reset:function(){localStorage.removeItem(STORAGE_KEY);window.location.reload()},save:saveProject,openConversations:openSessions,modelEndpointConfigured:!!endpoint,modelConnected:function(){return modelConnected}};
+checkModelConnection();
 })();
