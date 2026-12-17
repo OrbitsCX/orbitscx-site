@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-var conversation=document.getElementById('conversation'),form=document.getElementById('composer'),input=document.getElementById('reply'),count=document.getElementById('charCount'),starter=document.getElementById('starterBlock'),toast=document.getElementById('toast');
+var conversation=document.getElementById('conversation'),form=document.getElementById('composer'),input=document.getElementById('reply'),count=document.getElementById('charCount'),toast=document.getElementById('toast');
 var project=window.IMEProjectModel.createProject({mode:'customer'});
 var busy=false;
 function showToast(message){toast.textContent=message;toast.classList.add('show');window.setTimeout(function(){toast.classList.remove('show')},2600)}
@@ -27,7 +27,6 @@ function renderAnalysis(result){
 function resize(){input.style.height='auto';input.style.height=Math.min(input.scrollHeight,130)+'px'}
 function submit(text){
  text=(text||'').trim();if(!text||busy)return;
- if(starter&&starter.parentNode)starter.remove();
  busy=true;input.disabled=true;form.querySelector('.send').disabled=true;
  addMessage(text,'customer');
  var result=window.IMEIntelligence.next(project,text);
@@ -41,7 +40,6 @@ function submit(text){
   conversation.scrollTop=conversation.scrollHeight;
  },480);
 }
-document.querySelectorAll('.starter').forEach(function(button){button.addEventListener('click',function(){submit(button.getAttribute('data-message'))})});
 form.addEventListener('submit',function(e){e.preventDefault();submit(input.value)});
 input.addEventListener('input',function(){resize();count.textContent=input.value.length+' / 1600'});
 input.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey&&window.innerWidth>620){e.preventDefault();form.requestSubmit()}});
