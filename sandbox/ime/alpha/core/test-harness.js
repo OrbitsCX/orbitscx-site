@@ -16,7 +16,7 @@ function run(){
  assert(!/equipment|staffing|material handling/.test(r.decision.question),'question does not plant alternative causes');
  var turn=M.addTurn(p,'customer',r.decision.question);
  var r2=E.next(p,'The flow moves through cutting, welding and then machining.');
- assert(r2.decision.question.indexOf('How are people involved')===0,'next question builds on baseline without a cause menu');
+ assert(r2.decision.question.indexOf('What equipment is used')===0,'next question probes a missing baseline dimension without a cause menu');
  var old=p.facts[0];
  var revised=M.correctFact(p,old.factId,{category:old.category,statement:'Correction: we only weld on the day shift.',status:'confirmed'});
  assert(revised.supersedesFactId===old.factId,'correction links prior fact');
