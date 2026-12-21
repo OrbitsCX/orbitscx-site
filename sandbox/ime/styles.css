@@ -8387,3 +8387,40 @@ html body #roi a.roi-guide-btn .roi-guide-action:after{color:#fff!important}
  html body #roi a.roi-guide-btn .roi-guide-action{margin-left:61px!important}
 }
 @media(prefers-reduced-motion:reduce){html body #roi a.roi-guide-btn{transition:none!important}html body #roi a.roi-guide-btn:hover{transform:none!important}}
+
+
+/* v623 — compact ROI guide card: the whole tile is the link, with a quiet arrow cue. */
+#roi .roi-guide-cta{margin-top:16px!important;max-width:820px!important}
+#roi a.roi-guide-btn,
+#roi a.roi-guide-btn:link,
+#roi a.roi-guide-btn:visited{
+  box-sizing:border-box!important;
+  min-height:0!important;
+  padding:13px 18px!important;
+  gap:15px!important;
+}
+#roi .roi-guide-icon{width:42px!important;height:42px!important;flex:0 0 42px!important}
+#roi .roi-guide-icon svg{width:23px!important;height:23px!important}
+#roi .roi-guide-copy{gap:3px!important;flex:1 1 auto!important}
+#roi .roi-guide-eyebrow{font-size:9px!important;letter-spacing:.11em!important}
+#roi .roi-guide-copy strong{font-size:15px!important;line-height:1.25!important}
+#roi .roi-guide-copy small{font-size:13px!important;line-height:1.45!important;max-width:690px}
+#roi a.roi-guide-btn::after{
+  content:"→";
+  flex:0 0 auto;
+  margin-left:auto;
+  padding-left:10px;
+  color:#98684f;
+  font:600 22px/1 Archivo,sans-serif;
+  transition:transform .2s ease;
+}
+#roi a.roi-guide-btn:hover::after{transform:translateX(3px)}
+#roi .roi-guide-action{display:none!important}
+@media(max-width:620px){
+  #roi a.roi-guide-btn{padding:12px 13px!important;gap:11px!important}
+  #roi .roi-guide-icon{width:38px!important;height:38px!important;flex-basis:38px!important}
+  #roi .roi-guide-copy strong{font-size:14px!important}
+  #roi .roi-guide-copy small{font-size:12px!important;line-height:1.4!important}
+  #roi a.roi-guide-btn::after{font-size:19px;padding-left:3px}
+}
+@media(prefers-reduced-motion:reduce){#roi a.roi-guide-btn::after{transition:none}}
