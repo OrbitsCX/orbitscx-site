@@ -167,6 +167,24 @@ header{inset:28px 0 auto;height:82px}
  .hero-motion{width:150%;transform:scale(1.02);transform-origin:right center}
 }
 
+
+/* Let the hero product break past the right edge instead of sitting inside a frame */
+.hero{overflow:hidden}
+.hero-grid{grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:8px;max-width:1320px}
+.hero-copy{max-width:590px;z-index:8}
+.hero-art{min-width:0;min-height:650px;margin:0 -18vw 0 -8px;padding:0;overflow:visible;display:flex;align-items:center;justify-content:flex-end;background:transparent;border:0;border-radius:0;box-shadow:none}
+.hero-motion{display:block;flex:0 0 auto;width:164%;max-width:none;height:auto;object-fit:contain;transform:translateX(17%) scale(1.08);transform-origin:center center;mix-blend-mode:screen}
+@media(max-width:900px){
+ .hero-grid{grid-template-columns:1fr;gap:0}
+ .hero-copy{max-width:680px}
+ .hero-art{min-height:0;height:clamp(270px,60vw,440px);margin:0 -18vw -8px 0;overflow:visible;justify-content:flex-end}
+ .hero-motion{width:148%;transform:translateX(17%) scale(1.04);transform-origin:center center}
+}
+@media(max-width:680px){
+ .hero-art{height:clamp(235px,66vw,340px);margin:0 -20vw -8px 0}
+ .hero-motion{width:145%;transform:translateX(14%) scale(1.02)}
+}
+
 </style>
 </head>
 <body>
