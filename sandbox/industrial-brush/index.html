@@ -6,6 +6,8 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="description" content="An independent website concept for Industrial Brush Corporation.">
 <title>Industrial Brush | Built Around the Work</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="alternate icon" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -97,6 +99,19 @@ header{inset:28px 0 auto;height:82px}
  .hero{padding-top:105px}
  .hero-art{min-height:300px;padding:10px}
 }
+
+
+/* Apple-inspired smoked glass toolbar */
+.nav{background:rgba(25,26,29,.64);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(30px) saturate(185%);-webkit-backdrop-filter:blur(30px) saturate(185%);box-shadow:0 22px 55px rgba(10,11,13,.30),0 5px 15px rgba(10,11,13,.2),inset 0 1px 0 rgba(255,255,255,.23),inset 0 -1px 0 rgba(255,255,255,.07)}
+.nav:before{background:linear-gradient(115deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.055) 24%,rgba(255,255,255,.018) 58%,rgba(255,255,255,.105) 100%);border:1px solid rgba(255,255,255,.11);box-shadow:inset 0 1px 0 rgba(255,255,255,.19),inset 0 -1px 0 rgba(0,0,0,.18);backdrop-filter:blur(30px) saturate(185%);-webkit-backdrop-filter:blur(30px) saturate(185%)}
+.nav:after{content:"";position:absolute;inset:1px;border-radius:inherit;pointer-events:none;z-index:0;background:linear-gradient(112deg,rgba(255,255,255,.19),transparent 28%,transparent 66%,rgba(255,255,255,.08));opacity:.72}
+.nav>*{position:relative;z-index:1}
+.navlinks{color:rgba(255,255,255,.94);text-shadow:0 1px 5px rgba(0,0,0,.22)}
+.navlinks a{padding:9px 0}
+.nav .btn{border:1px solid rgba(255,255,255,.32);background:linear-gradient(135deg,rgba(255,171,69,.98),rgba(222,91,20,.96));box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 4px 0 rgba(115,48,12,.8),0 9px 20px rgba(0,0,0,.22)}
+.nav .btn:hover{filter:brightness(1.09);transform:translateY(-2px)}
+.ibc-logo{filter:drop-shadow(0 2px 8px rgba(0,0,0,.45))}
+@media(prefers-reduced-transparency:reduce){.nav,.nav:before{backdrop-filter:none;-webkit-backdrop-filter:none;background:#202124}}
 
 </style>
 </head>
