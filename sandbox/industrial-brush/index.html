@@ -138,6 +138,18 @@ header{inset:28px 0 auto;height:82px}
  .hero-motion{width:115%}
 }
 
+
+/* Closer hero crop: bring the brush forward and let it fill the frame */
+.hero-art{min-height:650px}
+.hero-motion{width:min(1320px,145%);transform:translateX(-3%) scale(1.12);filter:drop-shadow(0 30px 34px rgba(57,39,28,.16))}
+@media(max-width:900px){
+ .hero-art{min-height:0}
+ .hero-motion{width:125%;max-width:none;transform:scale(1.1);transform-origin:center center}
+}
+@media(max-width:680px){
+ .hero-motion{width:132%;transform:scale(1.08);transform-origin:center center}
+}
+
 </style>
 </head>
 <body>
