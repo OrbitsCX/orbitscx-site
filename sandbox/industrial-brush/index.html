@@ -150,6 +150,23 @@ header{inset:28px 0 auto;height:82px}
  .hero-motion{width:132%;transform:scale(1.08);transform-origin:center center}
 }
 
+
+/* Rebalance the hero: protect the message on the left, crop the brush on the right */
+.hero-grid{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:24px;max-width:1280px}
+.hero-copy{max-width:590px;z-index:6}
+.hero-art{position:relative;min-width:0;min-height:650px;margin:0 -24px 0 0;overflow:hidden;display:flex;align-items:center;justify-content:flex-end}
+.hero-motion{flex:0 0 auto;width:178%;max-width:none;height:auto;object-fit:contain;transform:translateX(0) scale(1.06);transform-origin:right center;mix-blend-mode:screen}
+@media(max-width:900px){
+ .hero-grid{grid-template-columns:1fr;gap:0}
+ .hero-copy{max-width:680px}
+ .hero-art{min-height:0;height:clamp(260px,58vw,430px);margin:4px -24px -8px 0;justify-content:flex-end;overflow:hidden}
+ .hero-motion{width:155%;max-width:none;transform:scale(1.04);transform-origin:right center}
+}
+@media(max-width:680px){
+ .hero-art{height:clamp(230px,64vw,330px);margin:0 -16px -8px 0}
+ .hero-motion{width:150%;transform:scale(1.02);transform-origin:right center}
+}
+
 </style>
 </head>
 <body>
