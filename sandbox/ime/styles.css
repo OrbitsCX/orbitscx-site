@@ -8159,3 +8159,39 @@ a.roi-guide-btn:focus-visible .roi-guide-action{
 @media(prefers-reduced-motion:reduce){
   .roi-guide-btn:hover .roi-guide-icon{transition:none}
 }
+
+
+/* v618: Hard-set every hover/focus state of the guide CTA to prevent inherited link effects. */
+html body #roi a.roi-guide-btn,
+html body #roi a.roi-guide-btn:link,
+html body #roi a.roi-guide-btn:visited,
+html body #roi a.roi-guide-btn:hover,
+html body #roi a.roi-guide-btn:focus,
+html body #roi a.roi-guide-btn:focus-visible,
+html body #roi a.roi-guide-btn:active{
+  color:#231f20!important;
+  opacity:1!important;
+  visibility:visible!important;
+  text-decoration:none!important;
+}
+html body #roi a.roi-guide-btn .roi-guide-action,
+html body #roi a.roi-guide-btn:hover .roi-guide-action,
+html body #roi a.roi-guide-btn:focus .roi-guide-action,
+html body #roi a.roi-guide-btn:focus-visible .roi-guide-action,
+html body #roi a.roi-guide-btn:active .roi-guide-action{
+  display:inline-flex!important;
+  align-items:center!important;
+  color:#231f20!important;
+  background:linear-gradient(135deg,#edc29f 0%,#d49a75 52%,#c18461 100%)!important;
+  border:1px solid #9e6448!important;
+  opacity:1!important;
+  visibility:visible!important;
+  text-shadow:none!important;
+  -webkit-text-fill-color:#231f20!important;
+}
+html body #roi a.roi-guide-btn:hover .roi-guide-copy strong,
+html body #roi a.roi-guide-btn:hover .roi-guide-copy small,
+html body #roi a.roi-guide-btn:hover .roi-guide-eyebrow{
+  opacity:1!important;
+  visibility:visible!important;
+}
