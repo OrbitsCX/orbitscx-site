@@ -8195,3 +8195,91 @@ html body #roi a.roi-guide-btn:hover .roi-guide-eyebrow{
   opacity:1!important;
   visibility:visible!important;
 }
+
+
+/* v621 — warmer, more approachable ROI introduction and companion-guide card. */
+#roi{background:#f5f1ea!important}
+#roi .section-head-major{max-width:1040px}
+#roi .section-head-major .section-kicker{
+  color:#98684f!important;
+  -webkit-text-fill-color:#98684f!important;
+  background:none!important;
+  letter-spacing:.13em;
+}
+#roi .section-head-major h2{
+  color:#243648!important;
+  letter-spacing:-.035em;
+}
+#roi .section-head-major>p:not(.roi-rom-note){
+  max-width:880px;
+  color:#586574!important;
+  font-size:17px;
+  line-height:1.68;
+}
+#roi .roi-rom-note{
+  max-width:880px;
+  margin-top:20px!important;
+  padding:17px 20px!important;
+  color:#625c55!important;
+  background:#fffaf3!important;
+  border:1px solid #e6d9ca!important;
+  border-left:3px solid #b77d5e!important;
+  border-radius:7px!important;
+  line-height:1.6!important;
+}
+#roi .roi-rom-note strong{color:#7e503b!important}
+#roi .roi-guide-cta{margin-top:22px;max-width:820px}
+#roi a.roi-guide-btn,
+#roi a.roi-guide-btn:link,
+#roi a.roi-guide-btn:visited,
+#roi a.roi-guide-btn:hover,
+#roi a.roi-guide-btn:focus,
+#roi a.roi-guide-btn:focus-visible,
+#roi a.roi-guide-btn:active{
+  display:flex!important;
+  align-items:center!important;
+  gap:16px!important;
+  padding:18px 20px!important;
+  color:#243648!important;
+  background:#fffdf9!important;
+  border:1px solid #e1d8cd!important;
+  border-left:4px solid #b77d5e!important;
+  border-radius:9px!important;
+  box-shadow:0 5px 16px rgba(47,39,31,.07)!important;
+  text-decoration:none!important;
+  opacity:1!important;
+}
+#roi a.roi-guide-btn:hover{
+  transform:translateY(-2px)!important;
+  background:#fff!important;
+  border-color:#c9b5a4!important;
+  box-shadow:0 10px 24px rgba(47,39,31,.11)!important;
+}
+#roi .roi-guide-icon{
+  width:48px!important;height:48px!important;flex-basis:48px!important;
+  color:#526b80!important;background:#f0f3f4!important;
+  border:1px solid #dce3e6!important;border-radius:10px!important;
+  box-shadow:none!important;
+}
+#roi .roi-guide-copy{gap:5px!important}
+#roi .roi-guide-eyebrow{color:#a16b4e!important;letter-spacing:.1em}
+#roi .roi-guide-copy strong{color:#243648!important;font-size:17px!important}
+#roi .roi-guide-copy small{color:#66717b!important;line-height:1.45!important}
+#roi .roi-guide-action,
+#roi a.roi-guide-btn:hover .roi-guide-action,
+#roi a.roi-guide-btn:focus-visible .roi-guide-action{
+  margin-left:auto!important;
+  padding:10px 14px!important;
+  color:#fff!important;
+  background:#9b674d!important;
+  border:1px solid #89583f!important;
+  border-radius:6px!important;
+  box-shadow:none!important;
+  -webkit-text-fill-color:#fff!important;
+}
+#roi .roi-guide-action:after{color:#fff!important}
+#roi a.roi-guide-btn:hover .roi-guide-action{background:#81543e!important}
+@media(max-width:620px){
+  #roi a.roi-guide-btn{padding:15px!important;gap:12px!important}
+  #roi .roi-guide-action{margin-left:56px!important}
+}
