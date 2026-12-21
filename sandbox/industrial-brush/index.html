@@ -55,6 +55,49 @@ footer{background:#211f22;color:#fff;padding:38px 0;border-top:3px solid #d51f3b
 @media(max-width:900px){.nav{width:calc(100% - 48px)}.hero-grid{grid-template-columns:1fr;gap:20px}.hero{padding:118px 0 45px;min-height:auto}.hero-art{min-height:370px}.hero-art .halo{width:310px}.hero-brush{width:430px;max-width:112%}.note-a{left:6%}.note-b{right:6%}.split,.story-grid{grid-template-columns:1fr;gap:40px}.product-grid{grid-template-columns:repeat(2,1fr)}.cap-grid{grid-template-columns:repeat(2,1fr)}.navlinks{gap:14px}.brand{min-width:130px}.ibc-logo{width:92px;height:60px}}
 @media(max-width:680px){.wrap{width:min(100% - 32px,1200px)}header{inset:34px 0 auto;height:64px}.nav{width:calc(100% - 28px);height:64px;padding:0 14px;border-radius:18px}.concept{font-size:9px}.menu{display:block}.navlinks{display:none;position:absolute;top:calc(100% + 10px);left:0;right:0;background:rgba(250,249,247,.98);backdrop-filter:blur(18px);padding:18px 24px 24px;flex-direction:column;align-items:stretch;border:1px solid rgba(255,255,255,.8);border-radius:18px;box-shadow:0 18px 40px rgba(26,17,13,.18)}.navlinks.open{display:flex}.navlinks a{padding:8px 0}.nav .btn{display:none}.hero{padding:58px 0 35px;min-height:0}.hero h1{font-size:clamp(44px,13vw,64px)}.hero-copy>p{font-size:16px}.hero-art{min-height:290px}.hero-art .halo{width:250px}.hero-brush{width:340px}.float-note{padding:10px 12px}.note-a{top:18px;left:0}.note-b{bottom:15px;right:0}.trust-inner{display:grid;grid-template-columns:1fr 1fr;gap:16px}.trust-item{font-size:10px}.trust-item b{font-size:11px}.trust-icon{width:30px;height:30px}section{padding:68px 0}.path-grid{grid-template-columns:1fr}.path-card{min-height:245px}.split-art{min-height:300px}.product-grid{gap:10px}.product-card{padding:12px}.product-visual{height:112px}.product-card h3{font-size:15px}.product-card p{font-size:11px;min-height:80px}.cap-grid{grid-template-columns:1fr}.cap{min-height:0;padding:22px}.milestones{gap:8px}.milestone{padding:13px}.milestone strong{font-size:22px}.story-photo{min-height:300px}.cta-band{padding-bottom:68px}.cta-panel{padding:34px 24px;display:block}.cta-panel .btn{margin-top:24px}.foot{align-items:flex-start;flex-direction:column}.footlinks{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+
+/* IBC contrast pass: dark floating identity bar against a lighter industrial canvas */
+header{inset:28px 0 auto;height:82px}
+.nav{height:78px;width:min(1240px,calc(100% - 96px));padding:0 18px 0 22px;border-radius:20px;background:#202124;box-shadow:0 18px 48px rgba(14,15,17,.32),0 4px 12px rgba(14,15,17,.2),inset 0 1px 0 rgba(255,255,255,.12)}
+.nav:before{background:linear-gradient(110deg,#242629 0%,#17191c 58%,#252326 100%);border:1px solid rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -1px 0 rgba(0,0,0,.4)}
+.brand{min-width:150px}
+.ibc-logo{width:132px;height:78px;object-fit:contain;filter:drop-shadow(0 3px 8px rgba(0,0,0,.32))}
+.navlinks{color:#f5f1ed;gap:clamp(16px,2.2vw,30px)}
+.navlinks a{opacity:.86;transition:color .2s,opacity .2s}
+.navlinks a:hover{color:#ff9a28;opacity:1}
+.nav .btn{background:linear-gradient(135deg,#ff9b2f,#e66a18);color:#211d1b;box-shadow:inset 0 1px 0 rgba(255,255,255,.48),0 4px 0 #a7470d,0 8px 18px rgba(0,0,0,.25)}
+.nav .btn:hover{background:linear-gradient(135deg,#ffb14f,#f27b24)}
+.menu{color:#fff}
+.hero{background:radial-gradient(ellipse at 77% 20%,rgba(242,138,36,.13),transparent 34%),linear-gradient(125deg,#f8f6f2 0%,#eeeae5 58%,#e5dfd9 100%);color:#262326;padding-top:150px}
+.hero:before{background-image:linear-gradient(rgba(38,35,38,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(38,35,38,.045) 1px,transparent 1px);mask-image:linear-gradient(90deg,transparent,#000 35%,#000)}
+.hero:after{border-color:rgba(213,31,59,.12);box-shadow:0 0 0 50px rgba(242,138,36,.035),0 0 0 110px rgba(213,31,59,.02)}
+.hero .eyebrow{color:#bd4d16}
+.hero h1{color:#242326}
+.hero h1 span{color:#d51f3b}
+.hero-copy>p{color:#595458}
+.hero-proof{color:#4c4748}
+.hero-proof strong{color:#272326}
+.hero-art{min-height:510px;padding:22px;border-radius:32px;background:radial-gradient(ellipse at 54% 44%,rgba(213,31,59,.17),transparent 45%),radial-gradient(ellipse at 78% 80%,rgba(242,138,36,.18),transparent 38%),linear-gradient(145deg,#353337,#1d1d20 70%,#292529);border:1px solid rgba(255,255,255,.12);box-shadow:0 28px 65px rgba(37,30,30,.22),inset 0 1px 0 rgba(255,255,255,.14)}
+.hero-art .halo{border-color:rgba(242,138,36,.3)}
+.float-note{background:rgba(28,27,29,.88);border:1px solid rgba(255,255,255,.16);color:#fff;box-shadow:0 14px 35px rgba(0,0,0,.25)}
+.float-note small{color:#d9d0ca}
+.hero .hero-actions .btn.ghost{background:#29272a;color:#fff;border-color:#29272a}
+.hero .hero-actions .btn.ghost:hover{background:#d51f3b;border-color:#d51f3b}
+@media(max-width:900px){
+ header{inset:16px 0 auto;height:70px}
+ .nav{width:calc(100% - 32px);height:66px;padding:0 12px 0 15px;border-radius:17px}
+ .ibc-logo{width:104px;height:62px}
+ .hero{padding-top:118px}
+ .hero-art{border-radius:24px;min-height:370px;padding:14px}
+}
+@media(max-width:680px){
+ header{inset:10px 0 auto}
+ .nav{height:62px}
+ .ibc-logo{width:94px;height:58px}
+ .hero{padding-top:105px}
+ .hero-art{min-height:300px;padding:10px}
+}
+
 </style>
 </head>
 <body>
