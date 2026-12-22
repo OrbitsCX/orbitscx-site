@@ -8166,3 +8166,9 @@ html body #roi a.roi-guide-btn .roi-guide-action:after{color:#fff!important}
   #roi>.ime-subtle-doodads{opacity:.22}
   #roi>.ime-subtle-doodads svg{right:-24%!important;top:190px!important;width:min(320px,82vw)!important}
 }
+
+
+/* v627 — raise the existing ROI line-art slightly within the open space beside the guide tile. */
+@media(min-width:901px){
+  #roi>.ime-subtle-doodads svg{top:78px!important}
+}
