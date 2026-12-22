@@ -8155,34 +8155,16 @@ html body #roi a.roi-guide-btn .roi-guide-action:after{color:#fff!important}
 @media(prefers-reduced-motion:reduce){#roi a.roi-guide-btn::after{transition:none}}
 
 
-/* ROI value map — a quiet visual companion to the guide tile. */
-#roi>.wrap>.section-head-major{position:relative}
-#roi .roi-value-visual{
-  position:absolute;right:0;top:236px;width:300px;padding:18px 18px 15px;
-  border:1px solid rgba(115,126,132,.2);border-radius:14px;
-  background:rgba(255,255,255,.46);box-shadow:0 12px 30px rgba(39,51,59,.045);
-  color:#344657;pointer-events:none
+/* ROI doodad — lifted and narrowed to sit beside, not over, the guide tile. */
+#roi>.ime-subtle-doodads{opacity:.42}
+#roi>.ime-subtle-doodads svg{
+  right:0!important;left:auto!important;top:72px!important;bottom:auto!important;
+  width:min(350px,30vw)!important
 }
-#roi .roi-value-visual-kicker{
-  color:#a16b4e;font-size:9px;font-weight:700;letter-spacing:.15em;
-  margin-bottom:15px
-}
-#roi .roi-value-flow{display:grid;grid-template-columns:1fr 34px 76px;align-items:center;gap:8px}
-#roi .roi-value-inputs{display:grid;gap:9px}
-#roi .roi-value-inputs span{display:flex;align-items:center;gap:8px;color:#596873;font-size:12px;font-weight:600}
-#roi .roi-value-dot{width:7px;height:7px;border-radius:50%;display:inline-block;background:#b47b59}
-#roi .roi-value-dot.process{background:#718b9a}
-#roi .roi-value-dot.production{background:#b5a17f}
-#roi .roi-value-connector{height:1px;background:linear-gradient(90deg,rgba(164,119,87,.18),rgba(164,119,87,.8));position:relative}
-#roi .roi-value-connector:after{content:"";position:absolute;right:-1px;top:-3px;width:7px;height:7px;border-top:1px solid #a16b4e;border-right:1px solid #a16b4e;transform:rotate(45deg)}
-#roi .roi-value-outcome{
-  min-height:64px;border-radius:10px;background:#30485b;color:#fff;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  font-size:12px;line-height:1.25;letter-spacing:.01em
-}
-#roi .roi-value-outcome b{font-weight:650}
-#roi .roi-value-caption{margin-top:13px;color:#77828a;font-size:10px;line-height:1.45}
 @media(max-width:1080px){
-  #roi .roi-value-visual{display:none}
+  #roi>.ime-subtle-doodads{opacity:.28}
+  #roi>.ime-subtle-doodads svg{top:110px!important;width:min(310px,32vw)!important}
 }
-
+@media(max-width:760px){
+  #roi>.ime-subtle-doodads{display:none!important}
+}
