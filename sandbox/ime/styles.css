@@ -8155,16 +8155,3 @@ html body #roi a.roi-guide-btn .roi-guide-action:after{color:#fff!important}
 @media(prefers-reduced-motion:reduce){#roi a.roi-guide-btn::after{transition:none}}
 
 
-/* ROI doodad — lifted and narrowed to sit beside, not over, the guide tile. */
-#roi>.ime-subtle-doodads{opacity:.42}
-#roi>.ime-subtle-doodads svg{
-  right:0!important;left:auto!important;top:72px!important;bottom:auto!important;
-  width:min(350px,30vw)!important
-}
-@media(max-width:1080px){
-  #roi>.ime-subtle-doodads{opacity:.28}
-  #roi>.ime-subtle-doodads svg{top:110px!important;width:min(310px,32vw)!important}
-}
-@media(max-width:760px){
-  #roi>.ime-subtle-doodads{display:none!important}
-}
