@@ -8237,3 +8237,22 @@ html body #roi a.roi-guide-btn .roi-guide-action:after{color:#fff!important}
  .getting-started-copy h2{font-size:27px}
  .getting-started-button{padding:11px 17px}
 }
+
+
+/* v624 — keep the guide CTA compact and proportionate to the copy. */
+.getting-started-button{
+  width:max-content!important;
+  max-width:100%!important;
+  min-width:0!important;
+  padding:10px 15px!important;
+  gap:9px!important;
+  font-size:13px!important;
+  line-height:1.2!important;
+  border-width:1px!important;
+  border-radius:5px!important;
+  box-shadow:0 2px 6px rgba(10,20,30,.14)!important;
+}
+.getting-started-button span{font-size:17px!important}
+@media(max-width:620px){
+  .getting-started-button{padding:10px 14px!important}
+}
