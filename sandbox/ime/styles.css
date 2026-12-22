@@ -8371,3 +8371,54 @@ html body #roi a.roi-guide-btn .roi-guide-action:after{color:#fff!important}
   .getting-started-tile p{font-size:13px!important}
   .getting-started-arrow{width:32px;height:32px;font-size:21px}
 }
+
+
+/* v629 — match the Rethinking Manufacturing feature to the ROI guide tile. */
+.getting-started{padding:24px 0!important}
+.rethinking-guide-tile{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:17px;
+  width:100%;
+  padding:19px 22px;
+  text-decoration:none;
+  color:var(--ink);
+  background:linear-gradient(110deg,#f1f4f7 0%,#fbfaf8 58%,#fff 100%);
+  border:1px solid #d6dce2;
+  border-left:4px solid var(--sand);
+  border-radius:5px;
+  box-shadow:0 4px 14px rgba(35,31,32,.055);
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease,background .2s ease;
+}
+.rethinking-guide-tile:hover{
+  transform:translateY(-2px);
+  background:linear-gradient(110deg,#e9eff5 0%,#fbfaf8 62%,#fff 100%);
+  box-shadow:0 9px 22px rgba(35,31,32,.11);
+  border-color:#b9c7d5;
+  border-left-color:var(--sand);
+}
+.rethinking-guide-icon{
+  width:50px;height:50px;flex:0 0 50px;
+  display:grid;place-items:center;
+  color:var(--blue);background:#fff;
+  border:1px solid #d9e0e7;border-radius:4px;
+  box-shadow:0 2px 5px rgba(35,31,32,.05);
+}
+.rethinking-guide-icon svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.rethinking-guide-copy{display:grid;gap:5px;min-width:0}
+.rethinking-guide-copy strong{font:700 17px Archivo,sans-serif;color:var(--blue-d);letter-spacing:-.01em}
+.rethinking-guide-copy small{font-size:14px;color:var(--mut);line-height:1.4}
+.rethinking-guide-eyebrow{display:inline-block;width:max-content;margin-bottom:1px;color:var(--sand);font:700 10px Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.rethinking-guide-arrow{margin-left:auto;flex:0 0 auto;color:var(--sand);font:700 25px Archivo,sans-serif;transition:transform .2s ease}
+.rethinking-guide-tile:hover .rethinking-guide-arrow{transform:translateX(3px)}
+.rethinking-guide-tile:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+@media(max-width:620px){
+  .getting-started{padding:16px 0!important}
+  .rethinking-guide-tile{padding:15px;gap:12px}
+  .rethinking-guide-icon{width:44px;height:44px;flex-basis:44px}
+  .rethinking-guide-copy{flex:1 1 calc(100% - 60px)}
+  .rethinking-guide-copy strong{font-size:15px}
+  .rethinking-guide-copy small{font-size:13px}
+  .rethinking-guide-arrow{font-size:21px}
+}
