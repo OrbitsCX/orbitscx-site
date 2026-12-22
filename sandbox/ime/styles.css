@@ -8280,3 +8280,17 @@ html body #roi a.roi-guide-btn .roi-guide-action:after{color:#fff!important}
   font:600 10px/1 Archivo,sans-serif;
   letter-spacing:.2em;
 }
+
+
+/* v626 — tighten the guide feature vertically without losing the IME GUIDE lockup. */
+.getting-started{padding:25px 0 28px!important}
+.getting-started-brand{margin:0 0 3px!important;line-height:1!important}
+.getting-started-brand strong{font-size:13px!important}
+.getting-started-brand span{font-size:9px!important}
+.getting-started-copy .section-kicker{margin-bottom:5px!important;font-size:11px!important}
+.getting-started-copy h2{margin-bottom:5px!important;line-height:1.08!important}
+.getting-started-copy p{line-height:1.4!important}
+@media(max-width:620px){
+  .getting-started{padding:18px 0 20px!important}
+  .getting-started-inner{gap:10px!important}
+}
