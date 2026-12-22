@@ -8214,3 +8214,7 @@ html body #roi a.roi-guide-btn .roi-guide-action:after{color:#fff!important}
  .ime-field-guide-lockup{font-size:9px}
  .ime-field-guide-lockup b{font-size:11px}
 }
+
+.getting-started-guide{display:flex;grid-template-columns:none;align-items:center}
+.getting-started-guide .roi-guide-arrow{margin-left:auto;flex:0 0 auto}
+@media(max-width:620px){.getting-started-guide{display:flex;grid-template-columns:none;align-items:center;flex-wrap:nowrap}.getting-started-guide .roi-guide-copy{flex:1 1 auto}.getting-started-guide .roi-guide-arrow{margin-left:auto}}
