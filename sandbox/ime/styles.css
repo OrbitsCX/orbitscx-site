@@ -8424,38 +8424,3 @@ html body #roi a.roi-guide-btn .roi-guide-action:after{color:#fff!important}
   #roi a.roi-guide-btn::after{font-size:19px;padding-left:3px}
 }
 @media(prefers-reduced-motion:reduce){#roi a.roi-guide-btn::after{transition:none}}
-
-
-/* v624 — make the ROI return-curve doodad visible in the open space beside the guide tile. */
-@media(min-width:901px){
-  #roi .section-head-major .roi-guide-cta{
-    position:relative;
-    box-sizing:border-box;
-    width:100%;
-    max-width:1040px!important;
-    min-height:158px;
-    padding-right:310px;
-    margin-top:18px!important;
-    isolation:isolate;
-  }
-  #roi .section-head-major .roi-guide-cta::after{
-    content:"";
-    position:absolute;
-    z-index:-1;
-    top:-20px;
-    right:0;
-    width:292px;
-    height:174px;
-    pointer-events:none;
-    opacity:.82;
-    background-repeat:no-repeat;
-    background-position:center;
-    background-size:contain;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 190' fill='none'%3E%3Cpath d='M24 12V158H306' stroke='%2396A6B2' stroke-width='1.5' opacity='.65'/%3E%3Cpath d='M24 48H306M24 84H306M24 120H306M88 12V158M152 12V158M216 12V158M280 12V158' stroke='%23B9C1C5' stroke-width='1' stroke-dasharray='2 6' opacity='.62'/%3E%3Cpath d='M26 146C69 143 83 137 112 123S160 88 188 65 241 27 300 14' stroke='%237D91A1' stroke-width='2.1' stroke-linecap='round'/%3E%3Cpath d='M26 142H300' stroke='%23B47B5E' stroke-width='1.2' stroke-dasharray='5 5' opacity='.62'/%3E%3Ccircle cx='188' cy='65' r='9' stroke='%23B47B5E' stroke-width='1.4' opacity='.72'/%3E%3Ccircle cx='188' cy='65' r='3' fill='%23B47B5E' opacity='.7'/%3E%3Ctext x='244' y='132' fill='%23A77A63' font-family='Arial,sans-serif' font-size='7' letter-spacing='1.5' opacity='.8'%3EINVESTMENT%3C/text%3E%3C/svg%3E");
-  }
-  #roi .section-head-major .roi-guide-btn{max-width:720px!important}
-}
-@media(max-width:900px){
-  #roi .section-head-major .roi-guide-cta::after{display:none}
-  #roi .section-head-major .roi-guide-cta{min-height:0;padding-right:0}
-}
