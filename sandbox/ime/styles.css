@@ -8522,11 +8522,47 @@ html body #roi a.roi-guide-btn .roi-guide-action:after{color:#fff!important}
 }
 
 
-/* v635 — keep the Project Journey accountability statement on one clean line. */
+/* v636 — align the accountability statement with the full Project Journey text block. */
 @media(min-width:901px){
-  #project-journey .journey-head{grid-template-columns:minmax(0,1fr) max-content!important;column-gap:32px!important}
-  #project-journey .journey-pop{white-space:nowrap!important;text-wrap:nowrap!important;width:max-content!important}
+  #project-journey .journey-head{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) max-content!important;
+    align-items:stretch!important;
+    column-gap:32px!important;
+  }
+  #project-journey .journey-head-left{align-self:stretch}
+  #project-journey .journey-pop{
+    display:flex!important;
+    align-items:center!important;
+    align-self:stretch!important;
+    width:max-content!important;
+    max-width:none!important;
+    margin:0!important;
+    padding:0 0 0 28px!important;
+    border-left:2px solid #9d6650!important;
+    background:none!important;
+    box-shadow:none!important;
+    color:#f5f2ed!important;
+    font:700 clamp(16px,1.35vw,19px)/1.4 Archivo,sans-serif!important;
+    letter-spacing:-.01em!important;
+    white-space:nowrap!important;
+    text-wrap:nowrap!important;
+  }
 }
 @media(max-width:900px){
-  #project-journey .journey-pop{white-space:nowrap!important;text-wrap:nowrap!important;width:max-content!important;max-width:100%!important}
+  #project-journey .journey-pop{
+    display:flex!important;
+    align-items:center!important;
+    width:max-content!important;
+    max-width:100%!important;
+    margin-top:18px!important;
+    padding:0 0 0 18px!important;
+    border-left:2px solid #9d6650!important;
+    background:none!important;
+    box-shadow:none!important;
+    color:#f5f2ed!important;
+    font:700 clamp(15px,2.2vw,18px)/1.4 Archivo,sans-serif!important;
+    white-space:nowrap!important;
+    text-wrap:nowrap!important;
+  }
 }
