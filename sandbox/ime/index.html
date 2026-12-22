@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,800;112,700&amp;family=Source+Sans+3:wght@400;600&amp;display=swap" media="print" onload="this.media='all'" rel="stylesheet"/><noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,800;112,700&amp;family=Source+Sans+3:wght@400;600&amp;display=swap" rel="stylesheet"/></noscript>
-<link href="styles.css?v=20261222-631" rel="stylesheet"/>
+<link href="styles.css?v=20261222-632" rel="stylesheet"/>
 
 <!-- Warm ivory glass navigation: coordinated with IME's sand, charcoal, and blue palette -->
 
@@ -642,22 +642,6 @@ T(start,2200);
 <span class="roi-guide-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6.5c-2.2-1.8-5-2.2-8-1.5v13c3-.7 5.8-.3 8 1.5 2.2-1.8 5-2.2 8-1.5V5c-3-.7-5.8-.3-8 1.5Z"></path><path d="M12 6.5v13M6.5 9.2c1.4 0 2.6.2 3.6.8M17.5 9.2c-1.4 0-2.6.2-3.6.8"></path></svg></span>
 <span class="roi-guide-copy"><span class="roi-guide-eyebrow">A helpful place to begin</span><strong>Understanding Your Automation ROI</strong><small>A friendly, step-by-step introduction to the information behind your ROI, what the numbers mean, and how to build a business case. No finance background needed—start with what you know.</small></span>
 </a>
-</div>
-<div class="roi-value-visual" aria-hidden="true">
-  <div class="roi-value-visual-kicker">THE BUSINESS CASE</div>
-  <div class="roi-value-flow">
-    <div class="roi-value-inputs">
-      <span><i class="roi-value-dot people"></i>People</span>
-      <span><i class="roi-value-dot process"></i>Process</span>
-      <span><i class="roi-value-dot production"></i>Production</span>
-    </div>
-    <div class="roi-value-connector"><span></span></div>
-    <div class="roi-value-outcome">
-      <b>Business</b>
-      <b>value</b>
-    </div>
-  </div>
-  <div class="roi-value-caption">A clearer view of what automation can make possible.</div>
 </div>
 </div>
 </div>
@@ -1752,6 +1736,25 @@ document.querySelectorAll(".start-step").forEach(function(c){c.addEventListener(
     '</g>'+
     '</svg>';
 
+  // ROI value-flow doodad — restrained line art, positioned in the open right-hand space.
+  var svgRoi = '<svg viewBox="0 0 900 420" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">'+
+    '<g fill="none" stroke="'+ink+'" stroke-width="1.1" opacity=".45">'+
+    '<path d="M40 210h820"/><path d="M80 210v-28M80 210v28"/><path d="M820 210v-28M820 210v28"/>'+
+    '<path d="M200 120h500" stroke-dasharray="3 9"/><path d="M200 120v12M700 120v12"/>'+
+    '<path d="M140 300h620" stroke-dasharray="2 8"/>'+
+    '</g>'+
+    '<g fill="none" stroke="'+sand+'" stroke-width="1.3" opacity=".55">'+
+    '<path class="ime-flow" d="M80 210C180 210 220 140 320 140C420 140 460 280 560 280C660 280 700 210 820 210"/>'+
+    '</g>'+
+    '<g fill="'+sand+'"><circle class="ime-node" cx="320" cy="140" r="4"/><circle class="ime-node n2" cx="560" cy="280" r="4"/></g>'+
+    '<g fill="'+ink+'" opacity=".55">'+
+    '<rect class="ime-node" x="160" y="340" width="14" height="14" rx="1"/><rect class="ime-node n2" x="190" y="340" width="14" height="14" rx="1"/>'+
+    '<rect class="ime-node n3" x="220" y="340" width="14" height="14" rx="1"/><rect class="ime-accent" x="250" y="340" width="14" height="14" rx="1" fill="'+sand+'"/>'+
+    '<rect class="ime-node" x="280" y="340" width="14" height="14" rx="1"/></g>'+
+    '<text x="310" y="352" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="'+ink+'" opacity=".55" stroke="none">I/O</text>'+
+    '<text x="450" y="108" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" fill="'+ink+'" opacity=".5" stroke="none">CYCLE TIME</text>'+
+    '</svg>';
+
   // Light path — good for facility
   var svgPath = '<svg viewBox="0 0 800 360" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">'+
     '<g fill="none" stroke="'+ink+'" stroke-width="1.1" opacity=".4">'+
@@ -1779,6 +1782,7 @@ document.querySelectorAll(".start-step").forEach(function(c){c.addEventListener(
 
   /* v441: why subtle doodads removed — message first */
   inject('fanuc', svgFlange);
+  inject('roi', svgRoi);
 })();
 </script>
 
