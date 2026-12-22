@@ -2298,10 +2298,10 @@ section.alt{background:var(--wash)}
 /* Journey header: left copy + right callout */
 .journey-head{
   display: grid !important;
-  grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.85fr) !important;
+  grid-template-columns: minmax(0, 1fr) max-content !important;
   align-items: center !important;
-  gap: 28px 48px !important;
-  padding: 28px 48px 24px !important;
+  gap: 24px 36px !important;
+  padding: 34px 44px 30px !important;
   margin: 0 !important;
 }
 .journey-head-left{
@@ -2334,11 +2334,14 @@ section.alt{background:var(--wash)}
   box-shadow: inset 0 0 0 1px rgba(255,255,255,.08), 0 18px 40px rgba(0,0,0,.45), 0 4px 10px rgba(0,0,0,.35) !important;
   font-family: Archivo, "Arial Narrow", system-ui, sans-serif !important;
   font-weight: 800 !important;
-  font-size: clamp(20px, 2.2vw, 28px) !important;
-  line-height: 1.18 !important;
+  width: max-content !important;
+  max-width: none !important;
+  font-size: clamp(16px, 1.85vw, 24px) !important;
+  line-height: 1.15 !important;
   letter-spacing: -0.025em !important;
   color: #fff !important;
-  text-wrap: balance !important;
+  white-space: nowrap !important;
+  text-wrap: nowrap !important;
 }
 .journey-pop::after{
   display: none !important;
@@ -2352,17 +2355,22 @@ section.alt{background:var(--wash)}
 }
 @media (max-width: 900px){
   .journey-head{
-    grid-template-columns: 1fr !important;
-    gap: 16px !important;
-    padding: 24px 22px 18px !important;
+    grid-template-columns: minmax(0,1fr) !important;
+    gap: 18px !important;
+    padding: 28px 28px 24px !important;
   }
   .journey-sub,
   .journey-head-left .journey-sub{
     white-space: normal !important;
   }
   .journey-pop{
-    padding: 16px 18px !important;
-    font-size: clamp(18px, 5vw, 24px) !important;
+    justify-self: start !important;
+    width: max-content !important;
+    max-width: 100% !important;
+    padding: 14px 18px !important;
+    font-size: clamp(16px, 2.6vw, 22px) !important;
+    white-space: nowrap !important;
+    text-wrap: nowrap !important;
   }
 }
 
@@ -4992,7 +5000,7 @@ ul.trust{display:none!important}
   .journey-head{grid-template-columns:minmax(0,1fr)!important;padding:30px 18px 24px!important;gap:14px!important}
   .journey-kicker{font-size:clamp(27px,8.2vw,38px);white-space:normal!important;line-height:1.02}
   .journey-sub{white-space:normal!important;font-size:15px}
-  .journey-pop{font-size:clamp(19px,5.3vw,23px)!important}
+  .journey-pop{font-size:clamp(15px,4.3vw,20px)!important;padding:12px 14px!important;white-space:nowrap!important;text-wrap:nowrap!important;max-width:100%!important}
   #project-journey .journey-track-wrap{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;overscroll-behavior-x:contain;padding:30px 14px 24px}
   #project-journey .journey-track{min-width:1080px;scroll-snap-type:x proximity}
   #project-journey .journey-step{scroll-snap-align:center}
@@ -8511,4 +8519,14 @@ html body #roi a.roi-guide-btn .roi-guide-action:after{color:#fff!important}
     flex-basis:36px;
     font-size:21px;
   }
+}
+
+
+/* v635 — keep the Project Journey accountability statement on one clean line. */
+@media(min-width:901px){
+  #project-journey .journey-head{grid-template-columns:minmax(0,1fr) max-content!important;column-gap:32px!important}
+  #project-journey .journey-pop{white-space:nowrap!important;text-wrap:nowrap!important;width:max-content!important}
+}
+@media(max-width:900px){
+  #project-journey .journey-pop{white-space:nowrap!important;text-wrap:nowrap!important;width:max-content!important;max-width:100%!important}
 }
