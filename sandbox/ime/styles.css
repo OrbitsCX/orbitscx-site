@@ -8157,3 +8157,24 @@ html body #roi a.roi-guide-btn .roi-guide-action:after{color:#fff!important}
 
 
 
+
+
+/* v617: Rethinking Manufacturing is the site's primary getting-started guide. */
+.getting-started{position:relative;padding:42px 0 46px;background:linear-gradient(112deg,#263e59 0%,#2f4d70 58%,#3a5879 100%);color:#fff;overflow:hidden}
+.getting-started::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 0 49.9%,rgba(255,255,255,.055) 50%,transparent 50.1%),radial-gradient(620px 260px at 95% 0%,rgba(255,255,255,.11),transparent 72%)}
+.getting-started-inner{position:relative;display:grid;grid-template-columns:180px minmax(0,1fr);gap:38px;align-items:center}
+.getting-started-mark{align-self:stretch;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:12px 0 12px 24px;border-left:1px solid rgba(255,255,255,.32);color:#e5d1c4}
+.getting-started-mark span{font:800 32px/1 Archivo,sans-serif;letter-spacing:-.06em;color:#fff}
+.getting-started-mark i{display:block;width:42px;height:3px;margin:13px 0 12px;background:var(--sand)}
+.getting-started-mark b{font:700 10px/1.3 "Source Sans 3",sans-serif;letter-spacing:.16em;color:#d8c7ba}
+.getting-started-copy{max-width:900px}
+.getting-started-copy .section-kicker{display:block;margin-bottom:9px;color:#e2bba5;font-size:12px;font-weight:700;letter-spacing:.14em}
+.getting-started-copy h2{max-width:820px;margin:0 0 10px;color:#fff;font:800 clamp(27px,3.1vw,38px)/1.12 Archivo,sans-serif;letter-spacing:-.035em}
+.getting-started-copy p{max-width:880px;margin:0;color:#e5eaf0;font-size:16px;line-height:1.55}
+.getting-started-link{display:inline-flex;align-items:baseline;gap:8px;margin-top:17px;padding-bottom:3px;color:#fff;text-decoration:none;font:700 15px/1.3 Archivo,sans-serif;border-bottom:1px solid rgba(226,187,165,.8);transition:color .2s,border-color .2s}
+.getting-started-link span{color:#e2bba5;font-size:20px;transition:transform .2s}
+.getting-started-link small{margin-left:7px;color:#d5dce5;font:400 13px/1.3 "Source Sans 3",sans-serif}
+.getting-started-link:hover{color:#f0d5c6;border-color:#f0d5c6}
+.getting-started-link:hover span{transform:translateX(3px)}
+.getting-started-link:focus-visible{outline:3px solid #fff;outline-offset:5px}
+@media(max-width:700px){.getting-started{padding:34px 0 38px}.getting-started-inner{grid-template-columns:1fr;gap:17px}.getting-started-mark{flex-direction:row;align-items:center;gap:11px;padding:0;border:0}.getting-started-mark span{font-size:22px}.getting-started-mark i{width:24px;margin:0}.getting-started-mark b{font-size:9px}.getting-started-copy h2{font-size:clamp(27px,7vw,34px)}.getting-started-copy p{font-size:15px}.getting-started-link{flex-wrap:wrap}.getting-started-link small{margin-left:0}}
