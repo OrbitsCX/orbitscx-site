@@ -8178,3 +8178,22 @@ html body #roi a.roi-guide-btn .roi-guide-action:after{color:#fff!important}
 .getting-started-link:hover span{transform:translateX(3px)}
 .getting-started-link:focus-visible{outline:3px solid #fff;outline-offset:5px}
 @media(max-width:700px){.getting-started{padding:34px 0 38px}.getting-started-inner{grid-template-columns:1fr;gap:17px}.getting-started-mark{flex-direction:row;align-items:center;gap:11px;padding:0;border:0}.getting-started-mark span{font-size:22px}.getting-started-mark i{width:24px;margin:0}.getting-started-mark b{font-size:9px}.getting-started-copy h2{font-size:clamp(27px,7vw,34px)}.getting-started-copy p{font-size:15px}.getting-started-link{flex-wrap:wrap}.getting-started-link small{margin-left:0}}
+
+
+/* v618: Clear IME Field Guide identity and a stronger, ROI-style guide link. */
+.getting-started-mark{gap:0;padding-left:24px}
+.getting-started-mark span{font:800 34px/1 Archivo,sans-serif;letter-spacing:-.055em}
+.getting-started-mark i{margin:15px 0 13px}
+.getting-started-mark b{display:block;font:700 11px/1.4 Archivo,sans-serif;letter-spacing:.18em;white-space:nowrap;color:#e2cfc2}
+.getting-started-guide{position:relative;display:flex;align-items:center;gap:16px;max-width:790px;margin-top:20px;padding:16px 18px;text-decoration:none;color:var(--ink);background:linear-gradient(110deg,#f1f4f7 0%,#fbfaf8 58%,#fff 100%);border:1px solid #d6dce2;border-left:4px solid var(--sand);border-radius:5px;box-shadow:0 4px 14px rgba(10,20,30,.12);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease,background .2s ease}
+.getting-started-guide:hover{transform:translateY(-2px);background:linear-gradient(110deg,#e9eff5 0%,#fbfaf8 62%,#fff 100%);box-shadow:0 9px 22px rgba(10,20,30,.2);border-color:#b9c7d5;border-left-color:var(--sand)}
+.getting-started-guide .roi-guide-icon{width:48px;height:48px;flex:0 0 48px;border-radius:4px;box-shadow:0 2px 5px rgba(35,31,32,.05)}
+.getting-started-guide-copy{display:grid;gap:4px;min-width:0}
+.getting-started-guide-copy strong{font:700 17px/1.25 Archivo,sans-serif;color:var(--blue-d);letter-spacing:-.01em}
+.getting-started-guide-copy small{font:400 14px/1.4 "Source Sans 3",sans-serif;color:var(--mut)}
+.getting-started-guide-action{margin-left:auto;flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:10px 12px;color:#fff;background:var(--blue);font:700 12px/1.2 Archivo,sans-serif;white-space:nowrap;border-radius:3px;transition:background .2s ease}
+.getting-started-guide:hover .getting-started-guide-action{background:var(--blue-d)}
+.getting-started-guide-action b{color:#e2bba5;font-size:18px;line-height:10px}
+.getting-started-guide:focus-visible{outline:3px solid #fff;outline-offset:4px}
+@media(max-width:700px){.getting-started-mark{flex-direction:row;align-items:center;gap:0;padding:0}.getting-started-mark span{font-size:24px}.getting-started-mark i{width:26px;height:2px;margin:0 11px}.getting-started-mark b{font-size:10px}.getting-started-guide{gap:11px;padding:13px}.getting-started-guide .roi-guide-icon{width:42px;height:42px;flex-basis:42px}.getting-started-guide-copy strong{font-size:15px}.getting-started-guide-copy small{font-size:13px}.getting-started-guide-action{padding:9px;font-size:11px}}
+@media(max-width:460px){.getting-started-guide{display:grid;grid-template-columns:42px minmax(0,1fr);align-items:center}.getting-started-guide-action{grid-column:2;justify-self:start;margin:0}.getting-started-guide .roi-guide-icon{grid-row:1;grid-column:1}.getting-started-guide-copy{grid-row:1;grid-column:2}}
