@@ -6027,7 +6027,7 @@ header.scrolled .bar{
 #why>.ime-subtle-doodads{display:none!important}
 #why>.ime-subtle-doodads svg{display:none!important}
 #fanuc>.ime-subtle-doodads svg{right:-6%;top:12%;width:min(480px,70vw)}
-#roi>.ime-subtle-doodads svg{right:-3%;bottom:6%;top:auto;width:min(720px,85vw)}
+#roi>.ime-subtle-doodads svg{right:-1%;left:auto;top:118px;bottom:auto;width:min(470px,52vw)}
 #engineers>.ime-subtle-doodads svg{right:-5%;top:18%;width:min(520px,75vw)}
 /* reuse existing motion classes */
 .ime-subtle-doodads .ime-orbit{transform-box:fill-box;transform-origin:center;animation:imeOrbit 96s linear infinite}
@@ -8424,3 +8424,16 @@ html body #roi a.roi-guide-btn .roi-guide-action:after{color:#fff!important}
   #roi a.roi-guide-btn::after{font-size:19px;padding-left:3px}
 }
 @media(prefers-reduced-motion:reduce){#roi a.roi-guide-btn::after{transition:none}}
+
+
+/* v626 — lift the existing ROI doodad into the clear space above the calculator. */
+#roi>.ime-subtle-doodads{opacity:.48}
+#roi>.ime-subtle-doodads svg{right:-1%!important;left:auto!important;top:118px!important;bottom:auto!important;width:min(470px,52vw)!important}
+@media(max-width:900px){
+  #roi>.ime-subtle-doodads{opacity:.3}
+  #roi>.ime-subtle-doodads svg{right:-12%!important;top:145px!important;width:min(390px,72vw)!important}
+}
+@media(max-width:600px){
+  #roi>.ime-subtle-doodads{opacity:.22}
+  #roi>.ime-subtle-doodads svg{right:-24%!important;top:190px!important;width:min(320px,82vw)!important}
+}
