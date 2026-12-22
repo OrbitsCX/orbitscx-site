@@ -8155,3 +8155,7 @@ html body #roi a.roi-guide-btn .roi-guide-action:after{color:#fff!important}
 @media(prefers-reduced-motion:reduce){#roi a.roi-guide-btn::after{transition:none}}
 
 
+
+
+/* v411 ROI chart placement: keep the original chart clear of the sample-scenario panel. */
+#roi>.v411-layer>svg.m.nm:first-child{top:270px!important;right:24px!important;width:430px!important}
