@@ -511,7 +511,7 @@ function titleBlock(){return '<path class="f" d="M1 1H359V73H1Z"/><path class="f
  /* SAFETY: doodads removed in v445 so SAFETY BY DESIGN copy stays clear */
  /* ROI */
  l=layer('#roi',W);
- add(l,SV('0 0 470 260',paybackChart(),'nm','right:96px;top:360px;width:430px;--o:.42'));
+ add(l,SV('0 0 470 260',paybackChart(),'nm','right:96px;top:460px;width:430px;--o:.42'));
  add(l,SV('0 0 150 130',coins(),'v411-gut','left:12px;top:980px;width:84px;--o:.34'));
  add(l,SV('0 0 108 150',calc(),'v411-gut','left:16px;top:1540px;width:70px;--o:.34'));
  add(l,SV('0 0 80 150',hourglass(),'v411-gut','right:16px;top:830px;width:58px;--o:.34'));
