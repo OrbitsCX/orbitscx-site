@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/png" sizes="32x32" href="img-9c974960b88fb5c6.png">
+<link rel="apple-touch-icon" sizes="180x180" href="img-b6e4d5387b7109e9.png">
+<title>Rethinking Manufacturing | IME Automation</title>
+<meta name="description" content="A practical guide to deciding whether, where, and how to automate.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#231f20;--blue:#2f4d70;--blue2:#476a95;--sand:#a9705a;--paper:#fff;--wash:#f3f1ee;--line:#dcd8d3;--mut:#5b5754;--pale:#e9e7e3}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--pale);color:var(--ink);font:17px/1.62 "Source Sans 3",Arial,sans-serif}
+a{color:var(--blue2);text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:var(--sand)}
+.toolbar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px max(22px,calc((100% - 920px)/2));background:rgba(35,31,32,.97);color:#fff}
+.toolbar strong{font:700 12px Archivo,sans-serif;letter-spacing:.09em;text-transform:uppercase}.toolbar a{color:#fff;text-decoration:none;font:700 13px Archivo,sans-serif}.toolbar a:hover{color:#e0b29b}
+.document{max-width:920px;margin:28px auto;background:#fff;box-shadow:0 10px 40px rgba(35,31,32,.12)}
+.page{padding:58px 72px 68px;position:relative;border-bottom:1px solid var(--line)}.page:last-child{border:0}
+.kicker{font:700 11px Archivo,sans-serif;letter-spacing:.14em;color:var(--blue2);text-transform:uppercase;margin:0 0 17px}
+h1,h2,h3,h4{font-family:Archivo,Arial,sans-serif;line-height:1.14;letter-spacing:-.025em}h1{font-size:50px;margin:0 0 14px;max-width:700px}h2{font-size:30px;color:var(--blue);margin:0 0 14px}h3{font-size:18px;color:var(--blue);margin:26px 0 8px}h4{font-size:14px;margin:0 0 7px;color:var(--blue)}
+.subtitle{font-size:21px;color:var(--blue);margin:0}.rule{height:4px;background:var(--sand);margin:25px 0 28px}
+p{margin:0 0 14px}.lead{font:600 21px/1.45 Archivo,sans-serif;color:var(--ink);max-width:720px}
+.cover{padding-top:76px;min-height:670px}.brand{width:210px;margin:0 0 64px}.brand img{display:block;width:100%;height:auto}
+.cover .lead{margin:36px 0 18px}.cover .cover-note{margin-top:38px;max-width:660px;color:var(--mut);font-size:15px}
+.callout{margin:23px 0;padding:19px 21px;background:#fbfaf8;border:1px solid var(--line);border-left:4px solid var(--sand)}.callout strong{display:block;font:700 15px Archivo,sans-serif;color:var(--blue);margin-bottom:6px}
+.pull{margin:25px 0;padding:22px 25px;background:var(--blue);color:#fff;font:600 21px/1.42 Archivo,sans-serif}.pull small{display:block;margin-top:9px;color:#d9e0e8;font:600 11px Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.stage{display:grid;grid-template-columns:58px 1fr;gap:17px;margin:24px 0;padding:20px 21px;background:var(--wash);border:1px solid var(--line)}.stage-no{font:800 27px Archivo,sans-serif;color:var(--sand);line-height:1}.stage h3{margin:0 0 7px}.stage p:last-child{margin-bottom:0}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 22px}.mini{padding:16px 17px;background:#fbfaf8;border:1px solid var(--line);border-top:3px solid var(--blue2)}.mini p{font-size:15px;margin:0}.mini .tag{font:700 10px Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--sand);margin-bottom:8px}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.compare>div{padding:18px;background:var(--wash);border:1px solid var(--line)}.compare>div:last-child{background:#f8f5f2;border-top:3px solid var(--sand)}.compare p{font-size:15px;margin:0}
+.checkline{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.checkline div{padding:14px;background:#f8f7f5;border:1px solid var(--line)}.checkline b{display:block;font:700 12px Archivo,sans-serif;color:var(--blue);margin-bottom:5px}.checkline span{font-size:14px}
+table{width:100%;border-collapse:collapse;margin:17px 0 22px;font-size:14px;line-height:1.45}th{background:var(--blue);color:#fff;text-align:left;font:700 11px Archivo,sans-serif;letter-spacing:.03em}td,th{padding:10px 12px;vertical-align:top;border:1px solid var(--line)}tbody tr:nth-child(even){background:#fbfaf8}
+.steps{counter-reset:step;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}.steps article{counter-increment:step;position:relative;padding:17px 17px 16px 53px;background:var(--wash);border:1px solid var(--line)}.steps article:before{content:counter(step,decimal-leading-zero);position:absolute;left:16px;top:17px;color:var(--sand);font:800 18px Archivo,sans-serif}.steps b{display:block;font:700 14px Archivo,sans-serif;color:var(--blue);margin-bottom:4px}.steps span{font-size:14px}
+.note{font-size:13px;color:var(--mut)}.section-end{margin-top:24px;padding-top:15px;border-top:1px solid var(--line);font:700 11px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.footer{margin-top:36px;padding-top:13px;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:var(--mut);font:700 10px Archivo,sans-serif;letter-spacing:.06em}
+@media(max-width:700px){body{font-size:16px}.document{margin:0;box-shadow:none}.page{padding:36px 23px 48px}.cover{padding-top:45px;min-height:0}.brand{width:170px;margin-bottom:45px}h1{font-size:38px}h2{font-size:26px}.lead{font-size:19px}.cards,.compare,.steps{grid-template-columns:1fr}.checkline{grid-template-columns:1fr}.stage{grid-template-columns:42px 1fr;padding:16px}.toolbar{padding:10px 15px}.toolbar strong{font-size:10px}}
+@media print{@page{size:letter;margin:0}body{background:#fff}.toolbar{display:none}.document{max-width:none;margin:0;box-shadow:none}.page{padding:.68in .78in .72in;break-after:page;border:0;min-height:10.5in}.page:last-child{break-after:auto}.cover{padding-top:.85in;min-height:0}a{color:inherit;text-decoration:none}.footer{position:absolute;bottom:.28in;left:.78in;right:.78in}}
+</style>
+</head>
+<body>
+<div class="toolbar"><strong>IME Automation · Rethinking Manufacturing</strong><a href="index.html">← Back to IME</a></div>
+<main class="document">
+<section class="page cover">
+<div class="brand"><img src="img-f948b73e7f9d8e3a.png" alt="IME Automation"></div>
+<p class="kicker">A PRACTICAL GUIDE FOR MANUFACTURING LEADERS</p>
+<h1>Rethinking Manufacturing</h1>
+<p class="subtitle">A practical guide to deciding whether, where, and how to automate</p>
+<div class="rule"></div>
+<p class="lead">A production line is getting harder to staff. Overtime has become routine. A critical machine keeps going down. The person who knows how to keep it running is nearing retirement. Customers want shorter lead times, more product variations, and consistent quality.</p>
+<p>Meanwhile, you're still expected to keep production moving, deliver on customer commitments, support your people, and make the numbers work. There isn't much room for disruption, and decisions about changing equipment or processes carry real consequences.</p>
+<p>You've probably spent years building an operation that works. Your people know the equipment, your processes have evolved, and you've found ways to work through the challenges. But some of those workarounds are becoming harder to sustain. What used to be manageable is taking more time, more attention, and more resources.</p>
+<div class="pull">At some point, the question becomes whether the way you've been operating is still the best way forward.<small>Start with the operation—not the equipment</small></div>
+<p>The question isn't simply whether a task can be automated. It's whether changing the way that work gets done will make the business stronger, create a better workplace, and give the operation more room to move forward.</p>
+<p class="cover-note">This guide is for leaders who know their operation and are considering what comes next. You do not need to be an automation expert to ask better questions, recognize a good opportunity, or make a sound decision.</p>
+<div class="footer"><span>IME AUTOMATION&nbsp; | &nbsp; RETHINKING MANUFACTURING</span><span>01</span></div>
+</section>
+<section class="page">
+<p class="kicker">PART ONE / RECOGNIZE THE NEED TO RETHINK</p><h2>Know when the operating model is reaching its limits</h2>
+<p>Manufacturing has always involved adapting. A good team finds ways to keep production moving when a machine is temperamental, a position is hard to fill, or a customer changes the order. Those workarounds are often evidence of experience and commitment.</p>
+<p>The question is whether the effort required to keep compensating is growing. Overtime, maintenance attention, quality checks, manual handling and schedule juggling can quietly become part of the normal cost of running a process.</p>
+<div class="cards">
+<div class="mini"><p class="tag">People</p><h4>Staffing pressure</h4><p>Critical positions stay open, experienced employees carry too much of the load, or a physically demanding job is difficult to retain.</p></div>
+<div class="mini"><p class="tag">Equipment</p><h4>Reliability pressure</h4><p>Breakdowns, aging controls or hard-to-source expertise make output less predictable.</p></div>
+<div class="mini"><p class="tag">Production</p><h4>Capacity pressure</h4><p>Demand is growing, lead times are tightening, or a bottleneck limits the rest of the line.</p></div>
+<div class="mini"><p class="tag">Quality</p><h4>Consistency pressure</h4><p>More product variation, rework or inspection is needed to maintain the standard customers expect.</p></div>
+</div>
+<h3>Look at the pattern, not one bad day</h3>
+<p>A single breakdown or difficult shift does not automatically justify an automation project. Look for recurring conditions and the cumulative effort they require. Ask what has changed in the last few years—and what is likely to change in the next few.</p>
+<h3>Understand the human side of the decision</h3>
+<p>Leaders are balancing customer commitments, employee safety, quality, margins and the day-to-day responsibility of keeping the plant running. An automation project can improve those conditions, but it can also introduce disruption. Employees may wonder what will happen to their jobs. Supervisors may worry about losing control of a process they know well. Maintenance teams will inherit equipment they need to support.</p>
+<div class="callout"><strong>Good automation should make the work better, not simply move the problem.</strong>Look at the task, the people doing it, the skills the operation needs to retain, and the work that will remain after the change.</div>
+<h3>Think about the workforce you need to build</h3>
+<p>In many plants, the issue is not just the number of people available. It is finding and keeping people with the right experience, and using that experience well. Automation can take on repetitive, physically demanding or difficult-to-staff tasks while creating more room for people to focus on setup, quality, troubleshooting, oversight and maintenance.</p>
+<p>That outcome depends on how the new process is designed and how employees are prepared for it. It should be part of the project discussion from the beginning.</p>
+<div class="callout"><strong>The workforce challenge is structural, not just a short-term hiring problem.</strong>A 2024 projection from Deloitte and The Manufacturing Institute estimated that U.S. manufacturing could need as many as 3.8 million additional workers between 2024 and 2033, with up to 1.9 million positions potentially unfilled. This is a long-range projection—not a count of current vacancies—but it helps explain why manufacturers are looking at how work is organized as well as how many people they can hire. <a href="https://www.deloitte.com/us/en/insights/industry/manufacturing-industrial-products/supporting-us-manufacturing-growth-amid-workforce-challenges.html" target="_blank" rel="noopener">Read the workforce outlook</a>.</div>
+<div class="footer"><span>IME AUTOMATION&nbsp; | &nbsp; RECOGNIZE THE NEED</span><span>02</span></div>
+</section>
+<section class="page">
+<p class="kicker">PART TWO / MAKE A SOUND AUTOMATION DECISION</p><h2>Start with the problem, not the equipment</h2>
+<p>“We need a robot” is not a problem statement. It is a possible answer—and it may or may not be the right one.</p>
+<p>Start by describing what is happening, why it matters and what a better result would look like. Be specific enough that the team can evaluate more than one approach.</p>
+<div class="compare">
+<div><p class="tag">Equipment-first thinking</p><h4>“We need a robot to palletize.”</h4><p>This jumps to a solution before clarifying the production, staffing or safety issue.</p></div>
+<div><p class="tag">Problem-first thinking</p><h4>“Palletizing takes one person per shift, creates a physically demanding job, and limits our ability to handle peak orders.”</h4><p>This gives the team several outcomes to evaluate: safer work, staffing flexibility and capacity.</p></div>
+</div>
+<h3>Measure the process as it really runs</h3>
+<p>Spend time on the floor across shifts, product types and normal operating conditions. Include the difficult days, not just the best cycle. A useful baseline may include:</p>
+<div class="steps">
+<article><b>Output</b><span>Good parts per hour, actual cycle time, shift totals and demand variation.</span></article>
+<article><b>Labor</b><span>People involved, time spent tending or handling, overtime and shared responsibilities.</span></article>
+<article><b>Stops</b><span>Frequency, duration and causes of downtime, including upstream and downstream interruptions.</span></article>
+<article><b>Quality</b><span>Scrap, rework, inspection, defects and the adjustments people make to maintain quality.</span></article>
+<article><b>Changeovers</b><span>Product variation, setup time, tooling changes and how consistently changeovers are performed.</span></article>
+<article><b>Work conditions</b><span>Heavy or awkward handling, repetitive motion, hazardous exposure and difficult-to-staff tasks.</span></article>
+</div>
+<p>Talk with the people who do the work. They often know where a part needs to be flipped, where a sensor is unreliable, or which small adjustment keeps the process running. Those workarounds are important design information. Automating the visible task without understanding the workaround can simply move the problem downstream.</p>
+<div class="callout"><strong>Use a baseline everyone recognizes.</strong>Agree on the process boundary and the numbers before comparing options. Otherwise, the business case can end up comparing different versions of the operation.</div>
+<div class="footer"><span>IME AUTOMATION&nbsp; | &nbsp; DEFINE AND MEASURE</span><span>03</span></div>
+</section>
+<section class="page">
+<p class="kicker">PART TWO / MAKE A SOUND AUTOMATION DECISION</p><h2>Make sure the process is ready</h2>
+<p>Automation tends to expose variation. If parts arrive in inconsistent positions, product designs are changing frequently, or upstream equipment is unreliable, the new system may struggle for reasons that have little to do with the robot.</p>
+<p>That does not mean the process must be perfect before a project can begin. It means the team should understand what needs to be stabilized, designed around or handled as part of the project.</p>
+<div class="cards">
+<div class="mini"><p class="tag">Product</p><h4>Parts and presentation</h4><p>Are dimensions, tolerances, orientation and incoming presentation consistent enough for the planned process?</p></div>
+<div class="mini"><p class="tag">Process</p><h4>Work sequence</h4><p>Are the steps, changeovers and exceptions understood and repeatable across shifts?</p></div>
+<div class="mini"><p class="tag">Equipment</p><h4>Interfaces and reliability</h4><p>Can upstream and downstream equipment supply and accept parts at the required rate?</p></div>
+<div class="mini"><p class="tag">Ownership</p><h4>People and support</h4><p>Is there an operational owner, and are maintenance, training and recovery responsibilities clear?</p></div>
+</div>
+<h3>Choose the right first project</h3>
+<p>The best first project is not always the biggest problem or the most technically impressive application. Look for a project with a measurable outcome, a manageable scope, a process the team understands and a practical way to recover if the system is down.</p>
+<table><thead><tr><th>A strong first project tends to have</th><th>Be cautious when</th></tr></thead><tbody>
+<tr><td>A clear and recurring operating problem</td><td>The problem changes from week to week or has not been measured</td></tr>
+<tr><td>Stable parts, inputs and process expectations</td><td>Product or process variation is still being worked out</td></tr>
+<tr><td>A defined boundary and a realistic fallback</td><td>A failure would stop several connected operations with no recovery plan</td></tr>
+<tr><td>People who can own and support the system</td><td>No one has responsibility for day-to-day performance</td></tr>
+</tbody></table>
+<h3>Compare more than one path</h3>
+<p>Automation is not always the answer. Process improvement, better tooling, a layout change, preventive maintenance, an equipment upgrade or a combination may solve the problem more effectively. A good integrator should be willing to explore those possibilities before recommending a system.</p>
+<div class="pull">The right project is the one that solves the right problem—and can be supported by the operation that will live with it.</div>
+<div class="footer"><span>IME AUTOMATION&nbsp; | &nbsp; READINESS AND PROJECT SELECTION</span><span>04</span></div>
+</section>
+<section class="page">
+<p class="kicker">PART TWO / MAKE A SOUND AUTOMATION DECISION</p><h2>Build an honest business case</h2>
+<p>A credible business case is not built by finding the biggest possible savings number. It is built by making the project scope, assumptions, costs and expected improvements visible—and by being clear about what the operation can actually use.</p>
+<div class="callout"><strong>Manufacturers are reporting measurable gains—but results depend on the application.</strong>In Deloitte's 2025 Smart Manufacturing and Operations Survey of 600 manufacturing executives, respondents reported average improvements of 10–20% in production output, 7–20% in employee productivity and 10–15% in unlocked capacity. These are survey findings across respondents, not guaranteed results for an individual project. <a href="https://www.deloitte.com/us/en/insights/industry/manufacturing-industrial-products/2025-smart-manufacturing-survey.html" target="_blank" rel="noopener">Read the survey</a>.</div>
+<h3>Count the full project cost</h3>
+<p>Look beyond the equipment price. Depending on the project, the investment may include engineering, tooling, guarding, installation, facility changes, utilities, training, production disruption during startup and any customer-provided equipment or services. Include ongoing maintenance, support, spares and consumables in the operating picture.</p>
+<h3>Separate the kinds of value</h3>
+<div class="cards">
+<div class="mini"><p class="tag">Direct savings</p><h4>Costs that actually come out</h4><p>Reduced overtime, temporary labor, scrap, rework or other expenses that the business will no longer incur.</p></div>
+<div class="mini"><p class="tag">Avoided cost</p><h4>Costs the business no longer needs to add</h4><p>Future hires, added shifts or outside services that would otherwise be required to meet a known plan.</p></div>
+<div class="mini"><p class="tag">Redeployed capacity</p><h4>People doing more valuable work</h4><p>Hours redirected to setup, quality, maintenance or other work. Valuable, but not automatically a reduction in payroll expense.</p></div>
+<div class="mini"><p class="tag">Production capacity</p><h4>More room to produce</h4><p>Additional sellable output or improved schedule flexibility, when demand and downstream capacity support it.</p></div>
+</div>
+<p>Freed labor hours are not automatically cash savings. They become a direct financial benefit when costs decrease, positions are avoided, overtime is reduced, or the hours are put to productive use that the business otherwise would have had to fund. Describe the value accurately.</p>
+<h3>Be disciplined about capacity and quality</h3>
+<p>More machine capacity is not automatically more revenue. Connect additional output to real demand, a production constraint and the contribution margin of the product—not simply its selling price. Likewise, count scrap or rework reduction only where the improvement is expected and supported by the process data.</p>
+<h3>Include safety without pretending every benefit has a price</h3>
+<p>Reducing exposure to a hazardous or physically demanding task can be a major reason to automate. Consider the task-specific risks and the safeguards required for the whole application. A collaborative robot is not automatically safe for every task; the robot, tooling, parts, people and surrounding environment all matter.</p>
+<p>If the business has reliable incident and cost history, a portion of the associated cost may be estimated. If the risk is important but cannot be responsibly quantified, keep it visible as a strategic and workforce benefit rather than forcing a dollar figure into the model.</p>
+<div class="callout"><strong>Make the assumptions easy to challenge.</strong>Show what is measured, what is estimated and what still needs confirmation. Avoid counting the same benefit twice, and test how the result changes when uptime, output or ramp-up is less favorable than expected.</div>
+<p>For a step-by-step way to organize the investment, current process, benefits and operating costs, see <a href="roi-analysis-guide.html">Understanding Your Automation ROI</a>.</p>
+<div class="footer"><span>IME AUTOMATION&nbsp; | &nbsp; BUSINESS CASE</span><span>05</span></div>
+</section>
+<section class="page">
+<p class="kicker">PART THREE / SET THE PROJECT UP FOR SUCCESS</p><h2>Bring employees into the process early</h2>
+<p>The people who run the process every day should have a voice before the design is settled. They know the exceptions, the awkward handoffs, the product differences and the small details that determine whether a system works well in production.</p>
+<p>Early involvement also helps people understand what the project is intended to change. Be direct about the reasons for the project, the work that will move to automation and the skills the operation will need afterward.</p>
+<div class="steps">
+<article><b>Ask before designing</b><span>Have operators and maintenance explain the real process, recurring issues and recovery methods.</span></article>
+<article><b>Walk through the concept</b><span>Show how parts, people and equipment will interact, including access and changeovers.</span></article>
+<article><b>Define new responsibilities</b><span>Clarify who will operate, maintain, troubleshoot and improve the system.</span></article>
+<article><b>Prepare and train</b><span>Build training around the actual tasks employees will perform before and after startup.</span></article>
+</div>
+<h3>Agree on what success means before equipment is built</h3>
+<p>Define the expected result in terms that can be tested. A useful agreement describes the performance target and the conditions under which it applies. It should also identify who is responsible for supplying parts, utilities, operators, materials and other test inputs.</p>
+<table><thead><tr><th>Agree on</th><th>Make it specific</th></tr></thead><tbody>
+<tr><td>Performance</td><td>Target cycle or production rate, quality expectations and planned uptime.</td></tr>
+<tr><td>Product and process</td><td>Part numbers, variations, materials, tolerances and operating conditions included in scope.</td></tr>
+<tr><td>Testing</td><td>Factory and site acceptance tests, sample sizes, pass criteria and how exceptions are handled.</td></tr>
+<tr><td>Safety</td><td>Risk assessment, safeguards, responsibilities and site-specific requirements.</td></tr>
+<tr><td>Change control</td><td>How scope, schedule and cost impacts are reviewed and approved when requirements change.</td></tr>
+<tr><td>Handover</td><td>Drawings, programs, backups, manuals, training, recommended spares and support arrangements.</td></tr>
+</tbody></table>
+<div class="callout"><strong>Put the expectations in writing.</strong>Shared understanding at the beginning makes design reviews, factory acceptance testing and site acceptance testing much more productive. It also gives everyone a fair basis for evaluating the result.</div>
+<div class="footer"><span>IME AUTOMATION&nbsp; | &nbsp; PEOPLE AND EXPECTATIONS</span><span>06</span></div>
+</section>
+<section class="page">
+<p class="kicker">PART THREE / SET THE PROJECT UP FOR SUCCESS</p><h2>Plan for startup and ongoing performance</h2>
+<p>Installation is an important milestone. It is not the finish line. A new system has to work with the people, materials, schedules and surrounding equipment in the actual plant. The first production days reveal details that are difficult to reproduce in a design review.</p>
+<h3>Make startup a managed part of the project</h3>
+<div class="steps">
+<article><b>Establish the baseline</b><span>Keep the original process measures so the team can compare actual results with the starting point.</span></article>
+<article><b>Track interruptions</b><span>Log stops, duration, causes, product conditions and the action taken to recover.</span></article>
+<article><b>Review recurring causes</b><span>Look at the patterns weekly with operations, maintenance and the integrator—not just isolated alarms.</span></article>
+<article><b>Close the loop</b><span>Prioritize fixes, confirm improvements and update training and documentation as the process settles.</span></article>
+</div>
+<h3>Know who to call and what support looks like</h3>
+<p>Before handover, clarify how support is requested, who responds, what information helps diagnose a problem and which spare parts should be on hand. Make sure the people responsible for the system can access current programs, backups, drawings and manuals.</p>
+<p>Performance should be reviewed after startup, not assumed from the acceptance test alone. Compare the system with the agreed measures, identify gaps and work through them with the people responsible for the result.</p>
+<div class="pull">The project is successful when the system is doing its job in the plant—and the people there know how to keep it doing that job.</div>
+<div class="section-end">What you can do this week</div>
+<h3>Choose one operation and take a closer look</h3>
+<p>You do not need a capital request or a robot specification to get started. Pick one process that is creating recurring pressure and spend time understanding it.</p>
+<div class="checkline">
+<div><b>01 / Define</b><span>Write down the problem and why it matters to the operation.</span></div>
+<div><b>02 / Observe</b><span>Watch several cycles and record actual output, variation and stops.</span></div>
+<div><b>03 / Ask</b><span>Talk with operators and maintenance about workarounds and risks.</span></div>
+</div>
+<p>That small exercise will give you a much better starting point for deciding whether the next step is process improvement, equipment changes, automation or a combination.</p>
+<div class="footer"><span>IME AUTOMATION&nbsp; | &nbsp; STARTUP AND NEXT STEPS</span><span>07</span></div>
+</section>
+<section class="page">
+<p class="kicker">A PRACTICAL WAY FORWARD</p><h2>Take a fresh look at what your operation could become</h2>
+<p>Manufacturers do not consider automation in a vacuum. They consider it because something in the operation needs to change: a job is difficult to staff, a process is limiting output, a task puts people at risk, or the current equipment and workarounds are asking too much of the team.</p>
+<p>The right answer begins with understanding that reality. Sometimes it leads to automation. Sometimes it leads to a process change, better tooling, an equipment upgrade or a combination. The important thing is to solve the operating problem rather than rush toward a piece of equipment.</p>
+<p>That takes a partner willing to understand the whole operation, ask questions before recommending a solution, and stay accountable as the system moves from concept into production.</p>
+<div class="pull">We listen. We build it. We stand behind it.</div>
+<p>At IME, our responsibility extends beyond designing and building a system. We work with your team through installation, startup and the realities of production, because the result has to work for the people and the business that depend on it.</p>
+<div class="callout"><strong>Continue with the business case</strong>When you're ready to put the opportunity into financial terms, <a href="roi-analysis-guide.html">Understanding Your Automation ROI</a> walks through the investment, current process, potential benefits, operating costs and assumptions. You can start with what you know and refine the analysis as the project takes shape.</div>
+<p style="margin-top:28px"><a href="index.html">Return to IME Automation</a> &nbsp;·&nbsp; <a href="roi-analysis-guide.html">Understanding Your Automation ROI</a></p>
+<div class="footer"><span>IME AUTOMATION&nbsp; | &nbsp; WE LISTEN. WE BUILD IT. WE STAND BEHIND IT.</span><span>08</span></div>
+</section>
+</main>
+</body>
+</html>
