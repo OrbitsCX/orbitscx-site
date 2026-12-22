@@ -8256,3 +8256,27 @@ html body #roi a.roi-guide-btn .roi-guide-action:after{color:#fff!important}
 @media(max-width:620px){
   .getting-started-button{padding:10px 14px!important}
 }
+
+
+/* v625 — separate the IME brand from GUIDE in the homepage guide feature. */
+.getting-started-brand{
+  display:flex;
+  align-items:baseline;
+  gap:8px;
+  width:max-content;
+  margin:0 0 7px;
+  color:#e8d8cd;
+  font:600 10px/1 Archivo,sans-serif;
+  letter-spacing:.17em;
+}
+.getting-started-brand strong{
+  color:#fff;
+  font:800 15px/1 Archivo,sans-serif;
+  letter-spacing:-.045em;
+}
+.getting-started-brand span{
+  padding-left:8px;
+  border-left:1px solid rgba(232,216,205,.65);
+  font:600 10px/1 Archivo,sans-serif;
+  letter-spacing:.2em;
+}
