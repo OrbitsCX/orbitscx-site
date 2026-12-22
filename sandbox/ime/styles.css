@@ -4289,14 +4289,14 @@ html.hc-lock,html.hc-lock body{overflow:hidden !important;touch-action:none}
 header nav.ime-nav{display:flex !important;align-items:center;gap:6px;font-size:15px;white-space:nowrap;flex-wrap:nowrap}
 header nav.ime-nav .nv-list{display:flex;align-items:center;gap:2px;list-style:none;margin:0;padding:0}
 header nav.ime-nav .nv-item{position:relative;display:flex;align-items:center;margin:0;padding:0}
-header nav.ime-nav a.nv-top{display:inline-block !important;position:relative;padding:8px 2px 8px 10px;color:var(--ink-2,#2b333b);text-decoration:none;font-weight:600;white-space:nowrap}
+header nav.ime-nav a.nv-top{display:inline-block !important;position:relative;padding:8px 2px 8px 10px;color:#111923;text-decoration:none;font-family:"Source Sans 3",system-ui,sans-serif;font-size:15.5px;font-weight:700;letter-spacing:0;white-space:nowrap;-webkit-font-smoothing:auto;text-rendering:optimizeLegibility}
 header nav.ime-nav .nv-item:not(.has-menu) a.nv-top{padding-right:10px}
 header nav.ime-nav a.nv-top::after{content:"";position:absolute;left:10px;right:2px;bottom:3px;height:2px;background:var(--sand,#a9705a);transform:scaleX(0);transform-origin:left;transition:transform .3s}
 header nav.ime-nav .nv-item:not(.has-menu) a.nv-top::after{right:10px}
 header nav.ime-nav .nv-item:hover > a.nv-top::after,
 header nav.ime-nav a.nv-top.active::after{transform:scaleX(1)}
 header nav.ime-nav a.nv-top.active{color:var(--blue-d,#2f4d70)}
-header nav.ime-nav .nv-caret{appearance:none;background:none;border:0;cursor:pointer;padding:10px 8px 10px 4px;margin:0;display:flex;align-items:center;color:var(--ink-2,#2b333b)}
+header nav.ime-nav .nv-caret{appearance:none;background:none;border:0;cursor:pointer;padding:10px 8px 10px 4px;margin:0;display:flex;align-items:center;color:#111923;-webkit-font-smoothing:auto}
 header nav.ime-nav .nv-caret svg{width:10px;height:6px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
 header nav.ime-nav .nv-item.open .nv-caret svg{transform:rotate(180deg)}
 header nav.ime-nav .nv-caret:focus-visible,header nav.ime-nav a:focus-visible,.nv-burger:focus-visible,.nv-panel a:focus-visible{outline:2px solid var(--blue,#476a95);outline-offset:2px}
