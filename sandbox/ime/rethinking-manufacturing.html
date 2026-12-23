@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="img-9c974960b88fb5c6.png">
 <link rel="apple-touch-icon" sizes="180x180" href="img-b6e4d5387b7109e9.png">
 <title>Planning for Automation | IME Automation</title>
-<meta name="description" content="A practical guide to evaluating an opportunity, making the case, and moving a project forward.">
+<meta name="description" content="A practical guide to using automation to improve operations, build competitive manufacturing capabilities, and move projects forward.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
@@ -31,6 +31,8 @@ p{margin:0 0 14px}.lead{font:600 21px/1.45 Archivo,sans-serif;color:var(--ink);m
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 22px}.mini{padding:16px 17px;background:#fbfaf8;border:1px solid var(--line);border-top:3px solid var(--blue2)}.mini p{font-size:15px;margin:0}.mini .tag{font:700 10px Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--sand);margin-bottom:8px}
 .scenario-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0 23px}.scenario{position:relative;padding:13px 15px 13px 19px;background:#fbfaf8;border:1px solid var(--line);border-left:3px solid var(--sand)}.scenario b{display:block;font:700 13px Archivo,sans-serif;color:var(--blue);margin-bottom:4px}.scenario span{display:block;font-size:14px;line-height:1.42;color:var(--mut)}.weekly-action{margin:24px 0;padding:22px 23px;background:var(--wash);border:1px solid var(--line);border-top:4px solid var(--sand)}.weekly-action h3{margin:0 0 8px}.weekly-action>p{margin-bottom:12px}.weekly-action .checkline{margin:16px 0}.weekly-action .checkline div{background:#fff;border-color:#d7d1ca}.weekly-action .action-note{margin:12px 0 0;font-size:14px;color:var(--mut)}
 .compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.compare>div{padding:18px;background:var(--wash);border:1px solid var(--line)}.compare>div:last-child{background:#f8f5f2;border-top:3px solid var(--sand)}.compare p{font-size:15px;margin:0}
+.shift-visual{margin:24px 0 27px;padding:23px;background:#f8f7f5;border:1px solid var(--line);border-top:4px solid var(--sand)}.shift-visual .shift-title{margin:0 0 16px;font:700 11px Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}.shift-flow{display:grid;grid-template-columns:1fr 58px 1fr;gap:12px;align-items:stretch}.shift-state{padding:18px 17px;background:#fff;border:1px solid var(--line)}.shift-state:last-child{background:#eef2f5;border-color:#cbd5df}.shift-state .state-label{display:block;margin-bottom:9px;font:800 11px Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--sand)}.shift-state:last-child .state-label{color:var(--blue2)}.shift-state h3{margin:0 0 10px;font-size:19px}.shift-state ul{list-style:none;padding:0;margin:0}.shift-state li{padding:7px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.35}.shift-state li:first-child{border-top:0}.shift-arrow{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--sand);font:800 29px Archivo,sans-serif}.shift-arrow span{font:700 9px/1.3 Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;text-align:center;color:var(--mut)}.shift-foundation{margin-top:12px;padding:12px 15px;background:var(--blue);color:#fff;text-align:center;font:600 13px/1.4 Archivo,sans-serif}.shift-caption{margin:12px 0 0;color:var(--mut);font-size:13px;text-align:center}
+@media(max-width:700px){.shift-flow{grid-template-columns:1fr;gap:8px}.shift-arrow{flex-direction:row;font-size:23px}.shift-arrow span{max-width:140px}.shift-state{padding:15px}.shift-visual{padding:17px}}
 .checkline{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.checkline div{padding:14px;background:#f8f7f5;border:1px solid var(--line)}.checkline b{display:block;font:700 12px Archivo,sans-serif;color:var(--blue);margin-bottom:5px}.checkline span{font-size:14px}
 table{width:100%;border-collapse:collapse;margin:17px 0 22px;font-size:14px;line-height:1.45}th{background:var(--blue);color:#fff;text-align:left;font:700 11px Archivo,sans-serif;letter-spacing:.03em}td,th{padding:10px 12px;vertical-align:top;border:1px solid var(--line)}tbody tr:nth-child(even){background:#fbfaf8}
 .steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin:22px 0 27px;padding:20px 0 18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);counter-reset:step}
@@ -79,20 +81,45 @@ table{width:100%;border-collapse:collapse;margin:17px 0 22px;font-size:14px;line
 <h1>Planning for Automation</h1>
 <p class="subtitle">A practical guide to deciding whether, where, and how to automate</p>
 <div class="rule"></div>
-<p class="lead">A production line is getting harder to staff. Overtime has become routine. A critical machine keeps going down. The person who knows how to keep it running is nearing retirement. Customers want shorter lead times, more product variations, and consistent quality.</p>
-<p>Meanwhile, you're still expected to keep production moving, deliver on customer commitments, support your people, and make the numbers work. Disruption is costly, and decisions about changing equipment or processes carry real consequences.</p>
-<p>You've probably spent years building an operation that works. Your people know the equipment, your processes have evolved, and you've found ways to work through the challenges. But some of those workarounds are becoming harder to sustain. What used to be manageable is taking more time, more attention, and more resources.</p>
-<div class="pull">At some point, the question becomes whether the way you've been operating is still the best way forward.<small>Start with the operation—not the equipment</small></div>
-<p>The real question is what would improve if the work were done differently—and whether that change would strengthen the business, create a better workplace and give the operation more room to move forward.</p>
-<p class="cover-note">This guide will help you work through the decision in front of you. Begin with what is happening in the operation. Each section will help you identify what to examine, what to decide and what to do next; a specification and business case can take shape as you learn more.</p>
-<div class="footer"><span>IME AUTOMATION&nbsp; | &nbsp; RETHINKING MANUFACTURING</span><span>01</span></div>
+<p class="lead">A production line is getting harder to staff. Overtime has become routine. A critical machine keeps going down. Customers want shorter lead times, more product variations and consistent quality. Those pressures can make change necessary.</p>
+<p>There is another reason to look ahead. As markets, customer expectations and technology change faster, the ability to adapt becomes a competitive advantage. The manufacturers that can respond quickly, adjust production and take on new opportunities will be better positioned to win the next round of business.</p>
+<p>You have spent years building an operation that works. Now consider what it could become: more flexible, more responsive, able to scale and ready to support products and customers you may not be equipped to serve today.</p>
+<div class="pull">The question is not only how to keep production moving today. It is what capabilities will keep your business competitive tomorrow.<small>Make manufacturing a competitive advantage</small></div>
+<p>Automation can help build those capabilities. It can address an operating constraint, and it can create the speed, flexibility, consistency and capacity to pursue opportunities that are out of reach today.</p>
+<p class="cover-note">This guide helps you turn an operating challenge or a strategic opportunity into a sound decision. You will examine the process, define the capability or result you want, compare practical options, build the case and plan for a successful transition into production.</p>
+<div class="footer"><span>IME AUTOMATION&nbsp; | &nbsp; PLANNING FOR AUTOMATION</span><span>01</span></div>
+</section>
+<section class="page">
+<p class="kicker">A STRATEGIC SHIFT / FROM REACTIVE TO COMPETITIVE</p>
+<h2>Move from reacting to building an advantage</h2>
+<p>Reactive manufacturing is organized around the next problem to solve. Competitive manufacturing is designed to adapt as markets, customers and opportunities change. Strong operations still have to solve today's issues; they also deliberately build the capabilities that will matter tomorrow.</p>
+<div class="shift-visual" role="img" aria-label="Transition from reactive manufacturing, focused on staffing gaps, breakdowns, urgent orders and workarounds, to competitive manufacturing, focused on faster response, flexible production, scalable capacity and new capabilities.">
+<p class="shift-title">The shift in operating mindset</p>
+<div class="shift-flow">
+<div class="shift-state"><span class="state-label">Reactive manufacturing</span><h3>Respond to pressure</h3><ul><li>Fill staffing gaps and cover urgent work</li><li>Recover from breakdowns and interruptions</li><li>Manage overtime, bottlenecks and rework</li><li>Work around process limits as they arise</li></ul></div>
+<div class="shift-arrow" aria-hidden="true">→<span>Build capability</span></div>
+<div class="shift-state"><span class="state-label">Competitive manufacturing</span><h3>Prepare to move faster</h3><ul><li>Adapt production as customer needs change</li><li>Switch products and processes with greater flexibility</li><li>Scale capacity to pursue new opportunities</li><li>Improve consistency, visibility and response</li></ul></div>
+</div>
+<div class="shift-foundation">Automation + process knowledge + engaged people + continuous improvement</div>
+<p class="shift-caption">The goal is a more adaptable operation—one that can respond to today's demands and compete for tomorrow's opportunities.</p>
+</div>
+<h3>What changes when manufacturing becomes a competitive asset?</h3>
+<div class="cards">
+<div class="mini"><p class="tag">Speed</p><h4>Respond sooner</h4><p>Adjust schedules, processes and output faster when demand or customer requirements change.</p></div>
+<div class="mini"><p class="tag">Flexibility</p><h4>Accommodate change</h4><p>Handle product variation, new configurations and different production needs with less disruption.</p></div>
+<div class="mini"><p class="tag">Capacity</p><h4>Take on more</h4><p>Build the ability to scale production and pursue work the current operation cannot serve competitively.</p></div>
+<div class="mini"><p class="tag">Capability</p><h4>Keep improving</h4><p>Use connected equipment, process data and team experience to improve performance over time.</p></div>
+</div>
+<p>This shift does not happen through equipment alone. It takes a clear view of the business you want to build, an understanding of the process and people who will run it, and investments that strengthen the operation as a whole.</p>
+<div class="callout"><strong>Start before the pressure becomes urgent.</strong>Ask what customers may need in the next five years, what work you want to be able to win, and what your operation would need to do differently to deliver it. Those answers can reveal valuable automation opportunities before they become obvious problems.</div>
+<div class="footer"><span>IME AUTOMATION&nbsp; | &nbsp; BUILDING COMPETITIVE CAPABILITY</span><span>02</span></div>
 </section>
 <section class="page">
 <p class="kicker">THE ROAD AHEAD / FROM FIRST QUESTION TO PRODUCTION</p>
 <h2>Work through the decision one step at a time</h2>
-<p>Most automation projects begin with a concern: a job that is hard to staff, a task that puts people at risk, or a process that is holding back production. You can start there. The work is to turn that concern into a clear operating decision, one step at a time.</p>
-<div class="steps" role="list" aria-label="Six stages from operating problem to proven production">
-<article role="listitem"><b>Identify the pressure</b><span>Choose a recurring problem and understand who and what it affects.</span></article>
+<p>An automation decision can begin with a problem that needs attention or an opportunity you want the business to pursue. Either way, the work is to understand the operation, define the result or capability you want, compare practical options and move forward one step at a time.</p>
+<div class="steps" role="list" aria-label="Six stages from defining an opportunity to proven production">
+<article role="listitem"><b>Define the opportunity</b><span>Identify the pressure to relieve or the capability the business wants to build.</span></article>
 <article role="listitem"><b>Understand the process</b><span>Observe the work, establish a baseline and define the result you need.</span></article>
 <article role="listitem"><b>Evaluate the options</b><span>Compare process changes, equipment improvements and automation. Check readiness and risk.</span></article>
 <article role="listitem"><b>Build the case</b><span>Define the scope, investment, operating costs, benefits and assumptions.</span></article>
@@ -101,26 +128,26 @@ table{width:100%;border-collapse:collapse;margin:17px 0 22px;font-size:14px;line
 </div>
 <h3>Each step should leave you with something useful</h3>
 <div class="cards">
-<div class="mini"><p class="tag">A clear problem</p><h4>What needs to change—and why</h4><p>A shared description of the operating issue, its impact and the outcome that matters.</p></div>
+<div class="mini"><p class="tag">A clear opportunity</p><h4>What should improve or become possible</h4><p>A shared view of the challenge, desired capability, business impact and outcome that matters.</p></div>
 <div class="mini"><p class="tag">A sound decision</p><h4>Which path makes sense</h4><p>A comparison of practical options, with process gaps and risks made visible.</p></div>
 <div class="mini"><p class="tag">A defined project</p><h4>What will be delivered</h4><p>An agreed scope, performance targets, responsibilities, investment and business case.</p></div>
 <div class="mini"><p class="tag">A working result</p><h4>How success will be sustained</h4><p>A system proven against agreed criteria, with trained people and a support plan.</p></div>
 </div>
-<div class="callout"><strong>You can enter this process wherever you are.</strong>If you already have production data, a defined application or an IME quote, use it. If all you have is a recurring problem, that is a legitimate place to begin. Move at the pace the decision requires, building enough understanding to make each next step with confidence.</div>
+<div class="callout"><strong>You can enter this process wherever you are.</strong>If you have a recurring problem, a growth opportunity, a target capability, production data, a defined application or an IME quote, use it. Start with what you know and build enough understanding to make each next decision with confidence.</div>
 <div class="footer"><span>IME AUTOMATION&nbsp; | &nbsp; THE PATH FROM IDEA TO PRODUCTION</span><span>03</span></div>
 </section>
 <section class="page">
-<p class="kicker">PART ONE / RECOGNIZE THE NEED TO RETHINK</p><h2>Know when the operating model is reaching its limits</h2>
-<p>Manufacturing has always involved adapting. A good team finds ways to keep production moving when a machine is temperamental, a position is hard to fill, or a customer changes the order. Those workarounds are often evidence of experience and commitment.</p>
-<p>The question is whether the effort required to keep compensating is growing. Overtime, maintenance attention, quality checks, manual handling and schedule juggling can quietly become part of the normal cost of running a process.</p>
+<p class="kicker">PART ONE / DEFINE THE OPPORTUNITY</p><h2>Recognize the pressure. See the opportunity.</h2>
+<p>Some manufacturers begin looking at automation because something is getting harder to manage: a position is difficult to fill, a process is limiting output, or quality and delivery are becoming less predictable. Others start with a goal: respond faster to customers, introduce new products, scale production or build capabilities that will help the business compete.</p>
+<p>Both are sound reasons to take a closer look. The first asks what needs to change. The second asks what the operation should become capable of doing. In either case, begin with the business outcome and work back to the process and technology that can support it.</p>
 <div class="cards">
 <div class="mini"><p class="tag">People</p><h4>Staffing pressure</h4><p>Critical positions stay open, experienced employees carry too much of the load, or a physically demanding job is difficult to retain. Depending on the task, robotic handling, machine tending and palletizing can take on repetitive or physically demanding work.</p></div>
 <div class="mini"><p class="tag">Equipment</p><h4>Reliability pressure</h4><p>Breakdowns, aging controls or hard-to-source expertise make output less predictable. Automated part loading, machine tending and material transfer can reduce manual intervention and keep equipment supplied.</p></div>
 <div class="mini"><p class="tag">Production</p><h4>Capacity pressure</h4><p>Demand is growing, lead times are tightening, or a bottleneck limits the rest of the line. Robotic welding, assembly, packaging and palletizing can help relieve a constraint when the process and downstream demand support the added output.</p></div>
 <div class="mini"><p class="tag">Quality</p><h4>Consistency pressure</h4><p>More product variation, rework or inspection is needed to maintain the standard customers expect. Vision inspection, gauging and controlled assembly can improve repeatability and help identify variation earlier.</p></div>
 </div>
-<h3>Does any of this sound familiar?</h3>
-<p>These are common situations where a closer look at automation may be worthwhile. The right approach depends on the process, the parts, the people and the production demands.</p>
+<h3>Where could a stronger operation make a difference?</h3>
+<p>These examples include immediate operating challenges and capabilities that can help the business compete for future work. The right opportunity depends on your customers, products, process and growth plans.</p>
 <div class="scenario-grid">
 <div class="scenario"><b>Machine tending</b><span>Operators spend much of a shift loading, unloading or watching machines instead of handling setup and higher-value work.</span></div>
 <div class="scenario"><b>Robotic welding</b><span>Weld output is constrained by the availability of skilled welders, or consistency and rework are becoming harder to manage.</span></div>
@@ -129,7 +156,7 @@ table{width:100%;border-collapse:collapse;margin:17px 0 22px;font-size:14px;line
 <div class="scenario"><b>Part transfer</b><span>Moving parts between machines creates delays, extra handling or a bottleneck that interrupts production flow.</span></div>
 <div class="scenario"><b>Assembly and packaging</b><span>Product changes, repetitive steps or tight production targets make it difficult to maintain a consistent process.</span></div>
 </div>
-<div class="stage"><div class="stage-no">01</div><div><h3>Work through these questions</h3><p>Which task or process creates the most recurring pressure? How often does it happen? Who feels the impact—operators, maintenance, supervisors, customers? What does the team do today to keep things moving? What is likely to get harder over the next two or three years?</p><p><strong>Start with something like:</strong> The bold phrases give you a simple structure. Use them with any process or project you’re considering.</p><blockquote style="margin:10px 0 0;padding:12px 16px;background:#fff;border-left:3px solid var(--sand);color:var(--ink);font-style:italic">“<strong>We need to improve</strong> palletizing consistency <strong>because</strong> overtime has become routine on two shifts. <strong>That affects</strong> our ability to meet peak orders <strong>because</strong> we have to pull people from other work and extend lead times.”</blockquote></div></div>
+<div class="stage"><div class="stage-no">01</div><div><h3>Define what you want to change or make possible</h3><p>Which operating challenge needs attention? What customer need or market opportunity would you like to serve? What would you like the operation to do faster, more consistently or with greater flexibility? What capabilities will matter over the next three to five years?</p><p><strong>Start with something like:</strong> The bold phrases give you a simple structure. Use them with any process or project you’re considering.</p><blockquote style="margin:10px 0 0;padding:12px 16px;background:#fff;border-left:3px solid var(--sand);color:var(--ink);font-style:italic">“<strong>We need to improve</strong> palletizing consistency <strong>because</strong> overtime has become routine on two shifts. <strong>That affects</strong> our ability to meet peak orders <strong>because</strong> we have to pull people from other work and extend lead times.”</blockquote></div></div>
 <h3>Look for a pattern across shifts and conditions</h3>
 <p>One breakdown or difficult shift may call for an immediate fix. A broader investment decision calls for a recurring pattern and an understanding of the cumulative effort it creates. Ask what has changed in the last few years—and what is likely to change in the next few.</p>
 <h3>Understand the human side of the decision</h3>
@@ -143,12 +170,12 @@ table{width:100%;border-collapse:collapse;margin:17px 0 22px;font-size:14px;line
 <div class="footer"><span>IME AUTOMATION&nbsp; | &nbsp; RECOGNIZE THE NEED</span><span>02</span></div>
 </section>
 <section class="page">
-<p class="kicker">PART TWO / MAKE A SOUND AUTOMATION DECISION</p><h2>Start with the operating problem</h2>
-<p>“We need a robot” describes a possible solution. A useful problem statement explains what is happening, why it matters and what needs to improve.</p>
-<p>Start by describing what is happening, why it matters and what a better result would look like. Be specific enough that the team can evaluate more than one approach.</p>
+<p class="kicker">PART TWO / MAKE A SOUND AUTOMATION DECISION</p><h2>Understand the opportunity and the process</h2>
+<p>“We need a robot” describes a possible solution. A strong starting point explains the business outcome you want, what the process can do today and what needs to change to close the gap.</p>
+<p>That may mean relieving an existing constraint or developing a new capability. Define the desired result first, then examine the process, people, products and operating conditions that will determine what is practical.</p>
 <div class="compare">
-<div><p class="tag">Equipment-first thinking</p><h4>“We need a robot to palletize.”</h4><p>This jumps to a solution before clarifying the production, staffing or safety issue.</p></div>
-<div><p class="tag">Problem-first thinking</p><h4>“Palletizing takes one person per shift, creates a physically demanding job, and limits our ability to handle peak orders.”</h4><p>This gives the team several outcomes to evaluate: safer work, staffing flexibility and capacity.</p></div>
+<div><p class="tag">Solution-first thinking</p><h4>“We need a robot to palletize.”</h4><p>This names equipment before defining the business result or capability required.</p></div>
+<div><p class="tag">Outcome-first thinking</p><h4>“We want to handle peak orders, reduce physical strain and free people for higher-value work.”</h4><p>This gives the team clear outcomes to evaluate: safer work, staffing flexibility and capacity.</p></div>
 </div>
 
 <div class="stage"><div class="stage-no">02</div><div><h3>Walk the process with the people who know it</h3><p>Watch more than one cycle and, where possible, more than one shift. Ask operators to show the normal method, the workarounds and what happens when things go wrong. Ask maintenance what fails, what is difficult to access and what takes the longest to recover.</p><p><strong>Document the current state:</strong> the process boundary, current output, staffing, downtime, quality losses, physical demands and the biggest sources of variation. Mark each figure as measured, estimated or still unknown.</p></div></div>
@@ -164,7 +191,7 @@ table{width:100%;border-collapse:collapse;margin:17px 0 22px;font-size:14px;line
 </div>
 <p>Talk with the people who do the work. They often know where a part needs to be flipped, where a sensor is unreliable, or which small adjustment keeps the process running. Those workarounds are important design information. When automation accounts for the workaround as well as the visible task, the solution is more likely to work across the full process.</p>
 <div class="callout"><strong>Use a baseline everyone recognizes.</strong>Agree on the process boundary and the numbers before comparing options. Otherwise, the business case can end up comparing different versions of the operation.</div>
-<div class="callout"><strong>Your checkpoint: make the problem measurable.</strong>Leave this step with a one-sentence problem statement, a baseline of how the process performs today, and a description of the result you want. Work with the data available. Record what is known, flag the gaps and decide how to close them.</div>
+<div class="callout"><strong>Your checkpoint: define the opportunity clearly.</strong>Leave this step with a clear description of the challenge or opportunity, why it matters to the business, and the result or capability you want. Work with the information available and identify what still needs to be learned.</div>
 <div class="footer"><span>IME AUTOMATION&nbsp; | &nbsp; DEFINE AND MEASURE</span><span>04</span></div>
 </section>
 <section class="page">
@@ -179,23 +206,23 @@ table{width:100%;border-collapse:collapse;margin:17px 0 22px;font-size:14px;line
 </div>
 
 <div class="stage"><div class="stage-no">03</div><div><h3>Test the opportunity before choosing a solution</h3><p>Can the problem be reduced by changing the method, tooling, layout or maintenance? Are parts and inputs consistent? Is there enough space and access? What happens if the new system stops? Who will own it on each shift? What safety risks need to be assessed?</p><p><strong>Record the options and trade-offs:</strong> what each option would improve, what must be fixed first and why the preferred path is the strongest fit.</p></div></div>
-<h3>Choose the right first project</h3>
-<p>The strongest first project often combines a measurable outcome, manageable scope, a well-understood process and a practical recovery plan. The size or technical complexity of the application matters less than its fit with the operation.</p>
+<h3>Choose a project that improves performance or expands capability</h3>
+<p>A strong first project has a meaningful business outcome, a manageable scope, a process the team can understand and a practical plan for implementation and support. It may address an immediate constraint or establish a capability the business wants to build. The best choice connects the project to a real operating or market need.</p>
 <table><thead><tr><th>A strong first project tends to have</th><th>Be cautious when</th></tr></thead><tbody>
-<tr><td>A clear and recurring operating problem</td><td>The problem varies from week to week or lacks a reliable baseline</td></tr>
+<tr><td>A clear operating need or strategic opportunity</td><td>The desired outcome is vague or disconnected from customer and business needs</td></tr>
 <tr><td>Stable parts, inputs and process expectations</td><td>Product or process variation is still being worked out</td></tr>
 <tr><td>A defined boundary and a realistic fallback</td><td>A failure would stop several connected operations with no recovery plan</td></tr>
 <tr><td>People who can own and support the system</td><td>Day-to-day ownership remains unassigned</td></tr>
 </tbody></table>
 <h3>Compare more than one path</h3>
 <p>Compare automation with process improvement, better tooling, a layout change, preventive maintenance and equipment upgrades. One of those paths—or a combination—may solve the problem more effectively. A good integrator will explore the options before recommending a system.</p>
-<div class="pull">The right project is the one that solves the right problem—and can be supported by the operation that will live with it.</div>
-<div class="callout"><strong>Your checkpoint: decide whether to improve, prepare or automate.</strong>List the viable paths and what each would solve. If the process needs preparation, identify the changes required before investing. If automation remains a strong option, define the application boundary, exceptions, fallback plan and people who will own the result.</div>
+<div class="pull">The right project strengthens the operation in a way the business can use—and sustain.</div>
+<div class="callout"><strong>Your checkpoint: choose the strongest path forward.</strong>Compare the practical options against the outcome or capability you want. Identify process changes, preparation, risks and ownership requirements. If automation is the right path, define the application boundary, exceptions and recovery plan.</div>
 <div class="footer"><span>IME AUTOMATION&nbsp; | &nbsp; READINESS AND PROJECT SELECTION</span><span>05</span></div>
 </section>
 <section class="page">
 <p class="kicker">PART TWO / MAKE A SOUND AUTOMATION DECISION</p><h2>Build an honest business case</h2>
-<p>A credible business case starts with a realistic view of the project scope, assumptions, costs and expected improvements. The numbers should reflect benefits the operation can actually use.</p>
+<p>A credible business case connects the investment to the business outcome. That may be reduced operating cost, safer work, more usable capacity, faster response, greater flexibility or the ability to pursue new customers and products. Define how the operation will use the improvement and how success will be measured.</p>
 <div class="callout"><strong>Manufacturers are reporting measurable gains—but results depend on the application.</strong>In Deloitte's 2025 Smart Manufacturing and Operations Survey of 600 manufacturing executives, respondents reported average improvements of 10–20% in production output, 7–20% in employee productivity and 10–15% in unlocked capacity. These are survey averages across respondents; results for an individual project will vary by application. <a href="https://www.deloitte.com/us/en/insights/industry/manufacturing-industrial-products/2025-smart-manufacturing-survey.html" target="_blank" rel="noopener">Read the survey</a>.</div>
 
 <div class="stage"><div class="stage-no">04</div><div><h3>Build the case from a shared set of assumptions</h3><p>What is included in the project boundary? What investment is required beyond the equipment? Which benefits reduce actual cost, avoid a planned expense, create usable capacity or improve working conditions? What demand supports additional output? What happens to the result if uptime, cycle time or ramp-up is less favorable?</p><p><strong>Build two views of the business case:</strong> a base case and a conservative case, with the assumptions behind each and the items that still need validation. Count redeployed labor as payroll savings only when the related cost will actually come out.</p></div></div>
@@ -263,27 +290,27 @@ table{width:100%;border-collapse:collapse;margin:17px 0 22px;font-size:14px;line
 <div class="pull">The project is successful when the system is doing its job in the plant—and the people there know how to keep it doing that job.</div>
 <div class="weekly-action">
 <p class="kicker">A PRACTICAL FIRST MOVE / THIS WEEK</p>
-<h3>Choose one operation and take a closer look</h3>
-<p>A capital request or robot specification can come later. Start with one process that creates recurring pressure. A short review with the people who know the work can clarify what is happening and what needs to improve.</p>
+<h3>Choose one opportunity and take a closer look</h3>
+<p>A capital request or robot specification can come later. Start with a process that creates pressure or a capability the business wants to develop. A short review with the people who know the work can clarify what is possible and what needs to change.</p>
 <div class="checkline">
-<div><b>01 / Define</b><span>Write down the problem, who it affects and why it matters.</span></div>
-<div><b>02 / Observe</b><span>Watch several cycles. Record output, variation, stops and workarounds.</span></div>
-<div><b>03 / Ask</b><span>Talk with operators and maintenance about risks, exceptions and recovery.</span></div>
+<div><b>01 / Define</b><span>Describe the challenge or opportunity and the result you want.</span></div>
+<div><b>02 / Observe</b><span>Study the process, output, variation, constraints and workarounds.</span></div>
+<div><b>03 / Ask</b><span>Talk with operators, maintenance and commercial teams about needs and possibilities.</span></div>
 </div>
-<p class="action-note">Bring those notes to the next project discussion. They will help determine whether the best next step is process improvement, equipment changes, automation or a combination.</p>
+<p class="action-note">Bring those notes to the next project discussion. They will help determine whether the best next step is process improvement, equipment changes, automation or a combination—and whether the opportunity is worth pursuing now.</p>
 </div>
 <div class="callout"><strong>Your checkpoint: manage the move into normal production.</strong>Agree who owns daily performance, how downtime and recurring issues will be tracked, who responds when support is needed and when results will be reviewed. Compare actual performance with the original baseline and acceptance criteria. Keep working the gaps until the process is stable.</div>
 <div class="footer"><span>IME AUTOMATION&nbsp; | &nbsp; STARTUP AND NEXT STEPS</span><span>08</span></div>
 </section>
 <section class="page">
 <p class="kicker">A PRACTICAL WAY FORWARD</p><h2>Take a fresh look at what your operation could become</h2>
-<p>Manufacturers consider automation when something in the operation needs to change: a job is difficult to staff, a process is limiting output, a task puts people at risk, or existing equipment and workarounds are asking too much of the team.</p>
-<p>The right answer begins with understanding that reality. Sometimes it leads to automation. Sometimes it leads to a process change, better tooling, an equipment upgrade or a combination. The priority is to solve the operating problem, with the equipment and approach following from that decision.</p>
+<p>Manufacturers consider automation to address immediate operating pressure and to build a stronger competitive position. They may need to improve safety, staffing, quality or capacity. They may also want to respond faster to customers, accommodate new products, scale production or pursue business the current operation cannot serve effectively.</p>
+<p>The opportunity is to make manufacturing a source of competitive advantage. A more adaptable operation can respond to market changes, deliver more consistently and move on opportunities while competitors are still working through their constraints. Automation can help make that possible when it is tied to the right process, people and business objectives.</p>
 <p>That takes a partner willing to understand the whole operation, ask questions before recommending a solution, and stay accountable as the system moves from concept into production.</p>
 <div class="pull">We listen. We build it. We stand behind it.</div>
 <p>At IME, our responsibility extends beyond designing and building a system. We work with your team through installation, startup and the realities of production, because the result has to work for the people and the business that depend on it.</p>
 
-<div class="callout"><strong>Have a process that is becoming harder to manage?</strong>Bring IME one process and the problem you are trying to solve. We can walk through how it runs, look at what is creating the pressure and help determine whether automation makes sense. You do not need a finished concept, specification or approved capital request to start the conversation. A description of the process, what you have observed and what a better result would look like is enough to begin.</div>
+<div class="callout"><strong>Have an operating challenge or a capability you want to build?</strong>Bring IME a process, a customer need, a growth opportunity or a result you want to achieve. We can look at how the operation works today, what is getting in the way and where automation could help. You do not need a finished concept, specification or approved capital request to start the conversation. A clear description of what you want the business to do better—or become capable of doing—is enough to begin.</div>
 <div class="callout"><strong>Continue with the business case</strong>When you're ready to put the opportunity into financial terms, <a href="roi-analysis-guide.html">Understanding Your Automation ROI</a> walks through the investment, current process, potential benefits, operating costs and assumptions. You can start with what you know and refine the analysis as the project takes shape.</div>
 <p style="margin-top:28px"><a href="index.html">Return to IME Automation</a> &nbsp;·&nbsp; <a href="roi-analysis-guide.html">Understanding Your Automation ROI</a></p>
 <div class="footer"><span>IME AUTOMATION&nbsp; | &nbsp; WE LISTEN. WE BUILD IT. WE STAND BEHIND IT.</span><span>09</span></div>
