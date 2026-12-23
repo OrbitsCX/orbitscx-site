@@ -33,17 +33,18 @@ p{margin:0 0 14px}.lead{font:600 21px/1.45 Archivo,sans-serif;color:var(--ink);m
 .compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.compare>div{padding:18px;background:var(--wash);border:1px solid var(--line)}.compare>div:last-child{background:#f8f5f2;border-top:3px solid var(--sand)}.compare p{font-size:15px;margin:0}
 .checkline{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.checkline div{padding:14px;background:#f8f7f5;border:1px solid var(--line)}.checkline b{display:block;font:700 12px Archivo,sans-serif;color:var(--blue);margin-bottom:5px}.checkline span{font-size:14px}
 table{width:100%;border-collapse:collapse;margin:17px 0 22px;font-size:14px;line-height:1.45}th{background:var(--blue);color:#fff;text-align:left;font:700 11px Archivo,sans-serif;letter-spacing:.03em}td,th{padding:10px 12px;vertical-align:top;border:1px solid var(--line)}tbody tr:nth-child(even){background:#fbfaf8}
-.steps{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(112px,auto));gap:15px 24px;margin:22px 0 25px;padding:24px 20px 20px;background:linear-gradient(145deg,#263f5c 0%,#304f72 58%,#263f5c 100%);border:1px solid #203750;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 8px 20px rgba(35,31,32,.12);counter-reset:step;overflow:hidden}
-.steps:before{content:"THE AUTOMATION DECISION";position:absolute;top:9px;left:20px;color:#d8c1b3;font:700 9px Archivo,sans-serif;letter-spacing:.16em}
-.steps:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.07),transparent 60%)}
-.steps .flow-line{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-.steps article{counter-increment:step;position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;min-width:0;padding:15px 13px 13px 48px;background:linear-gradient(145deg,#fff 0%,#f4f1ed 100%);border:1px solid rgba(255,255,255,.8);border-top:3px solid var(--sand);box-shadow:0 4px 10px rgba(12,26,42,.18),inset 0 1px 0 #fff}
-.steps article:nth-of-type(1){grid-column:1;grid-row:1}.steps article:nth-of-type(2){grid-column:2;grid-row:1}.steps article:nth-of-type(3){grid-column:3;grid-row:1}.steps article:nth-of-type(4){grid-column:3;grid-row:2}.steps article:nth-of-type(5){grid-column:2;grid-row:2}.steps article:nth-of-type(6){grid-column:1;grid-row:2}
-.steps article:before{content:counter(step,decimal-leading-zero);position:absolute;left:12px;top:15px;display:flex;align-items:center;justify-content:center;width:27px;height:27px;border-radius:50%;background:linear-gradient(145deg,#c28a70,#98614c);color:#fff;font:800 10px Archivo,sans-serif;box-shadow:0 2px 5px rgba(64,37,27,.25),inset 0 1px 0 rgba(255,255,255,.35)}
-.steps b{display:block;font:700 12px/1.25 Archivo,sans-serif;color:var(--blue);margin-bottom:5px}.steps span{font-size:12px;line-height:1.35;color:#514d49}
-.steps .flow-start,.steps .flow-finish{position:absolute;z-index:2;bottom:7px;color:#f3e8df;font:700 8px Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase}.steps .flow-start{left:20px}.steps .flow-finish{right:20px}
-.steps article:nth-of-type(4):after{content:"";position:absolute;right:calc(50% - 1px);top:-17px;height:14px;border-left:2px solid #d7a68d}
-@media(max-width:700px){.steps{grid-template-columns:1fr;grid-template-rows:none;gap:10px;padding:32px 15px 35px}.steps article:nth-of-type(n){grid-column:1;grid-row:auto;min-height:82px;padding:13px 13px 13px 52px}.steps article:before{top:50%;transform:translateY(-50%)}.steps .flow-line{display:none}.steps article:not(:last-of-type):after{content:"↓";position:absolute;left:50%;bottom:-15px;z-index:3;color:#e0b29b;font:700 14px Archivo,sans-serif}.steps article:nth-of-type(4):after{left:50%;right:auto;top:auto;height:auto;border:0}.steps .flow-start{left:15px}.steps .flow-finish{right:15px}}
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin:22px 0 27px;padding:20px 0 18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);counter-reset:step}
+.steps article{counter-increment:step;position:relative;min-width:0;padding:3px 13px 4px 12px;border-left:1px solid var(--line)}
+.steps article:first-of-type{border-left:0;padding-left:0}
+.steps article:before{content:counter(step,decimal-leading-zero);display:block;margin:0 0 11px;color:var(--sand);font:800 23px/1 Archivo,sans-serif;letter-spacing:-.04em}
+.steps article:not(:last-of-type):after{content:"›";position:absolute;right:-5px;top:0;z-index:1;color:var(--sand);font:400 25px/1 Archivo,sans-serif}
+.steps b{display:block;font:700 12px/1.3 Archivo,sans-serif;color:var(--blue);margin-bottom:6px}
+.steps span{display:block;font-size:12px;line-height:1.42;color:var(--mut)}
+.detail-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:26px;row-gap:0;margin:16px 0 22px}
+.detail-steps article{padding:13px 0 14px;border-top:1px solid var(--line)}
+.detail-steps b{display:block;font:700 13px/1.3 Archivo,sans-serif;color:var(--blue);margin-bottom:4px}
+.detail-steps span{display:block;font-size:14px;line-height:1.42;color:var(--mut)}
+@media(max-width:700px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;padding:15px 0}.steps article,.steps article:first-of-type{padding:12px 9px;border-left:0;border-top:1px solid var(--line)}.steps article:nth-of-type(-n+2){border-top:0}.steps article:before{display:inline-block;margin:0 7px 7px 0;font-size:19px}.steps article:not(:last-of-type):after{display:none}.steps b{font-size:12px}.steps span{font-size:13px}.detail-steps{grid-template-columns:1fr;column-gap:0}.detail-steps article{padding:11px 0 12px}}
 .note{font-size:13px;color:var(--mut)}.section-end{margin-top:24px;padding-top:15px;border-top:1px solid var(--line);font:700 11px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
 .footer{margin-top:36px;padding-top:13px;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:var(--mut);font:700 10px Archivo,sans-serif;letter-spacing:.06em}
 @media(max-width:700px){body{font-size:16px}.document{margin:0;box-shadow:none}.page{padding:36px 23px 48px}.cover{padding-top:45px;min-height:0}.brand{width:170px;margin-bottom:45px}h1{font-size:38px}h2{font-size:26px}.lead{font-size:19px}.cards,.compare,.steps,.scenario-grid{grid-template-columns:1fr}.checkline{grid-template-columns:1fr}.stage{grid-template-columns:42px 1fr;padding:16px}.toolbar{padding:10px 15px}.toolbar strong{font-size:10px}}
@@ -90,15 +91,13 @@ table{width:100%;border-collapse:collapse;margin:17px 0 22px;font-size:14px;line
 <p class="kicker">THE ROAD AHEAD / FROM FIRST QUESTION TO PRODUCTION</p>
 <h2>Work through the decision one step at a time</h2>
 <p>Most automation projects begin with a concern: a job that is hard to staff, a task that puts people at risk, or a process that is holding back production. You can start there. The work is to turn that concern into a clear operating decision, one step at a time.</p>
-<div class="steps" role="group" aria-label="Six-stage path from an operating problem to proven production">
-<svg class="flow-line" viewBox="0 0 760 310" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="flowArrow" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#d9a68d"/></marker></defs><g fill="none" stroke="#d9a68d" stroke-width="2" stroke-linecap="round" opacity=".9" marker-end="url(#flowArrow)"><path d="M230 105 H266"/><path d="M494 105 H530"/><path d="M645 155 V185"/><path d="M530 240 H494"/><path d="M266 240 H230"/></g><g fill="#f1d7c8" opacity=".75"><circle cx="248" cy="105" r="3"/><circle cx="512" cy="105" r="3"/><circle cx="645" cy="170" r="3"/><circle cx="512" cy="240" r="3"/><circle cx="248" cy="240" r="3"/></g></svg>
-<article><b>Identify the pressure</b><span>Choose a recurring problem and understand who and what it affects.</span></article>
-<article><b>Understand the process</b><span>Observe the work, establish a baseline and define the result you need.</span></article>
-<article><b>Evaluate the options</b><span>Compare process changes, equipment improvements and automation. Check readiness and risk.</span></article>
-<article><b>Build the case</b><span>Define the scope, investment, operating costs, benefits and assumptions.</span></article>
-<article><b>Design around the operation</b><span>Bring operators and maintenance into the design. Agree on performance, safety and acceptance.</span></article>
-<article><b>Prove it in production</b><span>Install, train, start up, measure results and work through what needs adjustment.</span></article>
-<span class="flow-start">Start with the operating problem</span><span class="flow-finish">Finish with a proven system</span>
+<div class="steps" role="list" aria-label="Six stages from operating problem to proven production">
+<article role="listitem"><b>Identify the pressure</b><span>Choose a recurring problem and understand who and what it affects.</span></article>
+<article role="listitem"><b>Understand the process</b><span>Observe the work, establish a baseline and define the result you need.</span></article>
+<article role="listitem"><b>Evaluate the options</b><span>Compare process changes, equipment improvements and automation. Check readiness and risk.</span></article>
+<article role="listitem"><b>Build the case</b><span>Define the scope, investment, operating costs, benefits and assumptions.</span></article>
+<article role="listitem"><b>Design around the operation</b><span>Bring operators and maintenance into the design. Agree on performance, safety and acceptance.</span></article>
+<article role="listitem"><b>Prove it in production</b><span>Install, train, start up, measure results and work through what needs adjustment.</span></article>
 </div>
 <h3>Each step should leave you with something useful</h3>
 <div class="cards">
@@ -155,7 +154,7 @@ table{width:100%;border-collapse:collapse;margin:17px 0 22px;font-size:14px;line
 <div class="stage"><div class="stage-no">02</div><div><h3>Walk the process with the people who know it</h3><p>Watch more than one cycle and, where possible, more than one shift. Ask operators to show the normal method, the workarounds and what happens when things go wrong. Ask maintenance what fails, what is difficult to access and what takes the longest to recover.</p><p><strong>Document the current state:</strong> the process boundary, current output, staffing, downtime, quality losses, physical demands and the biggest sources of variation. Mark each figure as measured, estimated or still unknown.</p></div></div>
 <h3>Measure the process as it really runs</h3>
 <p>Spend time on the floor across shifts, product types and normal operating conditions. Include the difficult days, not just the best cycle. A useful baseline may include:</p>
-<div class="steps">
+<div class="detail-steps">
 <article><b>Output</b><span>Good parts per hour, actual cycle time, shift totals and demand variation.</span></article>
 <article><b>Labor</b><span>People involved, time spent tending or handling, overtime and shared responsibilities.</span></article>
 <article><b>Stops</b><span>Frequency, duration and causes of downtime, including upstream and downstream interruptions.</span></article>
@@ -224,7 +223,7 @@ table{width:100%;border-collapse:collapse;margin:17px 0 22px;font-size:14px;line
 <p class="kicker">PART THREE / SET THE PROJECT UP FOR SUCCESS</p><h2>Bring employees into the process early</h2>
 <p>The people who run the process every day should have a voice before the design is settled. They know the exceptions, the awkward handoffs, the product differences and the small details that determine whether a system works well in production.</p>
 <p>Early involvement also helps people understand what the project is intended to change. Be direct about the reasons for the project, the work that will move to automation and the skills the operation will need afterward.</p>
-<div class="steps">
+<div class="detail-steps">
 <article><b>Ask before designing</b><span>Have operators and maintenance explain the real process, recurring issues and recovery methods.</span></article>
 <article><b>Walk through the concept</b><span>Show how parts, people and equipment will interact, including access and changeovers.</span></article>
 <article><b>Define new responsibilities</b><span>Clarify who will operate, maintain, troubleshoot and improve the system.</span></article>
@@ -252,7 +251,7 @@ table{width:100%;border-collapse:collapse;margin:17px 0 22px;font-size:14px;line
 
 <div class="stage"><div class="stage-no">06</div><div><h3>Plan the transition to normal production</h3><p>Who is on site during startup? How will production ramp? What is the fallback if the system is not ready? Who records issues and owns corrective actions? When will the team compare actual results with the agreed baseline?</p><p><strong>Set out the startup and support plan:</strong> named owners, an escalation path, support expectations and a scheduled performance review after handover.</p></div></div>
 <h3>Make startup a managed part of the project</h3>
-<div class="steps">
+<div class="detail-steps">
 <article><b>Establish the baseline</b><span>Keep the original process measures so the team can compare actual results with the starting point.</span></article>
 <article><b>Track interruptions</b><span>Log stops, duration, causes, product conditions and the action taken to recover.</span></article>
 <article><b>Review recurring causes</b><span>Review patterns weekly with operations, maintenance and the integrator, using individual alarms as clues.</span></article>
