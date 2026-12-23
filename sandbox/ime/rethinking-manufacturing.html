@@ -29,13 +29,14 @@ p{margin:0 0 14px}.lead{font:600 21px/1.45 Archivo,sans-serif;color:var(--ink);m
 .pull{margin:25px 0;padding:22px 25px;background:var(--blue);color:#fff;font:600 21px/1.42 Archivo,sans-serif}.pull small{display:block;margin-top:9px;color:#d9e0e8;font:600 11px Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase}
 .stage{display:grid;grid-template-columns:58px 1fr;gap:17px;margin:24px 0;padding:20px 21px;background:var(--wash);border:1px solid var(--line)}.stage-no{font:800 27px Archivo,sans-serif;color:var(--sand);line-height:1}.stage h3{margin:0 0 7px}.stage p:last-child{margin-bottom:0}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 22px}.mini{padding:16px 17px;background:#fbfaf8;border:1px solid var(--line);border-top:3px solid var(--blue2)}.mini p{font-size:15px;margin:0}.mini .tag{font:700 10px Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--sand);margin-bottom:8px}
+.scenario-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0 23px}.scenario{position:relative;padding:13px 15px 13px 19px;background:#fbfaf8;border:1px solid var(--line);border-left:3px solid var(--sand)}.scenario b{display:block;font:700 13px Archivo,sans-serif;color:var(--blue);margin-bottom:4px}.scenario span{display:block;font-size:14px;line-height:1.42;color:var(--mut)}.weekly-action{margin:24px 0;padding:22px 23px;background:var(--wash);border:1px solid var(--line);border-top:4px solid var(--sand)}.weekly-action h3{margin:0 0 8px}.weekly-action>p{margin-bottom:12px}.weekly-action .checkline{margin:16px 0}.weekly-action .checkline div{background:#fff;border-color:#d7d1ca}.weekly-action .action-note{margin:12px 0 0;font-size:14px;color:var(--mut)}
 .compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.compare>div{padding:18px;background:var(--wash);border:1px solid var(--line)}.compare>div:last-child{background:#f8f5f2;border-top:3px solid var(--sand)}.compare p{font-size:15px;margin:0}
 .checkline{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.checkline div{padding:14px;background:#f8f7f5;border:1px solid var(--line)}.checkline b{display:block;font:700 12px Archivo,sans-serif;color:var(--blue);margin-bottom:5px}.checkline span{font-size:14px}
 table{width:100%;border-collapse:collapse;margin:17px 0 22px;font-size:14px;line-height:1.45}th{background:var(--blue);color:#fff;text-align:left;font:700 11px Archivo,sans-serif;letter-spacing:.03em}td,th{padding:10px 12px;vertical-align:top;border:1px solid var(--line)}tbody tr:nth-child(even){background:#fbfaf8}
 .steps{counter-reset:step;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}.steps article{counter-increment:step;position:relative;padding:17px 17px 16px 53px;background:var(--wash);border:1px solid var(--line)}.steps article:before{content:counter(step,decimal-leading-zero);position:absolute;left:16px;top:17px;color:var(--sand);font:800 18px Archivo,sans-serif}.steps b{display:block;font:700 14px Archivo,sans-serif;color:var(--blue);margin-bottom:4px}.steps span{font-size:14px}
 .note{font-size:13px;color:var(--mut)}.section-end{margin-top:24px;padding-top:15px;border-top:1px solid var(--line);font:700 11px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
 .footer{margin-top:36px;padding-top:13px;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:var(--mut);font:700 10px Archivo,sans-serif;letter-spacing:.06em}
-@media(max-width:700px){body{font-size:16px}.document{margin:0;box-shadow:none}.page{padding:36px 23px 48px}.cover{padding-top:45px;min-height:0}.brand{width:170px;margin-bottom:45px}h1{font-size:38px}h2{font-size:26px}.lead{font-size:19px}.cards,.compare,.steps{grid-template-columns:1fr}.checkline{grid-template-columns:1fr}.stage{grid-template-columns:42px 1fr;padding:16px}.toolbar{padding:10px 15px}.toolbar strong{font-size:10px}}
+@media(max-width:700px){body{font-size:16px}.document{margin:0;box-shadow:none}.page{padding:36px 23px 48px}.cover{padding-top:45px;min-height:0}.brand{width:170px;margin-bottom:45px}h1{font-size:38px}h2{font-size:26px}.lead{font-size:19px}.cards,.compare,.steps,.scenario-grid{grid-template-columns:1fr}.checkline{grid-template-columns:1fr}.stage{grid-template-columns:42px 1fr;padding:16px}.toolbar{padding:10px 15px}.toolbar strong{font-size:10px}}
 @media print{@page{size:letter;margin:0}body{background:#fff}.toolbar{display:none}.document{max-width:none;margin:0;box-shadow:none}.page{padding:.68in .78in .72in;break-after:page;border:0;min-height:10.5in}.page:last-child{break-after:auto}.cover{padding-top:.85in;min-height:0}a{color:inherit;text-decoration:none}.footer{position:absolute;bottom:.28in;left:.78in;right:.78in}}
 
 /* v637 — keep a clear return path available throughout the guide on iPhone. */
@@ -107,7 +108,16 @@ table{width:100%;border-collapse:collapse;margin:17px 0 22px;font-size:14px;line
 <div class="mini"><p class="tag">Production</p><h4>Capacity pressure</h4><p>Demand is growing, lead times are tightening, or a bottleneck limits the rest of the line. Robotic welding, assembly, packaging and palletizing can help relieve a constraint when the process and downstream demand support the added output.</p></div>
 <div class="mini"><p class="tag">Quality</p><h4>Consistency pressure</h4><p>More product variation, rework or inspection is needed to maintain the standard customers expect. Vision inspection, gauging and controlled assembly can improve repeatability and help identify variation earlier.</p></div>
 </div>
-
+<h3>Does any of this sound familiar?</h3>
+<p>These are common situations where a closer look at automation may be worthwhile. The right approach depends on the process, the parts, the people and the production demands.</p>
+<div class="scenario-grid">
+<div class="scenario"><b>Machine tending</b><span>Operators spend much of a shift loading, unloading or watching machines instead of handling setup and higher-value work.</span></div>
+<div class="scenario"><b>Robotic welding</b><span>Weld output is constrained by the availability of skilled welders, or consistency and rework are becoming harder to manage.</span></div>
+<div class="scenario"><b>Palletizing and handling</b><span>Heavy, repetitive lifting is difficult to staff, creates physical strain or limits the pace of the end of the line.</span></div>
+<div class="scenario"><b>Automated inspection</b><span>Quality checks rely on repetitive manual inspection, and variation is difficult to catch consistently.</span></div>
+<div class="scenario"><b>Part transfer</b><span>Moving parts between machines creates delays, extra handling or a bottleneck that interrupts production flow.</span></div>
+<div class="scenario"><b>Assembly and packaging</b><span>Product changes, repetitive steps or tight production targets make it difficult to maintain a consistent process.</span></div>
+</div>
 <div class="stage"><div class="stage-no">01</div><div><h3>Work through these questions</h3><p>Which task or process creates the most recurring pressure? How often does it happen? Who feels the impact—operators, maintenance, supervisors, customers? What does the team do today to keep things moving? What is likely to get harder over the next two or three years?</p><p><strong>Write this down:</strong> “We need to improve ______ because ______. Today, that affects ______ by ______.”</p></div></div>
 <h3>Look for a pattern across shifts and conditions</h3>
 <p>One breakdown or difficult shift may call for an immediate fix. A broader investment decision calls for a recurring pattern and an understanding of the cumulative effort it creates. Ask what has changed in the last few years—and what is likely to change in the next few.</p>
@@ -240,15 +250,17 @@ table{width:100%;border-collapse:collapse;margin:17px 0 22px;font-size:14px;line
 <p>Before handover, clarify how support is requested, who responds, what information helps diagnose a problem and which spare parts should be on hand. Make sure the people responsible for the system can access current programs, backups, drawings and manuals.</p>
 <p>Review performance after startup alongside the acceptance results. Compare the system with the agreed measures, identify gaps and work through them with the people responsible for the result.</p>
 <div class="pull">The project is successful when the system is doing its job in the plant—and the people there know how to keep it doing that job.</div>
-<div class="section-end">What you can do this week</div>
+<div class="weekly-action">
+<p class="kicker">A PRACTICAL FIRST MOVE / THIS WEEK</p>
 <h3>Choose one operation and take a closer look</h3>
-<p>A capital request or robot specification can come later. Start by choosing one process that creates recurring pressure and spend time understanding it.</p>
+<p>A capital request or robot specification can come later. Start with one process that creates recurring pressure. A short review with the people who know the work can clarify what is happening and what needs to improve.</p>
 <div class="checkline">
-<div><b>01 / Define</b><span>Write down the problem and why it matters to the operation.</span></div>
-<div><b>02 / Observe</b><span>Watch several cycles and record actual output, variation and stops.</span></div>
-<div><b>03 / Ask</b><span>Talk with operators and maintenance about workarounds and risks.</span></div>
+<div><b>01 / Define</b><span>Write down the problem, who it affects and why it matters.</span></div>
+<div><b>02 / Observe</b><span>Watch several cycles. Record output, variation, stops and workarounds.</span></div>
+<div><b>03 / Ask</b><span>Talk with operators and maintenance about risks, exceptions and recovery.</span></div>
 </div>
-<p>That small exercise will give you a much better starting point for deciding whether the next step is process improvement, equipment changes, automation or a combination.</p>
+<p class="action-note">Bring those notes to the next project discussion. They will help determine whether the best next step is process improvement, equipment changes, automation or a combination.</p>
+</div>
 <div class="callout"><strong>Your checkpoint: manage the move into normal production.</strong>Agree who owns daily performance, how downtime and recurring issues will be tracked, who responds when support is needed and when results will be reviewed. Compare actual performance with the original baseline and acceptance criteria. Keep working the gaps until the process is stable.</div>
 <div class="footer"><span>IME AUTOMATION&nbsp; | &nbsp; STARTUP AND NEXT STEPS</span><span>08</span></div>
 </section>
@@ -260,7 +272,7 @@ table{width:100%;border-collapse:collapse;margin:17px 0 22px;font-size:14px;line
 <div class="pull">We listen. We build it. We stand behind it.</div>
 <p>At IME, our responsibility extends beyond designing and building a system. We work with your team through installation, startup and the realities of production, because the result has to work for the people and the business that depend on it.</p>
 
-<div class="callout"><strong>When should you bring IME into the conversation?</strong>Bring IME into the conversation as soon as you can describe the operating problem. A finished specification or approved capital request can come later. An early conversation can help test whether automation is a fit, identify process or safety questions, and establish what information is needed to evaluate the opportunity. If you already have a measured process, a preferred application or a business case in progress, IME can work from that point too. The useful starting material is simple: the process, the problem, what you have observed and what a better result would look like.</div>
+<div class="callout"><strong>Have a process that is becoming harder to manage?</strong>Bring IME one process and the problem you are trying to solve. We can walk through how it runs, look at what is creating the pressure and help determine whether automation makes sense. You do not need a finished concept, specification or approved capital request to start the conversation. A description of the process, what you have observed and what a better result would look like is enough to begin.</div>
 <div class="callout"><strong>Continue with the business case</strong>When you're ready to put the opportunity into financial terms, <a href="roi-analysis-guide.html">Understanding Your Automation ROI</a> walks through the investment, current process, potential benefits, operating costs and assumptions. You can start with what you know and refine the analysis as the project takes shape.</div>
 <p style="margin-top:28px"><a href="index.html">Return to IME Automation</a> &nbsp;·&nbsp; <a href="roi-analysis-guide.html">Understanding Your Automation ROI</a></p>
 <div class="footer"><span>IME AUTOMATION&nbsp; | &nbsp; WE LISTEN. WE BUILD IT. WE STAND BEHIND IT.</span><span>09</span></div>
