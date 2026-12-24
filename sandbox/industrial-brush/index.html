@@ -254,13 +254,14 @@ header{inset:28px 0 auto;height:82px}
 @media(prefers-reduced-motion:reduce){.incoming-cluster,.assembly-base{animation:none!important}.incoming-cluster{opacity:.12}}
 
 
-/* Crisp product hero: compact brush anchored to the right visual column. */
+/* Original Claude brush: preserve the WebGL bristle treatment and machined hub atlas.
+   Size the animation viewport to the product column so the hub is never upscaled dramatically. */
 .hero{overflow:hidden}
 .hero-art{position:relative;overflow:visible;isolation:auto;z-index:1;min-width:0}
-.claude-brush-frame{position:absolute;top:50%;right:-3vw;z-index:2;display:block;width:min(52vw,720px);height:min(47vh,460px);max-width:none;border:0;background:transparent;transform:translateY(-50%);overflow:visible;pointer-events:none}
+.claude-brush-frame{position:absolute;top:50%;right:-1vw;z-index:2;display:block;width:min(45vw,640px);height:min(48vh,470px);max-width:none;border:0;background:transparent;transform:translateY(-50%);overflow:hidden;pointer-events:none}
 .hero-copy{position:relative;z-index:4}
-@media(max-width:900px){.claude-brush-frame{right:-2vw;width:54vw;height:39vh}}
-@media(max-width:680px){.hero-art{height:clamp(240px,66vw,350px);min-height:0}.claude-brush-frame{right:-5vw;width:88vw;height:35vh;top:48%}}
+@media(max-width:900px){.claude-brush-frame{right:0;width:min(58vw,560px);height:390px}}
+@media(max-width:680px){.hero-art{height:clamp(250px,70vw,370px);min-height:0}.claude-brush-frame{right:-3vw;width:88vw;height:350px;top:48%}}
 @media(prefers-reduced-motion:reduce){.claude-brush-frame{opacity:1}}
 
 </style>
