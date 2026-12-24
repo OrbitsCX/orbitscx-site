@@ -253,6 +253,12 @@ header{inset:28px 0 auto;height:82px}
 @media(max-width:680px){.assembly-stage{width:145%}.hero-art{height:clamp(260px,72vw,360px)}}
 @media(prefers-reduced-motion:reduce){.incoming-cluster,.assembly-base{animation:none!important}.incoming-cluster{opacity:.12}}
 
+
+/* Claude-designed WebGL brush assembly, integrated into the existing IBC hero */
+.claude-brush-frame{position:relative;z-index:2;display:block;width:124%;max-width:none;height:560px;border:0;background:transparent;transform:translateX(-6%);overflow:hidden}
+@media(max-width:900px){.claude-brush-frame{width:126%;height:470px;transform:translateX(-5%)}}
+@media(max-width:680px){.claude-brush-frame{width:138%;height:360px;transform:translateX(-10%)}}
+
 </style>
 </head>
 <body>
@@ -266,21 +272,7 @@ header{inset:28px 0 auto;height:82px}
 <section class="hero"><div class="wrap hero-grid">
 <div class="hero-copy"><span class="eyebrow">Industrial brush solutions since 1947</span><h1>The right brush changes <span>everything.</span></h1><p>From precision cleaning to product handling and processing, we engineer brush solutions for the work your operation needs to get done.</p><div class="hero-actions"><a class="btn" href="#applications">Explore applications <span class="arrow">↗</span></a><a class="btn ghost" href="#contact">Talk to a brush specialist</a></div><div class="hero-proof"><span class="proofline"></span>Custom brush design · U.S. manufacturing · Application experience</div></div>
 <div class="hero-art"><div class="halo"></div>
-<div class="assembly-stage" role="img" aria-label="A moving industrial brush with translucent bristle clusters converging into its rotating bristle surface">
-  <img class="hero-motion assembly-base" src="ibc-brush-small.gif" alt="" />
-  <svg class="assembly-incoming" viewBox="0 0 900 580" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <linearGradient id="incomingRed" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff9a9f"/><stop offset=".48" stop-color="#f21f35"/><stop offset="1" stop-color="#8d0718"/></linearGradient>
-      <filter id="tuftGlow"><feGaussianBlur stdDeviation="2.4"/></filter>
-    </defs>
-    <g class="incoming-cluster c1"><path d="M70 65l85 130m-72-142 94 132m-67-149 105 145m-72-150 108 147m-74-155 112 151m-75-157 116 153" stroke="url(#incomingRed)" stroke-width="8" stroke-linecap="round" opacity=".78"/></g>
-    <g class="incoming-cluster c2"><path d="M760 52l-94 143m120-130-105 140m132-119-118 138m145-112-128 133m151-101-135 124m158-88-145 110" stroke="url(#incomingRed)" stroke-width="8" stroke-linecap="round" opacity=".78"/></g>
-    <g class="incoming-cluster c3"><path d="M45 480l130-120m-132 151 139-137m-126 165 145-151m-124 178 150-164m-124 190 157-177" stroke="url(#incomingRed)" stroke-width="8" stroke-linecap="round" opacity=".78"/></g>
-    <g class="incoming-cluster c4"><path d="M850 480 710 360m165 148L720 370m178 165L730 380m178 184L738 389m176 205L745 400" stroke="url(#incomingRed)" stroke-width="8" stroke-linecap="round" opacity=".78"/></g>
-    <g class="incoming-cluster c5"><path d="M390 10l15 180m-2-180 16 180m12-180 17 180m12-180 17 180m12-180 18 180" stroke="url(#incomingRed)" stroke-width="7" stroke-linecap="round" opacity=".62"/></g>
-    <g class="incoming-cluster c6"><path d="M390 570l15-180m-2 180 16-180m12 180 17-180m12 180 17-180m12 180 18-180" stroke="url(#incomingRed)" stroke-width="7" stroke-linecap="round" opacity=".62"/></g>
-  </svg>
-</div>
+<iframe class="claude-brush-frame" src="brush-assembly.html" title="Industrial brush assembling itself" loading="eager"></iframe>
 <div class="float-note note-a"><strong>Engineered for the application</strong><small>Custom brush design · Purpose-built performance</small></div>
 <div class="float-note note-b"><strong>Brushes in motion</strong><small>Clean · Convey · Polish · Process</small></div></div>
 </div></section>
