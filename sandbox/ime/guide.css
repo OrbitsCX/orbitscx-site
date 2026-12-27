@@ -68,11 +68,8 @@
   li{margin-bottom:3px}
   table{margin:10px 0 12px;font-size:13px;line-height:1.35}
   td,th{padding:6px 9px}
-  .callout,.stage,.pull,.weekly-action,.shift-visual{margin:12px 0;padding:12px 15px}
-  .cards,.scenario-grid,.compare,.detail-steps,.checkline{margin:10px 0 12px}
-  .mini{padding:10px 12px}
-  .mini p,.compare p{font-size:13px;margin:0}
-  .callout,.stage,.pull,.cards,table,.compare,.shift-visual,.weekly-action{break-inside:avoid}
+  .callout{margin:12px 0;padding:12px 15px}
+  .callout,table,.write{break-inside:avoid}
   a{color:inherit;text-decoration:none}
   .contact-card{margin-top:16px;padding:18px 22px}
 }
@@ -81,8 +78,16 @@
 .document .page h2{color:#2f4d70}
 
 /* Light on ink: white panels with rules in place of solid fills, on screen and on paper */
-.document .pull,.document .shift-foundation{background:#fff;color:#2f4d70;border:1px solid var(--line);border-left:4px solid #2f4d70}
-.document .pull *{color:inherit}
 .document th{background:#fff;color:#2f4d70;border-bottom:2px solid #2f4d70}
-.document :is(.callout,.stage,.mini,.scenario,.weekly-action,.compare>div,.compare>div:last-child,.shift-visual,.shift-state,.shift-state:last-child,.checkline div,tbody tr){background:#fff}
+.document :is(.callout,tbody tr){background:#fff}
 .document .where{margin:12px 0;padding:8px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:#2f4d70}
+
+/* Fill-in worksheet pieces */
+.document ul.ticks{margin:10px 0 16px;padding:0;list-style:none}
+.document ul.ticks li{position:relative;margin:0 0 8px;padding-left:28px}
+.document ul.ticks li::before{content:"";position:absolute;left:1px;top:.3em;width:13px;height:13px;border:1.5px solid #2f4d70;border-radius:2px}
+.document .write{margin:12px 0 16px}
+.document .write strong{display:block;color:#0e1419}
+.document .write span{display:block;height:30px;border-bottom:1px solid #9a938d}
+.document table.fill td{height:34px}
+.document table.fill td:first-child{width:46%}
