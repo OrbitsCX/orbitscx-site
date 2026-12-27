@@ -82,12 +82,8 @@
 .document :is(.callout,tbody tr){background:#fff}
 .document .where{margin:12px 0;padding:8px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:#2f4d70}
 
-/* Fill-in worksheet pieces */
-.document ul.ticks{margin:10px 0 16px;padding:0;list-style:none}
-.document ul.ticks li{position:relative;margin:0 0 8px;padding-left:28px}
-.document ul.ticks li::before{content:"";position:absolute;left:1px;top:.3em;width:13px;height:13px;border:1.5px solid #2f4d70;border-radius:2px}
+/* Reflection pieces */
+.document .callout .q{display:block;margin-top:6px}
 .document .write{margin:12px 0 16px}
 .document .write strong{display:block;color:#0e1419}
 .document .write span{display:block;height:30px;border-bottom:1px solid #9a938d}
-.document table.fill td{height:34px}
-.document table.fill td:first-child{width:46%}
