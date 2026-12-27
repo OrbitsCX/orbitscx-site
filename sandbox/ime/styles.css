@@ -2318,7 +2318,6 @@ section.alt{background:var(--wash)}
   border: 0 !important;
   background: none !important;
   box-shadow: none !important;
-  white-space: nowrap !important;
   color: rgba(225,239,247,.78) !important;
   font: 600 16px/1.35 "Source Sans 3", system-ui, sans-serif !important;
 }
@@ -2347,21 +2346,11 @@ section.alt{background:var(--wash)}
   display: none !important;
   content: none !important;
 }
-@media (max-width: 1100px){
-  .journey-sub,
-  .journey-head-left .journey-sub{
-    white-space: normal !important;
-  }
-}
 @media (max-width: 900px){
   .journey-head{
     grid-template-columns: minmax(0,1fr) !important;
     gap: 18px !important;
     padding: 28px 28px 24px !important;
-  }
-  .journey-sub,
-  .journey-head-left .journey-sub{
-    white-space: normal !important;
   }
   .journey-pop{
     justify-self: start !important;
@@ -4999,7 +4988,7 @@ ul.trust{display:none!important}
   #engineers .eng-points article{min-width:0;padding:24px 20px 28px}
   .journey-head{grid-template-columns:minmax(0,1fr)!important;padding:30px 18px 24px!important;gap:14px!important}
   .journey-kicker{font-size:clamp(27px,8.2vw,38px);white-space:normal!important;line-height:1.02}
-  .journey-sub{white-space:normal!important;font-size:15px}
+  .journey-sub{font-size:15px}
   .journey-pop{font-size:clamp(15px,4.3vw,20px)!important;padding:12px 14px!important;white-space:nowrap!important;text-wrap:nowrap!important;max-width:100%!important}
   #project-journey .journey-track-wrap{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;overscroll-behavior-x:contain;padding:30px 14px 24px}
   #project-journey .journey-track{min-width:1080px;scroll-snap-type:x proximity}
@@ -7329,8 +7318,8 @@ ime-cue::after{content:"";flex:0 0 auto;width:22px;height:9px;background:url("da
   .ev-us .ev-track::before{width:8px;left:24px;top:28px;bottom:28px;height:auto;transform-origin:top;background:repeating-linear-gradient(180deg,rgba(255,255,255,.55) 0 2px,transparent 2px 14px),linear-gradient(90deg,#d9ab96,#a9705a)}
   #engineers.js-rv:not(.in) .ev-us .ev-track::before{transform:scaleY(0)}
   .ev-pulse{display:none}
-  .ev-bracket{margin:26px 0 0 0;height:0;border:0;border-top:1.5px solid rgba(217,171,150,.5);border-radius:0}
-  .ev-bracket span{left:0;bottom:auto;top:0;transform:translateY(-50%);padding:0 12px 0 0}
+  .ev-bracket{margin:26px 0 0 0;height:auto;border:0;border-top:1.5px solid rgba(217,171,150,.5);border-radius:0}
+  .ev-bracket span{position:static;display:block;transform:none;padding:12px 0 0;background:none;line-height:1.6;white-space:normal}
 }
 @media (prefers-reduced-motion:reduce){
   .ev-pulse{display:none}
