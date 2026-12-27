@@ -1,0 +1,87 @@
+/* Shared design for the IME guides: toolbar, cover, contact block and print layout. */
+.toolbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:10px max(22px,calc((100% - 920px)/2));background:#0e1419;color:#fff;border-bottom:3px solid #a9705a}
+.toolbar strong{margin-right:auto;font:700 13px/1.35 Archivo,sans-serif;letter-spacing:.09em;text-transform:uppercase}
+.toolbar a,.toolbar button{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;font:700 13px Archivo,sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer}
+.toolbar a:hover{background:rgba(255,255,255,.1);color:#fff}
+.toolbar button{border-color:#6c8fb8;background:#476a95}
+.toolbar button:hover{background:#304d68}
+
+.document{max-width:920px;margin:28px auto;background:#fff;box-shadow:0 10px 40px rgba(35,31,32,.12)}
+.page{position:relative;padding:58px 72px 96px;border-bottom:1px solid var(--line)}
+.page:last-child{border-bottom:0}
+.page-foot{position:absolute;left:72px;right:72px;bottom:28px;display:flex;justify-content:space-between;gap:16px;padding-top:12px;border-top:1px solid var(--line);color:var(--mut);font:700 13px Archivo,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+
+.cover{display:flex;flex-direction:column;padding:0;min-height:1150px}
+.cover-head{padding:64px 72px 44px}
+.cover-logo{display:block;width:250px;height:auto;margin-bottom:56px}
+.cover .kicker{color:#8a5440}
+.cover h1{max-width:680px;margin:0 0 16px;color:#0e1419;font-size:54px;line-height:1.06}
+.cover .subtitle{max-width:600px;margin:0;color:#2f4d70;font-size:22px;line-height:1.4}
+.cover-photo{flex:1;min-height:340px;width:100%;object-fit:cover;border-top:5px solid #a9705a}
+.cover-band{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 28px;padding:30px 72px;background:#0e1419;color:#fff}
+.cover-band strong{font:800 19px Archivo,sans-serif}
+.cover-band span{color:#d8d2cc;font-size:15px}
+
+.contact-card{margin:30px 0 0;padding:28px 30px;background:#0e1419;border-top:5px solid #a9705a;color:#fff;break-inside:avoid}
+.contact-card h3{margin:0 0 8px;color:#fff;font-size:22px}
+.contact-card p{margin:0 0 18px;max-width:560px;color:#d8d2cc}
+.contact-card ul{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0;padding:0;list-style:none;font:700 16px Archivo,sans-serif}
+.contact-card li{margin:0;padding:0}
+.contact-card a{color:#fff;text-decoration:none}
+.contact-card a:hover{color:#e0b29b}
+
+.mobile-back{display:none}
+
+@media screen and (max-width:700px){
+  body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+  .toolbar{gap:8px;padding:calc(8px + env(safe-area-inset-top)) 14px 8px}
+  .toolbar strong{font-size:13px;letter-spacing:.06em}
+  .toolbar a{display:none}
+  .toolbar button{padding:0 12px}
+  .document{margin:0;box-shadow:none}
+  .page{padding:36px 23px 86px}
+  .page-foot{left:23px;right:23px;bottom:22px;letter-spacing:.04em}
+  .cover{padding:0;min-height:0}
+  .cover-head{padding:36px 23px 30px}
+  .cover-logo{width:190px;margin-bottom:34px}
+  .cover h1{font-size:38px}
+  .cover .subtitle{font-size:19px}
+  .cover-photo{flex:none;height:240px;min-height:0}
+  .cover-band{padding:24px 23px}
+  .contact-card{padding:22px 20px}
+  .mobile-back{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;align-items:center;justify-content:center;min-height:58px;padding:10px 18px calc(10px + env(safe-area-inset-bottom));background:#0e1419;border-top:1px solid rgba(255,255,255,.18);color:#fff;font:700 14px Archivo,sans-serif;text-decoration:none}
+}
+
+/* Print: one section per letter page. */
+@page{size:letter;margin:0}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#fff;font-size:14px;line-height:1.45}
+  .toolbar,.mobile-back{display:none}
+  .document{max-width:none;margin:0;box-shadow:none}
+  .page{height:11in;padding:.55in .7in .8in;border:0;overflow:hidden;break-after:page}
+  .page:last-child{break-after:auto}
+  .page-foot{left:.7in;right:.7in;bottom:.3in}
+  .cover{height:11in;min-height:0;padding:0}
+  .cover-head{padding:.7in .7in .45in}
+  .cover-photo{min-height:0}
+  .cover-band{padding:.32in .7in}
+  h2{font-size:24px}
+  h3{font-size:15px;margin:14px 0 5px}
+  p{margin-bottom:8px}
+  ul{margin:6px 0 10px}
+  li{margin-bottom:3px}
+  table{margin:10px 0 12px;font-size:13px;line-height:1.35}
+  td,th{padding:6px 9px}
+  .callout,.stage,.pull,.weekly-action,.shift-visual{margin:12px 0;padding:12px 15px}
+  .cards,.scenario-grid,.compare,.detail-steps,.checkline{margin:10px 0 12px}
+  .mini{padding:10px 12px}
+  .mini p,.compare p{font-size:13px;margin:0}
+  .callout,.stage,.pull,.cards,table,.compare,.shift-visual,.weekly-action{break-inside:avoid}
+  a{color:inherit;text-decoration:none}
+  .contact-card{margin-top:16px;padding:18px 22px}
+  .contact-card a{color:#fff}
+}
+
+/* one heading color across both guides */
+.document .page h2{color:#2f4d70}

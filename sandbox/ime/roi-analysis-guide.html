@@ -13,68 +13,40 @@
 <style>
 :root{--ink:#231f20;--blue:#2f4d70;--blue2:#476a95;--sand:#a9705a;--paper:#fff;--wash:#f3f1ee;--line:#dcd8d3;--mut:#5b5754}
 *{box-sizing:border-box}body{margin:0;background:#e9e7e3;color:var(--ink);font:16px/1.55 "Source Sans 3",Arial,sans-serif}
-.toolbar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px max(22px,calc((100% - 920px)/2));background:rgba(35,31,32,.96);color:#fff}
-.toolbar strong{font:700 13px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase}
-.toolbar button{border:1px solid rgba(255,255,255,.45);background:var(--blue2);color:#fff;padding:10px 16px;font:700 14px Archivo,sans-serif;cursor:pointer}
-.toolbar button:hover{background:#587ca8}
-.document{max-width:900px;margin:30px auto;background:#fff;box-shadow:0 10px 40px rgba(35,31,32,.12)}
-.page{padding:58px 68px 64px;min-height:980px;position:relative;break-after:page;border-bottom:1px solid var(--line)}
-.page:last-child{break-after:auto;border-bottom:0}
 .kicker{font:700 13px Archivo,sans-serif;letter-spacing:.13em;color:var(--blue2);text-transform:uppercase;margin:0 0 20px}
 h1,h2,h3{font-family:Archivo,Arial,sans-serif;line-height:1.12;letter-spacing:-.025em}
 h1{font-size:44px;margin:0 0 12px}h2{font-size:30px;margin:0 0 14px}h3{font-size:17px;color:var(--blue);margin:24px 0 7px}
 .subtitle{font-size:20px;color:var(--blue);margin:0 0 25px}
 p{margin:0 0 12px}ul{padding-left:20px;margin:8px 0 18px}li{padding-left:3px;margin:0 0 7px}
-.rule{height:4px;background:var(--sand);margin:24px 0 28px}
 .callout{margin:20px 0;padding:16px 18px;background:#fbfaf8;border:1px solid var(--line);border-left:4px solid var(--sand)}
 .callout strong{display:block;color:var(--blue);font-family:Archivo,sans-serif;margin-bottom:5px}
 table{width:100%;border-collapse:collapse;margin:16px 0 20px;font-size:14px;line-height:1.4}
 th{background:var(--blue);color:#fff;text-align:left;font:700 13px Archivo,sans-serif}
 td,th{padding:10px 11px;vertical-align:top;border:1px solid var(--line)}
 tbody tr:nth-child(even){background:#fbfaf8}
-.page-foot{position:absolute;bottom:24px;left:68px;right:68px;padding-top:10px;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:var(--mut);font:700 13px Archivo,sans-serif;letter-spacing:.04em}
-.cover{padding-top:100px}.cover h1{font-size:52px;max-width:620px}.cover .lede{font:700 25px/1.2 Archivo,sans-serif;max-width:700px;margin:34px 0 16px}
 .small{font-size:13px;color:var(--mut)}
-@media(max-width:700px){.document{margin:0;box-shadow:none}.page{padding:34px 24px 60px;min-height:0}.page-foot{left:24px;right:24px}.cover{padding-top:54px}.cover h1{font-size:40px}h2{font-size:26px}.toolbar{padding:10px 16px}.toolbar strong{font-size:13px}table{font-size:13px}td,th{padding:7px}}
-@page{size:letter;margin:0}
-@media print{body{background:#fff}.toolbar{display:none}.document{max-width:none;margin:0;box-shadow:none}.page{min-height:10.5in;padding:0.7in 0.78in 0.8in;border:0}.page-foot{left:.78in;right:.78in;bottom:.28in}.cover{padding-top:1.25in}.page:last-child{break-after:auto}a{color:inherit;text-decoration:none}}
-.brand-mark{margin:0 0 42px;max-width:260px;width:48%;color:var(--blue)}.brand-mark img{display:block;width:100%;height:auto;max-height:105px;object-fit:contain;object-position:left center}@media(max-width:700px){.brand-mark{width:58%;max-width:210px;margin-bottom:32px}}@media print{.brand-mark{margin-bottom:42px}}\n
-/* Return navigation — keep the guide connected to the IME site. */
-.toolbar .guide-back{
-  display:inline-flex;align-items:center;justify-content:center;min-height:40px;
-  padding:0 13px;border:1px solid rgba(255,255,255,.4);border-radius:2px;
-  color:#fff;text-decoration:none;font:700 13px Archivo,sans-serif;white-space:nowrap;
-}
-.toolbar .guide-back:hover{background:rgba(255,255,255,.1)}
-.mobile-guide-back{display:none}
+@media(max-width:700px){h2{font-size:26px}table{font-size:13px}td,th{padding:7px}}
 @media(max-width:700px){
   body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
-  .toolbar{gap:8px 10px;flex-wrap:wrap;padding:calc(9px + env(safe-area-inset-top)) 14px 9px}
-  .toolbar strong{font-size:13px;letter-spacing:.055em;flex:1 1 100%;max-width:none}
-  .toolbar .guide-back{min-height:40px;padding:0 12px;font-size:13px}
-  .toolbar button{min-height:40px;padding:0 12px;font-size:13px}
-  .mobile-guide-back{
-    position:fixed;left:0;right:0;bottom:0;z-index:20;
-    display:flex;align-items:center;justify-content:center;
-    min-height:58px;padding:10px 18px calc(10px + env(safe-area-inset-bottom));
-    background:rgba(35,31,32,.98);border-top:1px solid rgba(255,255,255,.18);
-    color:#fff;text-decoration:none;
-    font:700 14px/1.2 Archivo,sans-serif;letter-spacing:.015em;
-    box-shadow:0 -8px 24px rgba(35,31,32,.18);
-  }
-  .mobile-guide-back:focus-visible{outline:3px solid #e0b29b;outline-offset:-4px}
 }
 </style>
+<link rel="stylesheet" href="guide.css?v=2">
 </head>
 <body>
-<div class="toolbar"><strong>IME Automation · ROI Analysis Guide</strong><a class="guide-back" href="index.html" aria-label="Return to the IME Automation website">← Back to IME</a><button type="button" onclick="window.print()">Print / Save as PDF</button></div>
-<a class="mobile-guide-back" href="index.html">← Back to the IME website</a>
+<div class="toolbar"><strong>ROI Analysis Guide</strong><a href="index.html#roi">← Back to IME</a><button type="button" onclick="window.print()">Print / Save as PDF</button></div>
+<a class="mobile-back" href="index.html#roi">← Back to the IME website</a>
 <main class="document">
 <section class="page cover">
-<div class="brand-mark"><img src="img-f948b73e7f9d8e3a.png" alt="IME Automation"></div><p class="kicker">A STEP-BY-STEP GUIDE</p>
+<div class="cover-head"><img class="cover-logo" src="img-f948b73e7f9d8e3a.png" alt="IME Automation">
+<p class="kicker">A STEP-BY-STEP GUIDE</p>
 <h1>Understanding Your Automation ROI</h1>
-<p class="subtitle">A practical guide to building a manufacturing business case</p>
-<div class="rule"></div>
+<p class="subtitle">A practical guide to building a manufacturing business case</p></div>
+<img class="cover-photo" src="img-0981532dfa8d3747.jpg" alt="A robotic case-packing cell built by IME Automation">
+<div class="cover-band"><strong>We listen. We build it. We stand behind it.</strong><span>IME Automation · Toquerville, Utah · (435) 414-1194 · info@imeautomation.com</span></div>
+</section>
+<section class="page">
+<p class="kicker">BEFORE YOU BEGIN</p>
+<h2>Start with what you know</h2>
 <p class="lede">You know your operation. This guide helps you turn that knowledge into a clear picture of what an automation project could mean for the business.</p>
 <p>Considering automation usually starts with a real operating challenge: a job that is hard to staff, a process that limits production, quality that is difficult to keep consistent, or work that puts people at risk. The next question is whether changing that process makes good business sense.</p>
 <p>That is the goal of the IME ROI Analysis. It brings the project cost, the way the process runs today, the improvements you expect and the costs of running the new system into one place. The result is a business case you can discuss with your team and your leadership.</p>
@@ -88,8 +60,8 @@ tbody tr:nth-child(even){background:#fbfaf8}
 <li>Review the numbers with the people who know the operation and the business.</li>
 </ul>
 <p>Take it one step at a time. You can begin with an early planning estimate and improve the analysis as the project takes shape.</p>
-<p class="small" style="margin-top:28px">A companion to the IME Automation ROI Analysis.</p>
-<div class="page-foot"><span>IME AUTOMATION&nbsp; | &nbsp;ROI &amp; BUSINESS CASE</span><span>01</span></div>
+<p class="small">A companion to the IME Automation ROI Analysis.</p>
+<div class="page-foot"><span>IME AUTOMATION&nbsp; | &nbsp;ROI &amp; BUSINESS CASE</span><span>02</span></div>
 </section>
 <section class="page">
 <p class="kicker">STEP 1 / THE PROJECT INVESTMENT</p><h2>Start with what the project will cost</h2>
@@ -100,7 +72,7 @@ tbody tr:nth-child(even){background:#fbfaf8}
 <ul><li>Check whether guarding, tooling, controls, commissioning and installation are already included.</li><li>Ask what your facility or team will need to provide.</li><li>Keep one-time project costs separate from annual operating costs.</li><li>If the scope changes, update the cost and revisit the benefits tied to that scope.</li></ul>
 <div class="callout"><strong>If you are unsure, pause and check the scope.</strong>It is easy to count the same item twice—or to leave out a cost that matters. A quick review of the quote and customer responsibilities can prevent both.</div>
 <p><strong>Your first checkpoint:</strong> You should have one project investment figure, a clear understanding of what it includes, and a short list of any additional customer-side costs.</p>
-<div class="page-foot"><span>IME AUTOMATION&nbsp; | &nbsp;ROI &amp; BUSINESS CASE</span><span>02</span></div>
+<div class="page-foot"><span>IME AUTOMATION&nbsp; | &nbsp;ROI &amp; BUSINESS CASE</span><span>03</span></div>
 </section>
 <section class="page">
 <p class="kicker">STEP 2 / TODAY'S PROCESS</p><h2>Get a clear picture of the work today</h2>
@@ -116,7 +88,7 @@ tbody tr:nth-child(even){background:#fbfaf8}
 <h3>What if there is no labor being replaced?</h3><p>That is perfectly fine. Some automation projects create room for more production, help meet demand, or reduce the need to hire additional people in the future. If the project does not replace or release existing labor, do not invent a labor-saving number. Build the case around the benefits that actually apply.</p>
 <div class="callout"><strong>Keep the comparison fair.</strong>For example, do not compare staffing at one station with production for an entire line unless the connection is clear. The goal is a useful picture of the process—not a perfect data study.</div>
 <p><strong>Your checkpoint:</strong> You should be able to explain what work is being evaluated, how it runs today, and which facts are measured versus estimated.</p>
-<div class="page-foot"><span>IME AUTOMATION&nbsp; | &nbsp;ROI &amp; BUSINESS CASE</span><span>03</span></div>
+<div class="page-foot"><span>IME AUTOMATION&nbsp; | &nbsp;ROI &amp; BUSINESS CASE</span><span>04</span></div>
 </section>
 <section class="page">
 <p class="kicker">STEP 3 / WHAT COULD IMPROVE?</p><h2>Choose the benefits that fit your project</h2>
@@ -134,11 +106,11 @@ tbody tr:nth-child(even){background:#fbfaf8}
 <h3>Be careful not to count the same improvement twice</h3><p>If better uptime creates more production, do not also count those same recovered hours as a separate labor saving. If a safety estimate already includes lost-time and replacement labor, do not repeat those costs under overtime or disruption. Give each benefit its own clear meaning.</p>
 <div class="callout"><strong>More machine capacity is not automatically more revenue.</strong>Connect added output to customer demand, a production constraint and the financial value of the product. If the business cannot use the extra capacity, describe the operational benefit without assigning it sales value.</div>
 <p><strong>Your checkpoint:</strong> You should have a short list of benefits that matter to this project, with a source or explanation for each estimate.</p>
-<div class="page-foot"><span>IME AUTOMATION&nbsp; | &nbsp;ROI &amp; BUSINESS CASE</span><span>04</span></div>
+<div class="page-foot"><span>IME AUTOMATION&nbsp; | &nbsp;ROI &amp; BUSINESS CASE</span><span>05</span></div>
 </section>
 <section class="page">
 <p class="kicker">STEP 4 / RUNNING COSTS AND SAFETY</p><h2>Include what it takes to operate the system</h2>
-<p>An automation project may have costs after installation. Add the annual costs that apply to your system, but first check that they are not already included in the IME quote or another calculator entry.</p>
+<p>An automation project may have costs after installation. Add the annual costs that apply to your system, but first check that they are not already included in the IME quote or another ROI Analysis entry.</p>
 <table><thead><tr><th>Cost to consider</th><th>Examples</th></tr></thead><tbody>
 <tr><td>Customer-side setup</td><td>Facility work, utilities, air, network or floor preparation outside the quote.</td></tr>
 <tr><td>Training and changeover</td><td>Operator and maintenance training, transition time and startup support.</td></tr>
@@ -151,7 +123,7 @@ tbody tr:nth-child(even){background:#fbfaf8}
 <p><strong>Option B — Estimate expected risk cost.</strong> If incidents are rare but the hazard is known, estimate how often an incident might occur, the financial cost of an incident, and how much the project could reduce that exposure. For example, 0.10 incidents per year means an average of one incident in ten years. Be prepared to explain where each assumption came from.</p>
 <div class="callout"><strong>Use one method for each exposure—not both.</strong>Avoid counting the same risk through incident history and an expected-cost estimate. Do not assign a dollar value to human life, rely on speculative fines or legal costs, or assume insurance premiums will fall without confirmation from the insurer. If the safety improvement is important but cannot be responsibly quantified, include it as a strategic consideration.</div>
 <p><strong>Your checkpoint:</strong> You should have the recurring costs that apply, plus a clear note about any safety benefit you can support—or why it should remain a non-financial consideration.</p>
-<div class="page-foot"><span>IME AUTOMATION&nbsp; | &nbsp;ROI &amp; BUSINESS CASE</span><span>05</span></div>
+<div class="page-foot"><span>IME AUTOMATION&nbsp; | &nbsp;ROI &amp; BUSINESS CASE</span><span>06</span></div>
 </section>
 <section class="page">
 <p class="kicker">STEP 5 / MAKING SENSE OF THE RESULTS</p><h2>Let the numbers tell the story</h2>
@@ -168,7 +140,7 @@ tbody tr:nth-child(even){background:#fbfaf8}
 <h3>When finance gets involved</h3><p>The discount rate is the return threshold or cost of capital your organization wants to use. Tax and depreciation can affect a formal investment analysis, and their treatment varies by company and project. The ROI analysis tax and depreciation inputs are planning assumptions; ask finance to confirm the approved method before using them for a capital decision.</p>
 <div class="callout"><strong>Think of the result as a well-informed estimate, not a promise.</strong>A strong business case makes the assumptions visible. It also shows how the outcome changes when an estimate turns out differently than expected.</div>
 <p><strong>Your checkpoint:</strong> You should understand the main result, know which assumptions have the greatest influence, and be ready to explain where those assumptions came from.</p>
-<div class="page-foot"><span>IME AUTOMATION&nbsp; | &nbsp;ROI &amp; BUSINESS CASE</span><span>06</span></div>
+<div class="page-foot"><span>IME AUTOMATION&nbsp; | &nbsp;ROI &amp; BUSINESS CASE</span><span>07</span></div>
 </section>
 <section class="page">
 <p class="kicker">STEP 6 / REVIEW AND NEXT STEPS</p><h2>Bring the right people into the conversation</h2>
@@ -187,11 +159,15 @@ tbody tr:nth-child(even){background:#fbfaf8}
 <tr><td>Safety</td><td>The hazard being addressed, safeguards and the basis for any estimated risk reduction.</td></tr>
 <tr><td>Finance and leadership</td><td>Cost assumptions, cash-flow treatment, return expectations and approval requirements.</td></tr>
 </tbody></table>
+<div class="page-foot"><span>IME AUTOMATION&nbsp; | &nbsp;ROI &amp; BUSINESS CASE</span><span>08</span></div>
+</section>
+<section class="page">
 <h3>A simple labor example</h3><p>Suppose 3 people work on a process, across 2 shifts, 8 hours per shift, 250 days a year. At a fully burdened labor cost of $42 per hour:</p>
 <div class="callout"><strong>3 × 2 × 8 × 250 × $42 = $504,000 per year</strong>This is the current annual labor cost associated with the process. It is a starting point—not an automatic savings figure. The actual financial benefit depends on which work changes, how reliably the system runs, whether people are redeployed or positions are avoided, and what portion of the value the business can retain.</div>
 <h3>What a useful first analysis looks like</h3><p>It may not answer every question, and that is okay. It should help your team see whether the opportunity deserves a closer look, what the potential business value may be, and what needs to be validated before making a capital commitment. That is real progress.</p>
 <p class="small">The IME ROI Analysis is a planning tool. Confirm project scope, operating assumptions, technical feasibility, safety and financial treatment with the appropriate people before making a capital decision.</p>
-<div class="page-foot"><span>IME AUTOMATION&nbsp; | &nbsp;ROI &amp; BUSINESS CASE</span><span>07</span></div>
+<div class="contact-card"><h3>Talk it through with an IME engineer</h3><p>Bring the process, the problem or the opportunity you have in mind. A rough description is enough to start.</p><ul><li><a href="tel:+14354141194">(435) 414-1194</a></li><li><a href="mailto:info@imeautomation.com">info@imeautomation.com</a></li><li><a href="https://www.imeautomation.com">imeautomation.com</a></li></ul></div>
+<div class="page-foot"><span>IME AUTOMATION&nbsp; | &nbsp;ROI &amp; BUSINESS CASE</span><span>09</span></div>
 </section>
 </main>
 </body>
