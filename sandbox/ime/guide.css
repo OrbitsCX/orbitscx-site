@@ -82,8 +82,13 @@
 .document :is(.callout,tbody tr){background:#fff}
 .document .where{margin:12px 0;padding:8px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:#2f4d70}
 
-/* Reflection pieces */
-.document .callout .q{display:block;margin-top:6px}
-.document .write{margin:12px 0 16px}
-.document .write strong{display:block;color:#0e1419}
-.document .write span{display:block;height:30px;border-bottom:1px solid #9a938d}
+/* White paper pieces */
+.document .quote{margin:20px 0;padding:14px 0;border-top:2px solid #a9705a;border-bottom:1px solid var(--line);color:#2f4d70;font:700 19px/1.4 Archivo,sans-serif}
+.document sup a{color:#2f4d70;text-decoration:none;font-weight:700}
+.document .sources{margin-top:22px;font-size:13px}
+.document .sources h3{margin:0 0 6px;font-size:14px}
+.document .sources ol{margin:0;padding-left:18px}
+.document .sources li{margin:0 0 3px}
+@media print{.document .quote{margin:12px 0;padding:10px 0;font-size:16px}}
+/* the paper has room for a more comfortable reading size on paper */
+@media print{.document.paper .page p{font-size:15px;line-height:1.62}.document.paper .page .quote{font-size:18px}.document.paper .page .sources,.document.paper .page .sources li{font-size:12.5px}}
