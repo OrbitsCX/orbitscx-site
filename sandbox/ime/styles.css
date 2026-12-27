@@ -1588,9 +1588,9 @@ section.alt{background:var(--wash)}
 .roi-badge.long{color:#2f4d70;background:rgba(71,106,149,.1);border-color:rgba(71,106,149,.28)}
 .roi-badge.slow{color:#7a3b2a;background:rgba(180,70,40,.08);border-color:rgba(180,70,40,.22)}
 .roi-summary{font-size:16px;line-height:1.5;color:var(--mut,#655f5a);margin:0 0 18px;max-width:36em}
-.roi-actions{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 22px}
-.roi-actions .btn{padding:11px 18px;font-size:14px}
-.roi-actions .btn.ghost{color:var(--ink)!important}
+
+
+
 
 .roi-scenarios,.roi-break-even{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
 .scenario-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -1617,7 +1617,7 @@ section.alt{background:var(--wash)}
   body.print-roi #facility,
   body.print-roi #contact,
   body.print-roi .roi-in,
-  body.print-roi .roi-actions,
+  body.print-roi .report-card,
   body.print-roi #roi .head p,
   body.print-roi details summary{
     display:none!important;
@@ -4617,18 +4617,18 @@ box-shadow:
 .nsh{background:radial-gradient(circle,rgba(0,0,0,.8) 0 34%,rgba(0,0,0,0) 70%)}
 
 /* v315 — primary calls to action are copper; blue stays for small interface details */
-:is(a.btn,button.btn[type="submit"],#roiPrint,header .bar nav a.btn):not(.ghost):not([data-product]):not(#hcSign):not(.hc-signbtn):not(#z1):not(#z2):not(#hcDialog .btn){
+:is(a.btn,button.btn[type="submit"],header .bar nav a.btn):not(.ghost):not([data-product]):not(#hcSign):not(.hc-signbtn):not(#z1):not(#z2):not(#hcDialog .btn){
  color:#fff!important;
  background:linear-gradient(180deg,#486e9d 0,#3c5c83 100%)!important;
  border:1px solid #2f4766!important;
  box-shadow:0 1px 0 rgba(255,255,255,.22) inset,0 8px 22px rgba(60,92,131,.28)!important;
  text-shadow:0 1px 0 rgba(0,0,0,.18)}
-:is(a.btn,button.btn[type="submit"],#roiPrint,header .bar nav a.btn):not(.ghost):not([data-product]):not(#hcSign):not(.hc-signbtn):not(#z1):not(#z2):not(#hcDialog .btn):hover{
+:is(a.btn,button.btn[type="submit"],header .bar nav a.btn):not(.ghost):not([data-product]):not(#hcSign):not(.hc-signbtn):not(#z1):not(#z2):not(#hcDialog .btn):hover{
  color:#fff!important;
  background:linear-gradient(180deg,#3f6088 0,#2f4766 100%)!important;
  border-color:#263a52!important;
  box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 12px 28px rgba(47,71,102,.34)!important}
-:is(a.btn,button.btn[type="submit"],#roiPrint,header .bar nav a.btn):not(.ghost):not([data-product]):not(#hcSign):not(.hc-signbtn):not(#z1):not(#z2):not(#hcDialog .btn):focus-visible{outline:3px solid #aabfd8;outline-offset:2px}
+:is(a.btn,button.btn[type="submit"],header .bar nav a.btn):not(.ghost):not([data-product]):not(#hcSign):not(.hc-signbtn):not(#z1):not(#z2):not(#hcDialog .btn):focus-visible{outline:3px solid #aabfd8;outline-offset:2px}
 
 /* v316 — let the building's copper and sandstone tones show, and echo them in the copy */
 #facility .facility-wrap>img{filter:saturate(1.16) contrast(1.04)}
@@ -6932,10 +6932,6 @@ html.hero-ready.from-splash .hero-stage .hero-type h1 span:nth-child(3){animatio
   color:var(--ink,#231f20);
 }
 
-/* Results: one primary action weight already on .btn — keep report dominant */
-#roi .roi-out .roi-actions .btn{
-  box-shadow:0 8px 20px rgba(71,106,149,.22);
-}
 #roi .roi-tag[data-state=yours],
 #roi .roi-banner[data-state=yours] ~ * .roi-tag{
   /* tag text handled in JS */
@@ -7149,29 +7145,6 @@ html.hero-ready.from-splash .hero-stage .hero-type h1 span:nth-child(3){animatio
   max-width:none !important;
   width:100% !important;
 }
-
-/* Report button: the centerpiece CTA. Ink panel + copper button, larger and animated so it outranks every other button. */
-#roi .roi-out .roi-actions.roi-actions-hero{display:block;margin:6px 0 26px;padding:18px 18px 20px;background:var(--ink);border-top:4px solid var(--sand);box-shadow:0 18px 40px rgba(35,31,32,.22)}
-#roi .roi-cta-kicker{display:block;margin:0 0 12px;font:800 13px/1 Archivo,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#dd9f7e}
-#roi .roi-out .roi-actions #roiPrint{position:relative;overflow:hidden;display:flex;align-items:center;gap:16px;width:100%;padding:20px 22px;font:800 20px/1.15 Archivo,sans-serif;text-align:left;cursor:pointer;border-radius:0;
- background:linear-gradient(180deg,#5880b2 0,#446793 100%)!important;border:1px solid #aabfd8!important;
- box-shadow:0 1px 0 rgba(255,255,255,.3) inset,0 0 0 4px rgba(78,118,169,.28),0 14px 30px rgba(0,0,0,.35)!important;
- transition:transform .2s ease,box-shadow .2s ease}
-#roi .roi-cta-text{flex:1;display:block}
-#roi .roi-cta-text small{display:block;margin-top:5px;font:600 16px/1.2 "Source Sans 3",system-ui,sans-serif;color:#cedae9;text-shadow:none}
-#roi .roi-cta-ico{flex:none;width:34px;height:34px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-#roi .roi-cta-arrow{flex:none;width:28px;height:28px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease}
-#roi .roi-out .roi-actions #roiPrint::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-20deg);animation:roiShine 4.5s ease-in-out 1.5s infinite;pointer-events:none}
-@keyframes roiShine{0%,60%{left:-40%}100%{left:130%}}
-@media (hover:hover){
- #roi .roi-out .roi-actions #roiPrint:hover{transform:translateY(-2px);background:linear-gradient(180deg,#668bb8 0,#4a71a1 100%)!important;box-shadow:0 1px 0 rgba(255,255,255,.3) inset,0 0 0 4px rgba(131,161,198,.4),0 20px 40px rgba(0,0,0,.45)!important}
- #roi .roi-out .roi-actions #roiPrint:hover .roi-cta-arrow{transform:translateX(5px)}
-}
-#roi .roi-out .roi-actions #roiPrint:active{transform:translateY(1px)}
-#roi .roi-out .roi-actions #roiPrint:focus-visible{outline:3px solid #fff;outline-offset:3px}
-@media(max-width:560px){#roi .roi-out .roi-actions #roiPrint{padding:16px;font-size:17px;gap:12px}#roi .roi-cta-ico{width:28px;height:28px}#roi .roi-cta-text small{font-size:16px}}
-@media(prefers-reduced-motion:reduce){#roi .roi-out .roi-actions #roiPrint::after{animation:none;display:none}#roi .roi-out .roi-actions #roiPrint,#roi .roi-cta-arrow{transition:none}}
-@media print{.roi-actions.roi-actions-hero{display:none!important}}
 
 /* Shared cue */
 ime-cue{display:inline-flex;align-items:center;gap:8px;font:700 13px/1 Archivo,"Source Sans 3",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#e8c4b0;white-space:nowrap;pointer-events:none;opacity:0;transform:translateY(5px);transition:opacity .22s ease,transform .26s cubic-bezier(.2,.7,.2,1)}
@@ -8122,11 +8095,34 @@ box-shadow:0 0 0 5px rgba(71,106,149,.16),0 8px 18px rgba(14,20,25,.2),inset 0 1
 .guide-card-copy strong{font:800 22px/1.2 Archivo,sans-serif;letter-spacing:-.01em;color:#0e1419}
 .guide-card-meta{font-size:14px;color:#655f5a}
 .guide-card-action{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 24px;border-radius:999px;background:linear-gradient(180deg,#54779f,#304d68);color:#fff;font:700 15px Archivo,sans-serif;white-space:nowrap}
-.guide-card--roi{grid-template-columns:96px minmax(0,1fr);max-width:640px}
-.guide-card--roi .guide-card-action{grid-column:2;justify-self:start}
+
+
 @media(max-width:700px){
-  .guide-card,.guide-card--roi{grid-template-columns:76px minmax(0,1fr);gap:16px;padding:20px 18px;align-items:start}
+  .guide-card{grid-template-columns:76px minmax(0,1fr);gap:16px;padding:20px 18px;align-items:start}
   .guide-card-copy strong{font-size:19px}
-  .guide-card-action,.guide-card--roi .guide-card-action{grid-column:1/-1;justify-self:stretch}
+  .guide-card-action{grid-column:1/-1;justify-self:stretch}
 }
 @media(prefers-reduced-motion:reduce){.guide-card,.guide-card-cover{transition:none}.guide-card:hover{transform:none}}
+
+/* ROI intro: the guide tile spans both text columns, matching the planning tile */
+#roi .roi-guide-cta{grid-column:1/-1}
+
+/* Report tile: the visitor's own deliverable, sized to the results column */
+.report-card{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;column-gap:24px;row-gap:14px;width:100%;margin:6px 0 26px;padding:22px 24px;background:#0e1419;border:0;border-top:3px solid #a8745c;color:#fff;text-align:left;cursor:pointer;box-shadow:0 14px 34px rgba(35,31,32,.22);transition:transform .25s ease,box-shadow .25s ease}
+.report-card:hover{transform:translateY(-3px);box-shadow:0 22px 46px rgba(35,31,32,.32)}
+.report-card:focus-visible{outline:3px solid #476a95;outline-offset:3px}
+.report-card-page{grid-row:span 2;display:block;transform:rotate(-2deg);box-shadow:0 8px 20px rgba(0,0,0,.45);transition:transform .25s ease}
+.report-card:hover .report-card-page{transform:rotate(0)}
+.report-card-page svg{display:block;width:100%;height:auto}
+.report-card-copy{display:grid;gap:5px;font:400 16px/1.5 "Source Sans 3",system-ui,sans-serif;color:#cedae9}
+.report-card-kicker{font:800 13px Archivo,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#dd9f7e}
+.report-card-copy strong{font:800 22px/1.2 Archivo,sans-serif;letter-spacing:-.01em;color:#fff}
+.report-card-action{justify-self:start;display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 24px;border-radius:999px;background:linear-gradient(180deg,#5880b2,#446793);border:1px solid #aabfd8;font:700 15px Archivo,sans-serif}
+@media(max-width:560px){
+  .report-card{grid-template-columns:64px minmax(0,1fr);column-gap:14px;align-items:start;padding:20px 16px}
+  .report-card-page{grid-row:auto}
+  .report-card-copy strong{font-size:19px}
+  .report-card-action{grid-column:1/-1;justify-self:stretch;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){.report-card,.report-card-page{transition:none}.report-card:hover{transform:none}}
+@media print{.report-card{display:none!important}}
