@@ -574,8 +574,7 @@ function printReport(){
   if(!w){alert("Your browser blocked the report. Allow pop-ups for this page, then try again.");return;}
   var taxOn=!!r.useTax, tag=taxOn?"After-tax view":"Pre-tax view";
   var isExample=!!(window.roiIsEdited&&!window.roiIsEdited()&&r.initial>0);
-  var logoEl=document.querySelector('header img[alt="IME Automation"]');
-  var logo=logoEl?logoEl.src:"";
+  var logo=new URL("img-f948b73e7f9d8e3a.png",document.baseURI).href;
   var chartSvg=$("chart")?$("chart").outerHTML:"";
   var tblHtml=$("tbl")?$("tbl").outerHTML:"";
   function val(id){var el=$(id);return el?String(el.value||"").trim():"";}
