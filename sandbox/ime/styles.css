@@ -4510,16 +4510,9 @@ box-shadow:
   #line .scope-stages li:not(:last-child)::after{width:12px}
 }
 
-/* v264: Project Journey steps read as clickable: small copper "+" badge on each node, brighter hint */
-#project-journey .journey-node::after{content:"+";position:absolute;right:-9px;bottom:-7px;z-index:5;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(155deg,#c98a72,#a9705a);color:#fff;font:700 18px/1 Archivo,Arial,sans-serif;box-shadow:0 0 0 3px #0e1419,0 4px 10px rgba(0,0,0,.45);transition:transform .25s cubic-bezier(.22,.8,.24,1),background .2s}
-#project-journey .journey-step:hover .journey-node::after,#project-journey .journey-step:focus-visible .journey-node::after{transform:scale(1.12);background:linear-gradient(155deg,#d9a28f,#b87a62)}
-#project-journey .journey-step[aria-selected="true"] .journey-node::after{content:"\2212";background:#fff;color:#a9705a}
+/* v264: brighter hint on Project Journey steps */
 #project-journey .journey-step:hover .journey-card strong{color:#d9ab96}
 #project-journey .journey-foot{color:rgba(225,239,247,.82);font-size:13px}
-@media(max-width:760px){#project-journey .journey-node::after{width:22px;height:22px;right:-7px;bottom:-5px;font-size:16px}}
-
-/* v567: Remove the decorative plus/minus badges from Project Journey nodes. The steps remain clickable tabs; the existing hover, focus, and footer cues communicate interaction. */
-#project-journey .journey-node::after{content:none!important;display:none!important}
 
 /* v268: connected-system strip becomes a phased-vision strip (build all at once or in phases) */
 .sys-phases{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -8143,10 +8136,6 @@ box-shadow:0 0 0 5px rgba(71,106,149,.16),0 8px 18px rgba(14,20,25,.2),inset 0 1
     background-color:rgba(191,132,62,.055) !important;
     box-shadow:0 0 0 1px var(--ime-info-edge),var(--ime-info-glow) !important;
   }
-  #services .svc-capability:hover .ico{
-    border-color:#dab070 !important;
-    box-shadow:0 0 22px rgba(191,132,62,.3),inset 0 1px 3px rgba(255,255,255,.32) !important;
-  }
 }
 #services .svc-capability:focus-visible{
   background-color:rgba(191,132,62,.055) !important;
@@ -8259,7 +8248,50 @@ ime-cue::after{
 }
 @media(prefers-reduced-motion:reduce){
   ime-cue{transition:none !important}
-  #services .svc-capability:hover .ico,
-  #services .svc-capability:focus-visible .ico{filter:none}
 }
 
+/* v647 — OrbitsCX light-up: round badges and action pills glow gold on hover or keyboard focus. */
+:root{
+  --ime-lit-fill:radial-gradient(circle at 32% 28%,rgba(255,255,255,.55),rgba(255,255,255,.12) 20%,transparent 44%),radial-gradient(circle at 50% 52%,#f2c142 0%,#bf843e 34%,#a85426 60%,#5c2618 84%,#1a110d 100%);
+  --ime-lit-halo:0 0 0 2px rgba(218,176,112,.6),0 0 0 9px rgba(218,176,112,.12),0 0 40px 8px rgba(191,132,62,.45);
+  --ime-pill-fill:radial-gradient(120% 140% at 0% 50%,rgba(191,132,62,.42),transparent 55%),linear-gradient(160deg,#3e1a13 0%,#1a110d 100%);
+  --ime-pill-halo:0 14px 30px rgba(0,0,0,.35),0 0 30px rgba(191,132,62,.45),inset 0 1px 0 rgba(255,255,255,.12);
+}
+#services .svc-capability .ico::after,
+#project-journey .journey-node::after{
+  content:"";
+  position:absolute;
+  inset:-3px;
+  border-radius:50%;
+  background:var(--ime-lit-fill);
+  box-shadow:var(--ime-lit-halo);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .45s cubic-bezier(.16,1,.3,1);
+}
+#project-journey .journey-node{isolation:isolate}
+#project-journey .journey-node::after{z-index:-1}
+#services .svc-capability .ico svg *{transition:stroke .45s ease}
+#project-journey .journey-node b{transition:color .45s ease}
+.guide-card-action,
+.report-card-action{transition:background .35s ease,box-shadow .35s ease,color .25s ease !important}
+@media(hover:hover){
+  #services .svc-capability:hover .ico::after,
+  #project-journey .journey-step:hover .journey-node::after{opacity:1}
+  #services .svc-capability:hover .ico svg *{stroke:#1a110d}
+  #project-journey .journey-track .journey-step:hover .journey-node b{color:#1a110d !important;-webkit-text-fill-color:#1a110d !important;text-shadow:none !important}
+  .guide-card:hover .guide-card-action,
+  .report-card:hover .report-card-action{background:var(--ime-pill-fill) !important;box-shadow:0 0 0 1px rgba(218,176,112,.72),var(--ime-pill-halo) !important;color:#fff0d9 !important}
+  .roi-badge[aria-haspopup]:hover{background:var(--ime-pill-fill) !important;box-shadow:0 0 0 1px rgba(218,176,112,.72),var(--ime-pill-halo) !important;color:#fff0d9 !important}
+}
+#services .svc-capability:focus-visible .ico::after,
+#project-journey .journey-step:focus-visible .journey-node::after{opacity:1}
+#services .svc-capability:focus-visible .ico svg *{stroke:#1a110d}
+#project-journey .journey-track .journey-step:focus-visible .journey-node b{color:#1a110d !important;-webkit-text-fill-color:#1a110d !important;text-shadow:none !important}
+.guide-card:focus-visible .guide-card-action,
+.report-card:focus-visible .report-card-action,
+.roi-badge[aria-haspopup]:focus-visible{background:var(--ime-pill-fill) !important;box-shadow:0 0 0 1px rgba(218,176,112,.72),var(--ime-pill-halo) !important;color:#fff0d9 !important}
+@media(prefers-reduced-motion:reduce){
+  #services .svc-capability .ico::after,
+  #project-journey .journey-node::after{transition:none}
+}
