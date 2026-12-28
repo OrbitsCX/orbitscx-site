@@ -8211,3 +8211,46 @@ box-shadow:0 0 0 5px rgba(71,106,149,.16),0 8px 18px rgba(14,20,25,.2),inset 0 1
   .guide-card:hover{transform:none !important}
 }
 
+/* v645 — illuminate the actual Explore / Close action badge, not only its parent tile. */
+ime-cue{
+  position:relative;
+  padding:10px 15px;
+  border:1px solid rgba(218,176,112,.34);
+  border-radius:999px;
+  background:rgba(14,20,25,.88);
+  color:#f0d0ad !important;
+  box-shadow:0 8px 20px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.08);
+  transition:opacity .22s ease,transform .26s cubic-bezier(.2,.7,.2,1),background .3s ease,border-color .3s ease,box-shadow .35s ease,color .25s ease !important;
+}
+ime-cue::after{
+  filter:brightness(1.25);
+}
+@media(hover:hover){
+  #services .svc-capability:hover ime-cue,
+  #services .svc-capability:focus-visible ime-cue,
+  #products .tile:hover ime-cue,
+  #products .tile:focus-visible ime-cue,
+  #project-journey .journey-step:hover ime-cue,
+  #project-journey .journey-step:focus-visible ime-cue{
+    transform:translateY(-2px) !important;
+    background:linear-gradient(155deg,#3a2a20 0%,#17110d 100%) !important;
+    border-color:rgba(218,176,112,.6) !important;
+    color:#f4d7b5 !important;
+    box-shadow:0 16px 36px rgba(0,0,0,.32),0 4px 12px rgba(169,112,90,.18),0 0 24px rgba(191,132,62,.24),inset 0 1px 0 rgba(255,255,255,.12) !important;
+  }
+  #services .svc-capability:hover .ico,
+  #services .svc-capability:focus-visible .ico{
+    filter:drop-shadow(0 0 12px rgba(218,176,112,.55)) brightness(1.12);
+  }
+}
+#services .svc-capability:focus-visible ime-cue,
+#products .tile:focus-visible ime-cue,
+#project-journey .journey-step:focus-visible ime-cue{
+  border-color:rgba(218,176,112,.6) !important;
+}
+@media(prefers-reduced-motion:reduce){
+  ime-cue{transition:none !important}
+  #services .svc-capability:hover .ico,
+  #services .svc-capability:focus-visible .ico{filter:none}
+}
+
