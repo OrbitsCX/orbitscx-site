@@ -8195,8 +8195,8 @@ ime-cue::after{
 
 /* v647 — OrbitsCX light-up: round badges and action pills glow gold on hover or keyboard focus. */
 :root{
-  --ime-lit-fill:radial-gradient(circle at 32% 28%,rgba(255,255,255,.55),rgba(255,255,255,.12) 20%,transparent 44%),radial-gradient(circle at 50% 52%,#f2c142 0%,#bf843e 34%,#a85426 60%,#5c2618 84%,#1a110d 100%);
-  --ime-lit-halo:0 0 0 2px rgba(218,176,112,.45),0 0 18px 2px rgba(191,132,62,.25);
+  --ime-lit-fill:radial-gradient(circle at 32% 28%,rgba(255,255,255,.34),rgba(255,255,255,.07) 20%,transparent 44%),radial-gradient(circle at 50% 52%,#d4a345 0%,#a87438 34%,#8c4722 60%,#4c2014 84%,#1a110d 100%);
+  --ime-lit-halo:0 0 0 2px rgba(218,176,112,.35),0 0 10px 1px rgba(191,132,62,.16);
   --ime-pill-fill:radial-gradient(120% 140% at 0% 50%,rgba(191,132,62,.42),transparent 55%),linear-gradient(160deg,#3e1a13 0%,#1a110d 100%);
   --ime-pill-halo:0 8px 18px rgba(0,0,0,.28),0 0 14px rgba(191,132,62,.22),inset 0 1px 0 rgba(255,255,255,.1);
 }
