@@ -11,32 +11,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--ink:#231f20;--blue:#2f4d70;--blue2:#476a95;--sand:#a9705a;--paper:#fff;--wash:#f3f1ee;--line:#dcd8d3;--mut:#5b5754}
-*{box-sizing:border-box}body{margin:0;background:#e9e7e3;color:var(--ink);font:16px/1.55 "Source Sans 3",Arial,sans-serif}
-.kicker{font:700 13px Archivo,sans-serif;letter-spacing:.13em;color:var(--blue2);text-transform:uppercase;margin:0 0 20px}
-h1,h2,h3{font-family:Archivo,Arial,sans-serif;line-height:1.12;letter-spacing:-.025em}
-h1{font-size:44px;margin:0 0 12px}h2{font-size:30px;margin:0 0 14px}h3{font-size:17px;color:var(--blue);margin:24px 0 7px}
-.subtitle{font-size:20px;color:var(--blue);margin:0 0 25px}
-p{margin:0 0 12px}ul{padding-left:20px;margin:8px 0 18px}li{padding-left:3px;margin:0 0 7px}
-.callout{margin:20px 0;padding:16px 18px;background:#fbfaf8;border:1px solid var(--line);border-left:4px solid var(--sand)}
-.callout strong{display:block;color:var(--blue);font-family:Archivo,sans-serif;margin-bottom:5px}
-table{width:100%;border-collapse:collapse;margin:16px 0 20px;font-size:14px;line-height:1.4}
-th{background:var(--blue);color:#fff;text-align:left;font:700 13px Archivo,sans-serif}
-td,th{padding:10px 11px;vertical-align:top;border:1px solid var(--line)}
-tbody tr:nth-child(even){background:#fbfaf8}
-.small{font-size:13px;color:var(--mut)}
-@media(max-width:700px){h2{font-size:26px}table{font-size:13px}td,th{padding:7px}}
-@media(max-width:700px){
-  body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
-}
-</style>
-<link rel="stylesheet" href="guide.css?v=6">
+<link rel="stylesheet" href="guide.css?v=7">
 </head>
 <body>
 <div class="toolbar"><strong>Planning for Automation</strong><a href="index.html">← Back to IME</a><button type="button" onclick="window.print()">Print / Save as PDF</button></div>
 <a class="mobile-back" href="index.html">← Back to the IME website</a>
-<main class="document paper">
+<main class="document">
 <section class="page first">
 <header class="masthead"><div class="masthead-brand"><img class="masthead-logo" src="img-f948b73e7f9d8e3a.png" alt="IME Automation"><p>IME Automation · Toquerville, Utah<br>(435) 414-1194 · info@imeautomation.com</p></div>
 <p class="kicker">AN IME AUTOMATION WHITE PAPER</p>
@@ -47,21 +27,23 @@ tbody tr:nth-child(even){background:#fbfaf8}
 <p>Many manufacturers are already moving. U.S. installations of industrial robots rose 12% in 2025, to 38,400.<sup><a href="#sources">1</a></sup> Food and beverage plants alone increased theirs by 30%.</p>
 <p class="quote">Good manufacturers have two reasons to automate: to pull ahead and to protect their people. The ones who prepare early get to choose how.</p>
 <p>Some companies arrive here with a problem that keeps coming back. Others run well and want to stay in front. Many are a bit of both. This paper is written for all of them. It looks at automation as a competitive advantage, safety, the work of understanding your own operation and the decisions that make a project succeed.</p>
-<div class="page-foot"><span>IME AUTOMATION&nbsp; | &nbsp;PLANNING FOR AUTOMATION</span><span>01</span></div>
+<div class="page-foot"><span><img alt="IME Automation" src="img-f948b73e7f9d8e3a.png">Planning for Automation</span><span>01</span></div>
 </section>
 <section class="page">
 <p class="kicker">GETTING AHEAD</p><h2>Automation as a Competitive Advantage</h2>
 <p>The strongest time to automate is often while things are going well. You can pick the project, learn at your own pace and become the supplier customers choose first.</p>
 <p>A competitor can buy the same robot you can. The advantage comes from choosing what your customers will notice, and building toward it before others do. So the best starting point is their experience: how they order, what they wait for and where they wish a supplier could do more.</p>
 <p class="quote">Choose what your customers will notice, and build toward it.</p>
-<p><b>Speed.</b> Shorter lead times let a customer order later and carry less inventory.</p>
-<p><b>Flexibility.</b> Short runs and product variety, handled easily, open the door to work others turn away or price high.</p>
-<p><b>Consistency.</b> The same quality every time, with the data to show it, builds trust in demanding markets.</p>
-<p><b>Capacity.</b> Room to grow lets you say yes to a bigger program with confidence.</p>
-<p><b>People.</b> A team with time to solve problems keeps improving long after installation.</p>
+<ul class="edges">
+<li><b>Speed</b>Shorter lead times let a customer order later and carry less inventory.</li>
+<li><b>Flexibility</b>Short runs and product variety, handled easily, open the door to work others turn away or price high.</li>
+<li><b>Consistency</b>The same quality every time, with the data to show it, builds trust in demanding markets.</li>
+<li><b>Capacity</b>Room to grow lets you say yes to a bigger program with confidence.</li>
+<li><b>People</b>A team with time to solve problems keeps improving long after installation.</li>
+</ul>
 <p>Few companies need to lead on all five. One or two, chosen well, can guide which project comes first and what comes after it. Each project then adds to the last as your team gains skill and you learn more about how your processes run.</p>
 <div class="callout"><strong>A question to consider</strong>If your best customer could change one thing about working with you, what would it be?</div>
-<div class="page-foot"><span>IME AUTOMATION&nbsp; | &nbsp;PLANNING FOR AUTOMATION</span><span>02</span></div>
+<div class="page-foot"><span><img alt="IME Automation" src="img-f948b73e7f9d8e3a.png">Planning for Automation</span><span>02</span></div>
 </section>
 <section class="page">
 <p class="kicker">PEOPLE FIRST</p><h2>Safety and the workforce</h2>
@@ -72,7 +54,7 @@ tbody tr:nth-child(even){background:#fbfaf8}
 <p class="quote">A job that hurts is a job people leave.</p>
 <p>A robot cell brings hazards of its own, so safety has to be designed in from the first concept. The whole application needs a risk assessment: the robot, tooling, parts, guarding and the way people load it, clear faults and maintain it. This applies to collaborative robots too.</p>
 <div class="callout"><strong>A question to consider</strong>Which job in your plant would you hesitate to give a new hire, or a member of your own family?</div>
-<div class="page-foot"><span>IME AUTOMATION&nbsp; | &nbsp;PLANNING FOR AUTOMATION</span><span>03</span></div>
+<div class="page-foot"><span><img alt="IME Automation" src="img-f948b73e7f9d8e3a.png">Planning for Automation</span><span>03</span></div>
 </section>
 <section class="page">
 <p class="kicker">PREPARATION</p><h2>Understanding your own operation</h2>
@@ -84,7 +66,7 @@ tbody tr:nth-child(even){background:#fbfaf8}
 <p>This work sometimes points to a simpler first move, such as a fixture, a layout change or a repair. That is a good result. It also gives any later automation a steadier process to build on.</p>
 <p>Rough figures are fine at this stage. Mark which are measured and which are estimates, and tighten them as the decision gets closer. If you are planning ahead, note what each number will need to be in three years. The gap is your target.</p>
 <div class="callout"><strong>A question to consider</strong>What do your best operators know about the process that has never been written down?</div>
-<div class="page-foot"><span>IME AUTOMATION&nbsp; | &nbsp;PLANNING FOR AUTOMATION</span><span>04</span></div>
+<div class="page-foot"><span><img alt="IME Automation" src="img-f948b73e7f9d8e3a.png">Planning for Automation</span><span>04</span></div>
 </section>
 <section class="page">
 <p class="kicker">THE DECISION</p><h2>Deciding well and bringing people along</h2>
@@ -99,7 +81,7 @@ tbody tr:nth-child(even){background:#fbfaf8}
 <p>Before equipment is built, agree in writing what success means: production rate, quality, uptime, the products included, how the system will be tested and how changes to cost or schedule are approved. Bring operators and maintenance into the design while it can still change.</p>
 <p>Plan the startup with the same care. Decide who is on site, how you will keep shipping, who follows up on stops and who you call for support. Expect a ramp. The first weeks reveal things a design review cannot.</p>
 <div class="callout"><strong>A question to consider</strong>Who on your floor should see the first concept, and what would you most want them to challenge?</div>
-<div class="page-foot"><span>IME AUTOMATION&nbsp; | &nbsp;PLANNING FOR AUTOMATION</span><span>05</span></div>
+<div class="page-foot"><span><img alt="IME Automation" src="img-f948b73e7f9d8e3a.png">Planning for Automation</span><span>05</span></div>
 </section>
 <section class="page">
 <p class="kicker">WHERE IME FITS</p><h2>Start with what you know</h2>
@@ -107,7 +89,7 @@ tbody tr:nth-child(even){background:#fbfaf8}
 <p>For an early budget number, we can prepare a ROM (rough order of magnitude) estimate. A site visit puts experienced eyes on your floor. A proof of concept tests a difficult step. An Automation Master Plan looks across the whole operation and lays out a roadmap you can build in stages. These last three are paid work, typically credited toward the project if you move forward. For a defined scope, we provide a formal quote that we stand behind.</p>
 <div class="contact-card"><h3>Talk it through with an IME engineer</h3><p><strong>We listen. We build it. We stand behind it.</strong><br>Bring a problem, a goal or a question.</p><ul><li><a href="tel:+14354141194">(435) 414-1194</a></li><li><a href="mailto:info@imeautomation.com">info@imeautomation.com</a></li><li><a href="https://www.imeautomation.com">imeautomation.com</a></li></ul></div>
 <div class="sources" id="sources"><h3>Sources</h3><ol><li><a href="https://ifr.org/downloads/press_docs/EN-2026-SEP-24-IFR_Press_Release_WR-USA.pdf">International Federation of Robotics, September 2026</a></li><li><a href="https://www.bls.gov/news.release/osh.htm">U.S. Bureau of Labor Statistics, Employer-Reported Workplace Injuries and Illnesses, 2025</a></li><li><a href="https://www.themanufacturinginstitute.org/manufacturers-need-as-many-as-3-8-million-new-employees-by-2033/">The Manufacturing Institute and Deloitte, April 2024</a></li></ol></div>
-<div class="page-foot"><span>IME AUTOMATION&nbsp; | &nbsp;PLANNING FOR AUTOMATION</span><span>06</span></div>
+<div class="page-foot"><span><img alt="IME Automation" src="img-f948b73e7f9d8e3a.png">Planning for Automation</span><span>06</span></div>
 </section>
 </main>
 <a class="mobile-back" href="index.html" aria-label="Return to the IME Automation website">← Back to the IME website</a>
