@@ -8129,7 +8129,7 @@ box-shadow:0 0 0 5px rgba(71,106,149,.16),0 8px 18px rgba(14,20,25,.2),inset 0 1
 
 /* v644 — shared OrbitsCX-style illumination for interactive information tiles. */
 :root{
-  --ime-info-glow:0 28px 60px rgba(0,0,0,.45),0 0 48px rgba(191,132,62,.28),inset 0 1px 0 rgba(255,255,255,.08);
+  --ime-info-glow:0 14px 28px rgba(0,0,0,.34),0 0 16px rgba(191,132,62,.14),inset 0 1px 0 rgba(255,255,255,.06);
   --ime-info-edge:rgba(218,176,112,.6);
 }
 
@@ -8211,19 +8211,21 @@ box-shadow:0 0 0 5px rgba(71,106,149,.16),0 8px 18px rgba(14,20,25,.2),inset 0 1
   .guide-card:hover{transform:none !important}
 }
 
-/* v645 — illuminate the actual Explore / Close action badge, not only its parent tile. */
+/* v646 — match the OrbitsCX Physics of Business hero button's illuminated hover treatment. */
 ime-cue{
   position:relative;
-  padding:10px 15px;
-  border:1px solid rgba(218,176,112,.34);
+  padding:11px 16px;
+  border:1px solid rgba(218,176,112,.3);
   border-radius:999px;
-  background:rgba(14,20,25,.88);
+  background:linear-gradient(160deg,rgba(62,26,19,.88),rgba(26,17,13,.94));
   color:#f0d0ad !important;
-  box-shadow:0 8px 20px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.08);
-  transition:opacity .22s ease,transform .26s cubic-bezier(.2,.7,.2,1),background .3s ease,border-color .3s ease,box-shadow .35s ease,color .25s ease !important;
+  box-shadow:0 10px 24px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06);
+  text-shadow:0 1px 8px rgba(0,0,0,.35);
+  transition:opacity .22s ease,transform .35s cubic-bezier(.16,1,.3,1),background .35s ease,border-color .35s ease,box-shadow .35s ease,color .25s ease,text-shadow .25s ease !important;
 }
 ime-cue::after{
-  filter:brightness(1.25);
+  filter:brightness(1.35);
+  transition:filter .3s ease,transform .26s cubic-bezier(.2,.7,.2,1);
 }
 @media(hover:hover){
   #services .svc-capability:hover ime-cue,
@@ -8232,21 +8234,28 @@ ime-cue::after{
   #products .tile:focus-visible ime-cue,
   #project-journey .journey-step:hover ime-cue,
   #project-journey .journey-step:focus-visible ime-cue{
-    transform:translateY(-2px) !important;
-    background:linear-gradient(155deg,#3a2a20 0%,#17110d 100%) !important;
-    border-color:rgba(218,176,112,.6) !important;
-    color:#f4d7b5 !important;
-    box-shadow:0 16px 36px rgba(0,0,0,.32),0 4px 12px rgba(169,112,90,.18),0 0 24px rgba(191,132,62,.24),inset 0 1px 0 rgba(255,255,255,.12) !important;
+    transform:translateY(-3px) !important;
+    background:
+      radial-gradient(120% 140% at 0% 50%,rgba(191,132,62,.42),transparent 55%),
+      linear-gradient(160deg,#3e1a13 0%,#1a110d 100%) !important;
+    border-color:rgba(218,176,112,.72) !important;
+    color:#fff0d9 !important;
+    text-shadow:0 0 12px rgba(218,176,112,.42);
+    box-shadow:0 28px 60px rgba(0,0,0,.45),0 0 48px rgba(191,132,62,.28),inset 0 1px 0 rgba(255,255,255,.12) !important;
   }
-  #services .svc-capability:hover .ico,
-  #services .svc-capability:focus-visible .ico{
-    filter:drop-shadow(0 0 12px rgba(218,176,112,.55)) brightness(1.12);
+  #services .svc-capability:hover ime-cue::after,
+  #services .svc-capability:focus-visible ime-cue::after,
+  #products .tile:hover ime-cue::after,
+  #products .tile:focus-visible ime-cue::after,
+  #project-journey .journey-step:hover ime-cue::after,
+  #project-journey .journey-step:focus-visible ime-cue::after{
+    filter:brightness(1.8) drop-shadow(0 0 5px rgba(218,176,112,.75));
   }
 }
 #services .svc-capability:focus-visible ime-cue,
 #products .tile:focus-visible ime-cue,
 #project-journey .journey-step:focus-visible ime-cue{
-  border-color:rgba(218,176,112,.6) !important;
+  border-color:rgba(218,176,112,.72) !important;
 }
 @media(prefers-reduced-motion:reduce){
   ime-cue{transition:none !important}
