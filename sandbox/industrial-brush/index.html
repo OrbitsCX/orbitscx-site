@@ -1,5 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="https://industrialbrush.com/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
 <title>Industrial Brush Corporation: concept site</title><style>
 :root{--red:#d0112b;--ink:#1f2123;--paper:#f4f1ec;--mute:#5b5d61}
 *{box-sizing:border-box}html{scroll-behavior:auto;scroll-padding-top:90px}
@@ -83,6 +84,95 @@ nav a.cta:hover{background:#b90e25}
 @media(max-width:560px){nav{top:10px;max-width:calc(100% - 16px);padding:5px}nav a{padding:9px 10px;font-size:12px}nav a.cta{font-size:12px}.hero{padding-top:116px}.tile-grid,.solution-grid,.capability-grid,.resource-list{grid-template-columns:1fr}#finder,#industries,#solutions,#capabilities,#resources,#quote{padding-left:5%;padding-right:5%}}
 @media(prefers-reduced-motion:reduce){nav a,.info-tile{transition:none}}
 
+
+/* Customer journey and editorial design system */
+:root{--red:#cf1830;--red-dark:#a90f25;--ink:#202326;--paper:#f5f2ed;--mute:#5d6064;--line:#d9d4cc;--sand:#b9a18a}
+body{font-family:"Source Sans 3",system-ui,sans-serif;font-size:18px;line-height:1.58;background:#fbfaf8}
+h1,h2,h3,.section-kicker,.btn,nav a{font-family:Archivo,system-ui,sans-serif}
+h1{font-size:clamp(48px,6.2vw,88px);letter-spacing:-.045em;line-height:.98}
+h2{font-size:clamp(34px,4.2vw,54px);letter-spacing:-.035em;line-height:1.04}
+.hero{min-height:96vh;padding-top:142px;padding-bottom:42px}
+.hero>div:first-child{max-width:560px}
+.hero p{font-size:clamp(19px,2vw,23px);line-height:1.5;max-width:28em}
+.hero .btn{border-radius:3px;padding:15px 24px;font-weight:700;box-shadow:0 8px 20px rgba(207,24,48,.18)}
+.facts{gap:12px 24px;font-size:14px;letter-spacing:.035em;text-transform:uppercase;color:#45484c}
+.facts span{padding-left:12px;border-left:2px solid var(--red)}
+section{padding-top:clamp(76px,8vw,112px);padding-bottom:clamp(76px,8vw,112px)}
+.section-kicker{font-size:12px;letter-spacing:.16em}
+.section-intro{max-width:790px;margin-bottom:42px}
+.section-intro h2{margin-top:14px}
+.section-intro p{font-size:19px;line-height:1.6;max-width:42em}
+.journey-band{max-width:none;background:#202326;color:#fff;padding:76px 6% 60px;position:relative;overflow:hidden}
+.journey-band:before{content:"";position:absolute;inset:0;background:radial-gradient(900px 360px at 85% 0%,rgba(207,24,48,.18),transparent 65%),linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:auto,48px 48px,48px 48px;pointer-events:none}
+.journey-inner{max-width:1180px;margin:auto;position:relative}
+.journey-heading{max-width:720px;margin-bottom:38px}
+.journey-kicker{font:700 12px Archivo,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#ef8997}
+.journey-heading h2{margin:14px 0 12px;color:#fff}
+.journey-heading p{max-width:40em;color:#c7c8cb;font-size:19px}
+.journey-track{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #ffffff38;border-bottom:1px solid #ffffff38}
+.journey-track li{padding:23px 22px 25px 0;position:relative}
+.journey-track li+li{padding-left:22px;border-left:1px solid #ffffff25}
+.journey-track li>span{display:block;color:#ef8997;font:800 13px Archivo,sans-serif;letter-spacing:.1em;margin-bottom:15px}
+.journey-track b{display:block;font:700 23px Archivo,sans-serif;color:#fff;margin-bottom:5px}
+.journey-track small{display:block;color:#c7c8cb;font-size:15px}
+.journey-foot{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;padding-top:24px}
+.journey-foot span{color:#bcbec1;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin-right:5px}
+.journey-foot a{color:#fff;text-decoration:none;font-size:15px;font-weight:700;border-bottom:1px solid #ef8997;padding-bottom:3px}
+.journey-foot a:hover{color:#ffabb6}
+.start-here{max-width:none;background:#f4f1ec}
+.route-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.route-card{position:relative;display:flex;flex-direction:column;min-height:340px;padding:30px 28px 26px;background:#fff;border:1px solid #ded9d1;border-top:4px solid #b8afa4;text-decoration:none;color:var(--ink);transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s,border-color .3s;overflow:hidden}
+.route-card:after{content:"";position:absolute;right:-44px;bottom:-72px;width:180px;height:180px;border:1px solid #e9e4dd;border-radius:50%;box-shadow:0 0 0 22px #f7f5f1,0 0 0 23px #e9e4dd,0 0 0 48px #fbfaf8,0 0 0 49px #e9e4dd;pointer-events:none}
+.route-card:hover{transform:translateY(-7px);box-shadow:0 22px 48px rgba(32,35,38,.12);border-top-color:var(--red)}
+.route-card:focus-visible{outline:3px solid #ef8997;outline-offset:4px}
+.route-featured{background:#24272a;color:#fff;border-color:#24272a;border-top-color:var(--red)}
+.route-featured:after{border-color:#414448;box-shadow:0 0 0 22px #2d3034,0 0 0 23px #414448,0 0 0 48px #303338,0 0 0 49px #414448}
+.route-index{font:800 11px Archivo,sans-serif;letter-spacing:.14em;color:var(--red);margin-bottom:25px}
+.route-featured .route-index{color:#f08a99}
+.route-meta{font-size:14px;color:#777a7d;font-weight:600;margin-bottom:9px}
+.route-featured .route-meta{color:#bfc1c4}
+.route-card h3{font-size:clamp(23px,2.4vw,29px);line-height:1.1;letter-spacing:-.025em;margin-bottom:12px;max-width:13em}
+.route-card p{font-size:16px;line-height:1.55;color:#606368;max-width:31em;margin-bottom:26px}
+.route-featured p{color:#c5c7ca}
+.route-arrow{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:18px;border-top:1px solid #e7e2dc;color:var(--red);font:700 14px Archivo,sans-serif;position:relative;z-index:1}
+.route-featured .route-arrow{border-color:#ffffff35;color:#ff9eaa}
+.route-arrow b{font-size:22px;transition:transform .25s}
+.route-card:hover .route-arrow b{transform:translate(4px,-3px)}
+.finder-direct{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;margin-top:34px;padding:28px 30px;background:#e8e3dc;border-left:4px solid var(--red)}
+.finder-direct h3{font-size:22px;margin:10px 0 5px}
+.finder-direct p{font-size:15px;max-width:40em;margin:0}
+.direct-links{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:10px 20px}
+.direct-links a{color:#292c2f;font-size:14px;font-weight:700;text-decoration:none;border-bottom:1px solid #b6aaa0;padding:7px 0}
+.direct-links a b{color:var(--red);margin-left:5px}
+#industries .info-tile{border-radius:2px;min-height:220px;padding:27px 25px;background:#fff;box-shadow:none;border-top:2px solid #d9d4cc}
+#industries .info-tile:hover{border-top-color:var(--red);box-shadow:0 18px 34px rgba(32,35,38,.08)}
+#industries .info-tile .tile-num{font-family:Archivo,sans-serif;font-size:11px}
+#industries .info-tile h3{font-family:Archivo,sans-serif;font-size:21px}
+#industries .info-tile p{font-size:15px;line-height:1.5}
+.dark-section{background:#202326}
+.dark-section .section-intro p{color:#c7c8cb}
+.solution-grid{gap:0;border-top:1px solid #ffffff35;border-left:1px solid #ffffff35}
+.solution{border:0;border-right:1px solid #ffffff35;border-bottom:1px solid #ffffff35;border-radius:0;background:transparent;padding:27px 26px;min-height:210px}
+.solution small{font:700 11px Archivo,sans-serif;color:#ef8997;letter-spacing:.13em}
+.solution h3{font:700 22px/1.15 Archivo,sans-serif;margin:18px 0 10px;color:#fff}
+.solution p{font-size:15px;line-height:1.55;color:#c7c8cb}
+.capability-grid{gap:0;border-top:1px solid #d9d4cc;border-left:1px solid #d9d4cc}
+.capability{border:0;border-right:1px solid #d9d4cc;border-bottom:1px solid #d9d4cc;border-radius:0;background:transparent;padding:23px 22px;min-height:155px}
+.capability h3{font:700 19px Archivo,sans-serif}
+.capability p{font-size:15px;line-height:1.5}
+.resource-list{gap:0;border-top:1px solid #d9d4cc}
+.resource-link{border:0;border-bottom:1px solid #d9d4cc;border-radius:0;background:transparent;padding:20px 4px;font-size:16px}
+.resource-link:hover{background:#f1ede7;padding-left:12px}
+#quote{border-radius:0;background:#e9e4dc;margin-bottom:0;max-width:none;padding-left:6%;padding-right:6%}
+#quote .section-shell{max-width:1180px}
+.quote-contact{border-radius:2px;box-shadow:0 18px 42px rgba(32,35,38,.08);padding:30px}
+.quote-contact input,.quote-contact textarea{border-radius:2px}
+.quote-contact .btn{border-radius:2px}
+footer{padding:40px 6%;font-size:15px}
+@media(max-width:900px){.route-grid{grid-template-columns:1fr 1fr}.route-card{min-height:300px}.journey-track{grid-template-columns:repeat(2,1fr)}.journey-track li:nth-child(3){border-left:0;padding-left:0;border-top:1px solid #ffffff25}.journey-track li:nth-child(4){border-top:1px solid #ffffff25}.finder-direct{grid-template-columns:1fr}.direct-links{justify-content:flex-start}}
+@media(max-width:560px){.hero{min-height:auto;padding-top:116px;padding-bottom:24px}.journey-band{padding:58px 5% 44px}.journey-track{grid-template-columns:1fr 1fr}.journey-track li{padding:18px 10px 18px 0}.journey-track li+li{padding-left:12px}.journey-track b{font-size:18px}.journey-track small{font-size:13px}.route-grid{grid-template-columns:1fr}.route-card{min-height:270px;padding:25px 23px}.finder-direct{padding:23px 20px}.direct-links{display:grid;justify-content:stretch;gap:8px}.direct-links a{width:100%}.solution-grid,.capability-grid{grid-template-columns:1fr}.solution{min-height:0}.facts{font-size:11px;gap:10px 13px}}
+@media(prefers-reduced-motion:reduce){.route-card,.route-arrow b,#industries .info-tile,.resource-link{transition:none!important}}
+
 </style></head><body>
 <nav aria-label="Main navigation">
 <a class="logo" href="#top" aria-label="Industrial Brush Corporation home"><img src="ibc-logo.svg" alt="Industrial Brush Corporation"></a>
@@ -94,13 +184,26 @@ nav a.cta:hover{background:#b90e25}
 <a class="btn" href="#finder">Find your brush</a>
 <div class="facts"><span>Founded 1947</span><span>Roots to 1896</span><span>ISO 9001:2015</span><span>2 US facilities</span></div>
 </div><div id="ibc-brush" role="img" aria-label="Industrial cylinder brush assembling and spinning"></div></section>
-<section id="finder">
+<section class="journey-band" aria-label="How to explore IBC brush information">
+<div class="journey-inner"><div class="journey-heading"><span class="journey-kicker">A clear path through the information</span><h2>From the job to the right brush details.</h2><p>Each step helps answer a different question. Follow the sequence or jump directly to the information you already need.</p></div>
+<ol class="journey-track">
+<li><span>01</span><b>The job</b><small>What needs to happen?</small></li>
+<li><span>02</span><b>The application</b><small>Where will it happen?</small></li>
+<li><span>03</span><b>The construction</b><small>What brush form fits?</small></li>
+<li><span>04</span><b>The details</b><small>What do we need to specify?</small></li>
+</ol>
+<div class="journey-foot"><span>Need a shortcut?</span><a href="#solutions">Brush constructions</a><a href="#resources">Technical drawings</a><a href="#quote">Talk with IBC</a></div>
+</div></section>
+<section id="finder" class="start-here">
 <div class="section-shell">
-<div class="section-intro"><span class="section-kicker">Start with the job</span><h2>Find the right brush without knowing what to call it.</h2><p>Tell us what the brush needs to do and where it will work. We'll help narrow the possibilities, whether you're replacing an existing brush or solving a new production challenge.</p></div>
-<div class="finder-layout">
-<div class="panel"><h2 style="font-size:clamp(26px,3vw,38px)">Let's find your starting point.</h2><p>Choose the closest match. You can refine the details with an IBC brush specialist.</p><div id="steps"></div><div class="result" aria-live="polite"><h3 id="rt"></h3><p id="rp"></p><a class="btn" href="#quote">Continue with these details</a></div><p class="choice-note">Not sure? That's fine. Choose “Not sure yet” and we'll help you work it out.</p></div>
-<aside class="finder-side"><span class="section-kicker">Prefer a person?</span><h3>Talk through the application.</h3><p>A photo, sample, drawing or a few rough measurements can be a useful place to start. IBC can help identify the brush construction and details your application calls for.</p><p><a class="btn" href="tel:8002286146">Call (800) 228-6146</a></p><p><a href="mailto:sales@industrialbrush.com">Email the IBC team</a></p></aside>
-</div></div></section>
+<div class="section-intro"><span class="section-kicker">Start where you are</span><h2>There are a few ways to find the right brush.</h2><p>We organize the information around the work a brush needs to do, the environment it works in, and the construction that fits. Choose the path that makes sense to you. You can move between them at any time.</p></div>
+<div class="route-grid">
+<a class="route-card" href="#industries"><span class="route-index">01 / THE APPLICATION</span><span class="route-meta">I know the process or industry</span><h3>Start with the work.</h3><p>Explore food processing, conveying, wood, electronics, tube cleaning and other applications. See the brushing jobs and environments IBC serves.</p><span class="route-arrow">Explore industries <b>↗</b></span></a>
+<a class="route-card route-featured" href="#solutions"><span class="route-index">02 / THE BRUSH</span><span class="route-meta">I know the type or construction</span><h3>Go straight to brush solutions.</h3><p>Review spiral-wound, tufted, coil, split-core, strip and specialty brush constructions, then explore the technical details.</p><span class="route-arrow">Explore brush solutions <b>↗</b></span></a>
+<a class="route-card" href="#capabilities"><span class="route-index">03 / THE NEXT STEP</span><span class="route-meta">I have an existing brush or a problem</span><h3>Repair, restore or replace.</h3><p>Find out about retrimming, rewrapping, repair, replacement and custom design. Start with a sample, drawing, photo or equipment details.</p><span class="route-arrow">Explore services <b>↗</b></span></a>
+</div>
+<div class="finder-direct"><div><span class="section-kicker">Already know what you need?</span><h3>Skip the overview and go directly to the details.</h3><p>Use the navigation above, open the technical layout sheets, or contact the IBC team.</p></div><div class="direct-links"><a href="#resources">Technical resources <b>↗</b></a><a href="#quote">Request a quote <b>↗</b></a><a href="tel:8002286146">Call (800) 228-6146 <b>↗</b></a></div></div>
+</div></section>
 <section id="industries">
 <div class="section-shell"><div class="section-intro"><span class="section-kicker">Industries & applications</span><h2>Start with the environment you work in.</h2><p>Different processes call for different brushing actions, materials and constructions. Explore the industries IBC serves, then follow the application to the brush solution.</p></div>
 <div class="tile-grid">
@@ -151,13 +254,7 @@ nav a.cta:hover{background:#b90e25}
 <div class="section-shell"><div class="quote-layout"><div><span class="section-kicker">Request a quote</span><h2>Tell us about the work. We'll help with the brush.</h2><p>Share what you're trying to accomplish, where the brush will operate and what information you already have. If you have a sample, photo or drawing, mention it and the IBC team can help with next steps.</p><p><strong>Prefer to talk?</strong><br><a href="tel:8002286146">(800) 228-6146</a><br><a href="mailto:sales@industrialbrush.com">sales@industrialbrush.com</a></p></div>
 <div class="quote-contact"><h3>Start the conversation</h3><p>This is a concept preview. The form is not connected to IBC and does not send or store information.</p><input aria-label="Name" placeholder="Name"><input aria-label="Company" placeholder="Company"><input aria-label="Email" placeholder="Work email"><textarea id="sum" aria-label="Project details" rows="5" placeholder="Tell us about your application"></textarea><button class="btn" type="button" onclick="document.getElementById('sent').textContent='Concept preview: nothing was sent. Call (800) 228-6146 or email sales@industrialbrush.com.'">Review request</button><p id="sent" role="status"></p></div></div></div></section>
 <footer>Industrial Brush Corporation · <a href="tel:8002286146">(800) 228-6146</a> · <a href="mailto:sales@industrialbrush.com">sales@industrialbrush.com</a><br>Concept design, not the official IBC website.</footer>
-<script>
-const Q=[['What does the brush need to do?',['Clean or remove buildup','Wash or polish','Dry or wipe','Finish or prepare a surface','Move or guide material','Apply or spread','Not sure yet']],['Where will it work?',['Food and produce','Bakery or conveyor','Wood processing','Printed circuit boards','Egg or poultry processing','Glass or vehicle wash','Tube or heat exchanger','Other industrial application']],['What do you have to start with?',['Replacing an existing brush','A sample, photo or old part','Dimensions or a drawing','A new application','Not sure yet']]];
-const pick=[0,0,4],R=[['Let's identify the cleaning or removal brush','We can narrow the construction, fill and trim based on what needs to be removed.'],['Let's match the brushing action','Washing, polishing, drying and surface preparation call for different combinations of brush design and fill.'],['Let's work from the process','The industry and operating conditions will help us identify relevant brush options.'],['Let's find a fit for the application','Share the surface, material and result you need. IBC handles specialty applications across industries.'],['Let's start with what you know','A sample, photo, drawing or equipment details can help identify the right replacement or custom brush.'],['Let's identify the right brush for your line','Tell us a little more about the application and we can help narrow the options.'],['Let's work it out together','You do not need to know the brush terminology. Describe the job and IBC can help.']];
-function draw(){const s=document.getElementById('steps');s.innerHTML='';Q.forEach(([q,o],i)=>{s.insertAdjacentHTML('beforeend','<h3>'+q+'</h3>');const d=document.createElement('div');d.className='chips';o.forEach((x,n)=>{const b=document.createElement('button');b.textContent=x;b.setAttribute('aria-pressed',pick[i]===n);b.onclick=()=>{pick[i]=n;draw();s.querySelectorAll('.chips')[i].children[n].focus({preventScroll:true})};d.appendChild(b)});s.appendChild(d)});
-document.getElementById('rt').textContent=R[pick[0]][0]+': '+Q[1][1][pick[1]].toLowerCase();document.getElementById('rp').textContent=R[pick[0]][1];
-document.getElementById('sum').value=Q.map((q,i)=>q[0]+' '+q[1][pick[i]]).join('\n')}draw();
-</script>
+
 <script>(function(){
 
 const host=document.getElementById('ibc-brush');if(!host)return;
