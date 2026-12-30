@@ -26,31 +26,133 @@ input,textarea{width:100%;font:16px system-ui;padding:13px;border-radius:10px;bo
 footer{background:var(--ink);color:#c7c8cb;padding:36px 6%}footer a{color:#fff}
 button:focus-visible,a:focus-visible{outline:3px solid #ff8a3d;outline-offset:2px}
 @media(max-width:700px){nav a.m{display:none}.hero{padding-top:120px}.hero>div:first-child{flex-basis:100%}#ibc-brush{flex:1 1 100%;height:420px;min-height:420px}}
+
+/* Navigation: warm, translucent glass */
+nav{gap:4px;padding:7px;background:rgba(250,248,244,.72);border:1px solid rgba(255,255,255,.78);backdrop-filter:blur(24px) saturate(175%);-webkit-backdrop-filter:blur(24px) saturate(175%);box-shadow:0 10px 34px rgba(38,31,24,.13),inset 0 1px 0 rgba(255,255,255,.92);white-space:nowrap}
+nav a{color:#252629;padding:10px 13px;font-size:14px;font-weight:650;transition:background .2s,transform .2s}
+nav a:hover{background:rgba(255,255,255,.72);transform:translateY(-1px)}
+nav a.logo{background:var(--red);color:#fff;min-width:52px;text-align:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.24)}
+nav a.cta{background:var(--red);color:#fff;box-shadow:0 4px 12px rgba(208,17,43,.2)}
+nav a.cta:hover{background:#b90e25}
+.hero{padding-top:140px}
+#finder,#industries,#solutions,#capabilities,#resources,#quote{scroll-margin-top:110px}
+.section-kicker{display:inline-flex;align-items:center;gap:10px;color:var(--red);font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.section-kicker:before{content:"";width:25px;height:1px;background:currentColor}
+.section-intro{max-width:720px;margin-bottom:34px}
+.section-intro p{font-size:18px}
+.section-shell{max-width:1180px;margin:auto}
+.finder-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);gap:30px;align-items:start}
+.finder-side{background:#e9e4dc;border-radius:20px;padding:28px;position:sticky;top:120px}
+.finder-side h3{font-size:23px}
+.finder-side p{font-size:15px}
+#finder .panel{border-radius:22px}
+#finder .result{margin-top:22px}
+#finder .result .btn{margin-top:12px}
+.choice-note{font-size:13px;color:#a9aaad;margin-top:16px}
+.tile-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.info-tile{display:flex;flex-direction:column;min-height:180px;padding:24px;background:#fff;border:1px solid #e5e0d8;border-radius:16px;text-decoration:none;color:var(--ink);transition:transform .22s,box-shadow .22s,border-color .22s}
+.info-tile:hover{transform:translateY(-4px);box-shadow:0 16px 36px #211a1015;border-color:#d8b5b9}
+.info-tile .tile-num{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--red);margin-bottom:20px}
+.info-tile h3{font-size:20px;line-height:1.12}
+.info-tile p{font-size:14px;margin:8px 0 18px}
+.info-tile .tile-link{margin-top:auto;font-size:13px;font-weight:800;color:var(--red)}
+.dark-section{max-width:none;background:#242629;color:#fff}
+.dark-section .section-shell{max-width:1180px}
+.dark-section p{color:#c8c9cb}
+.dark-section .info-tile{background:#303337;border-color:#ffffff20;color:#fff}
+.dark-section .info-tile p{color:#c8c9cb}
+.solution-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.solution{padding:24px;border:1px solid #ffffff25;border-radius:16px;background:#ffffff09}
+.solution h3{font-size:20px}
+.solution p{font-size:14px}
+.solution small{color:#ff9eaa;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.capability-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+.capability{padding:22px;background:#fff;border:1px solid #e5e0d8;border-radius:14px}
+.capability h3{font-size:17px}
+.capability p{font-size:14px;margin-bottom:0}
+.resource-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}
+.resource-link{display:flex;justify-content:space-between;gap:18px;align-items:center;padding:18px 20px;border:1px solid #ddd7ce;border-radius:12px;color:var(--ink);text-decoration:none;background:#fff;font-weight:700}
+.resource-link:hover{border-color:var(--red)}
+.resource-link span:last-child{color:var(--red)}
+#quote{background:#ece7df;border-radius:24px;margin-bottom:70px}
+#quote .quote-layout{display:grid;grid-template-columns:1fr minmax(280px,.8fr);gap:32px;align-items:start}
+.quote-contact{padding:26px;background:#fff;border-radius:16px}
+.quote-contact a{color:var(--red);font-weight:700}
+@media(max-width:900px){nav a.m{display:none}.tile-grid,.solution-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.capability-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.finder-layout,#quote .quote-layout{grid-template-columns:1fr}.finder-side{position:static}}
+@media(max-width:560px){nav{top:10px;max-width:calc(100% - 16px);padding:5px}nav a{padding:9px 10px;font-size:12px}nav a.cta{font-size:12px}.hero{padding-top:116px}.tile-grid,.solution-grid,.capability-grid,.resource-list{grid-template-columns:1fr}#finder,#industries,#solutions,#capabilities,#resources,#quote{padding-left:5%;padding-right:5%}}
+@media(prefers-reduced-motion:reduce){nav a,.info-tile{transition:none}}
+
 </style></head><body>
-<nav aria-label="Main"><a class="logo" href="#top">IBC</a><a class="m" href="#finder">Find your brush</a><a class="m" href="#work">Applications</a><a class="m" href="#story">Our story</a><a class="cta" href="#quote">Request a quote</a></nav>
+<nav aria-label="Main navigation">
+<a class="logo" href="#top" aria-label="Industrial Brush Corporation home">IBC</a>
+<a class="m" href="#finder">Find a brush</a><a class="m" href="#industries">Industries</a><a class="m" href="#solutions">Brush solutions</a><a class="m" href="#capabilities">Services</a><a class="m" href="#resources">Resources</a><a class="cta" href="#quote">Request a quote</a>
+</nav>
 <section class="hero" id="top"><div>
 <h1>The right brush for <b>your line.</b></h1>
 <p>Custom industrial brushes, made in the USA. If it isn’t in stock, we’ll make it.</p>
 <a class="btn" href="#finder">Find your brush</a> <button class="btn alt" onclick="ibcBrushReplay()">Replay build</button>
 <div class="facts"><span>Since 1896</span><span>ISO 9001:2015</span><span>2 US facilities</span></div>
 </div><div id="ibc-brush" role="img" aria-label="Industrial cylinder brush assembling and spinning"></div></section>
-<section id="finder"><div class="panel">
-<h2>Three taps to the right conversation.</h2><p>Tell us where you are. Your answers follow you to the quote.</p>
-<div id="steps"></div>
-<div class="result" aria-live="polite"><h3 id="rt"></h3><p id="rp"></p><a class="btn" href="#quote">Continue with these details</a></div></div></section>
-<section id="work"><h2>Built for the work you do.</h2><div class="grid">
-<div class="card"><h3>Food and produce</h3><p>Washing, waxing, peeling, polishing and drying.</p></div>
-<div class="card"><h3>Glass washing</h3><p>Brushes for glass cleaning lines.</p></div>
-<div class="card"><h3>Circuit boards</h3><p>Printed circuit board brushes and wheels.</p></div>
-<div class="card"><h3>Vehicle washing</h3><p>Wash brushes, plus RV and truck spray shields.</p></div></div></section>
-<section id="story"><h2>More than a century of bristle know-how.</h2><p>IBC was created in 1947, with roots going back to 1896. Experienced staff help you work out the best brush for the job.</p></section>
-<section id="quote"><h2>Let’s talk about your brush.</h2><p>Your selections are already filled in.</p>
-<div style="max-width:560px"><input aria-label="Name" placeholder="Name"><input aria-label="Email" placeholder="Work email"><textarea id="sum" aria-label="Project details" rows="4"></textarea>
-<button class="btn" onclick="document.getElementById('sent').textContent='Concept preview: nothing was sent. Call (800) 228-6146.'">Send request</button><p id="sent" role="status"></p></div></section>
+<section id="finder">
+<div class="section-shell">
+<div class="section-intro"><span class="section-kicker">Start with the job</span><h2>Find the right brush without knowing what to call it.</h2><p>Tell us what the brush needs to do and where it will work. We'll help narrow the possibilities, whether you're replacing an existing brush or solving a new production challenge.</p></div>
+<div class="finder-layout">
+<div class="panel"><h2 style="font-size:clamp(26px,3vw,38px)">Let's find your starting point.</h2><p>Choose the closest match. You can refine the details with an IBC brush specialist.</p><div id="steps"></div><div class="result" aria-live="polite"><h3 id="rt"></h3><p id="rp"></p><a class="btn" href="#quote">Continue with these details</a></div><p class="choice-note">Not sure? That's fine. Choose “Not sure yet” and we'll help you work it out.</p></div>
+<aside class="finder-side"><span class="section-kicker">Prefer a person?</span><h3>Talk through the application.</h3><p>A photo, sample, drawing or a few rough measurements can be a useful place to start. IBC can help identify the brush construction and details your application calls for.</p><p><a class="btn" href="tel:8002286146">Call (800) 228-6146</a></p><p><a href="mailto:sales@industrialbrush.com">Email the IBC team</a></p></aside>
+</div></div></section>
+<section id="industries">
+<div class="section-shell"><div class="section-intro"><span class="section-kicker">Industries & applications</span><h2>Start with the environment you work in.</h2><p>Different processes call for different brushing actions, materials and constructions. Explore the industries IBC serves, then follow the application to the brush solution.</p></div>
+<div class="tile-grid">
+<a class="info-tile" href="https://industrialbrush.com/food-produce-processing/"><span class="tile-num">01 / FOOD</span><h3>Food & produce processing</h3><p>Washing, waxing, cleaning, peeling, polishing, drying and harvesting.</p><span class="tile-link">Explore food processing ↗</span></a>
+<a class="info-tile" href="https://industrialbrush.com/bakeryconveyor-cleaning/"><span class="tile-num">02 / CONVEYING</span><h3>Bakery & conveyor cleaning</h3><p>Remove wet, dry, sticky or caked buildup from mesh, belt, slat and rod conveyors.</p><span class="tile-link">Explore conveyor cleaning ↗</span></a>
+<a class="info-tile" href="https://industrialbrush.com/wood-processing/"><span class="tile-num">03 / WOOD</span><h3>Wood processing</h3><p>Coating, polishing, staining, dusting, sanding, de-nubbing and texturing.</p><span class="tile-link">Explore wood processing ↗</span></a>
+<a class="info-tile" href="https://industrialbrush.com/printed-circuit-board-brushes-and-wheels/"><span class="tile-num">04 / ELECTRONICS</span><h3>Printed circuit boards</h3><p>Deburring, scrubbing, oxidation removal and surface preparation.</p><span class="tile-link">Explore PCB brushes ↗</span></a>
+<a class="info-tile" href="https://industrialbrush.com/egg-cleaningpoultry/"><span class="tile-num">05 / FOOD</span><h3>Egg & poultry processing</h3><p>Equipment-specific washing and shackle-cleaning brush solutions.</p><span class="tile-link">Explore poultry applications ↗</span></a>
+<a class="info-tile" href="https://industrialbrush.com/condenser-tube-cleaning/"><span class="tile-num">06 / INDUSTRIAL</span><h3>Tube & heat exchanger cleaning</h3><p>Tube brushes for chillers, condensers, evaporators and heat exchangers.</p><span class="tile-link">Explore tube cleaning ↗</span></a>
+<a class="info-tile" href="https://industrialbrush.com/brush-shields/"><span class="tile-num">07 / SEALING</span><h3>Brush shields & barriers</h3><p>Contain spray, dust, light material and guide or seal moving equipment.</p><span class="tile-link">Explore brush shields ↗</span></a>
+<a class="info-tile" href="https://industrialbrush.com/trommel-screen-cleaning/"><span class="tile-num">08 / MATERIALS</span><h3>Screen & material handling</h3><p>Clean screens, manage bulky material and support continuous processing.</p><span class="tile-link">Explore screen cleaning ↗</span></a>
+<a class="info-tile" href="#quote"><span class="tile-num">09 / CUSTOM</span><h3>Another application?</h3><p>IBC makes specialty brushes for applications across many industries.</p><span class="tile-link">Describe your application ↗</span></a>
+</div></div></section>
+<section id="solutions" class="dark-section">
+<div class="section-shell"><div class="section-intro"><span class="section-kicker">Brush solutions</span><h2>Explore the construction. Understand the possibilities.</h2><p>You don't need to know the technical name to get started. These are some of the brush constructions IBC can configure for different applications.</p></div>
+<div class="solution-grid">
+<div class="solution"><small>01 / ROTATING BRUSHES</small><h3>Spiral-wound cylinder brushes</h3><p>Continuous brush material wound and secured around a core. Built for consistent contact, varied density and demanding rotating applications.</p></div>
+<div class="solution"><small>02 / ROTATING BRUSHES</small><h3>Staple-set & tufted brushes</h3><p>Individual tufts secured into a core or block. Flexible patterns and fill choices, including configurations that are easy to flush and clean.</p></div>
+<div class="solution"><small>03 / FLEXIBLE FORMATS</small><h3>Spiral coils</h3><p>Strip brush formed into a coil, available in a range of diameters, lengths, densities and materials.</p></div>
+<div class="solution"><small>04 / CONVEYING & CLEANING</small><h3>Split-core brushes</h3><p>Brush strips secured in a split core to create a flicking action for bulky material removal and screen or conveyor cleaning.</p></div>
+<div class="solution"><small>05 / FIXED INSTALLATIONS</small><h3>Brush strips & scrapers</h3><p>Metal-backed brush strips and rubber scrapers for restricted spaces, sealing, guiding and removing loose material.</p></div>
+<div class="solution"><small>06 / SPECIALTY</small><h3>Tube brushes, wheels & custom forms</h3><p>Specialized brush formats for tube cleaning, circuit board processing, surface preparation and other specific jobs.</p></div>
+</div><p style="margin-top:26px"><a class="btn" href="#finder">Not sure which construction? Start with the job.</a></p>
+</div></section>
+<section id="capabilities">
+<div class="section-shell"><div class="section-intro"><span class="section-kicker">Services & capabilities</span><h2>Keep the brush you have working. Or build the one you need.</h2><p>Sometimes the right answer is a new brush. Sometimes it is restoring the one already in your equipment.</p></div>
+<div class="capability-grid">
+<div class="capability"><h3>Retrim</h3><p>Trim and true a brush to restore its working surface and extend useful life.</p></div>
+<div class="capability"><h3>Rewrap</h3><p>Reuse a suitable core with new brush material, often at less cost than full replacement.</p></div>
+<div class="capability"><h3>Repair</h3><p>Assess worn or bent journals and other repairable components.</p></div>
+<div class="capability"><h3>Replace</h3><p>Find or reproduce a replacement, including brushes originally made by another supplier.</p></div>
+<div class="capability"><h3>Custom design</h3><p>Work with IBC on brush dimensions, fill, density, trim and construction for the application.</p></div>
+<div class="capability"><h3>Application guidance</h3><p>Get help translating the job, operating conditions and desired result into brush requirements.</p></div>
+<div class="capability"><h3>U.S. manufacturing</h3><p>Manufacturing locations in St. George, Utah and Lakeland, Florida.</p></div>
+<div class="capability"><h3>Quality systems</h3><p>ISO 9001:2015 certified quality management system.</p></div>
+</div></div></section>
+<section id="resources">
+<div class="section-shell"><div class="section-intro"><span class="section-kicker">Technical resources</span><h2>When you're ready to get specific.</h2><p>Use technical information and layout sheets when you have dimensions, drawings or a defined brush construction.</p></div>
+<div class="resource-list">
+<a class="resource-link" href="https://industrialbrush.com/wp-content/uploads/2023/08/S-W-BOC.pdf" target="_blank" rel="noopener"><span>Spiral-wound brush on-core layout sheet</span><span>PDF ↗</span></a>
+<a class="resource-link" href="https://industrialbrush.com/wp-content/uploads/2023/08/S-W-COIL-ONLY-final.pdf" target="_blank" rel="noopener"><span>Spiral-wound coil layout sheet</span><span>PDF ↗</span></a>
+<a class="resource-link" href="https://industrialbrush.com/wp-content/uploads/2023/06/Tufted-Cylinder-Brush-final.pdf" target="_blank" rel="noopener"><span>Tufted cylinder brush layout sheet</span><span>PDF ↗</span></a>
+<a class="resource-link" href="https://industrialbrush.com/wp-content/uploads/2023/06/Block-Brush-LS-final.pdf" target="_blank" rel="noopener"><span>Block brush layout sheet</span><span>PDF ↗</span></a>
+<a class="resource-link" href="https://industrialbrush.com/wp-content/uploads/2025/09/Industrial-Brush-ISO-9001-Certification-revA.pdf" target="_blank" rel="noopener"><span>ISO 9001:2015 certification</span><span>PDF ↗</span></a>
+<a class="resource-link" href="https://industrialbrush.com/services/"><span>Brush service information</span><span>View ↗</span></a>
+</div></div></section>
+<section id="quote">
+<div class="section-shell"><div class="quote-layout"><div><span class="section-kicker">Request a quote</span><h2>Tell us about the work. We'll help with the brush.</h2><p>Share what you're trying to accomplish, where the brush will operate and what information you already have. If you have a sample, photo or drawing, mention it and the IBC team can help with next steps.</p><p><strong>Prefer to talk?</strong><br><a href="tel:8002286146">(800) 228-6146</a><br><a href="mailto:sales@industrialbrush.com">sales@industrialbrush.com</a></p></div>
+<div class="quote-contact"><h3>Start the conversation</h3><p>This is a concept preview. The form is not connected to IBC and does not send or store information.</p><input aria-label="Name" placeholder="Name"><input aria-label="Company" placeholder="Company"><input aria-label="Email" placeholder="Work email"><textarea id="sum" aria-label="Project details" rows="5" placeholder="Tell us about your application"></textarea><button class="btn" type="button" onclick="document.getElementById('sent').textContent='Concept preview: nothing was sent. Call (800) 228-6146 or email sales@industrialbrush.com.'">Review request</button><p id="sent" role="status"></p></div></div></div></section>
 <footer>Industrial Brush Corporation · <a href="tel:8002286146">(800) 228-6146</a> · <a href="mailto:sales@industrialbrush.com">sales@industrialbrush.com</a><br>Concept design, not the official IBC website.</footer>
 <script>
-const Q=[['What do you need?',['Replace a worn brush','Solve a line problem','Design something new']],['Where will it work?',['Food and produce','Glass','Circuit boards','Vehicle wash','Wood']],['What do you know so far?',['I have the old brush','I have dimensions','Not sure yet']]];
-const pick=[0,0,2],R=[['Let’s match your brush','A photo and rough measurements are a good start.'],['Let’s fix the problem','Describe what is going wrong and our staff can help narrow it down.'],['Let’s design it','We can work through style, size, fill and trim together.']];
+const Q=[['What does the brush need to do?',['Clean or remove buildup','Wash or polish','Dry or wipe','Finish or prepare a surface','Move or guide material','Apply or spread','Not sure yet']],['Where will it work?',['Food and produce','Bakery or conveyor','Wood processing','Printed circuit boards','Egg or poultry processing','Glass or vehicle wash','Tube or heat exchanger','Other industrial application']],['What do you have to start with?',['Replacing an existing brush','A sample, photo or old part','Dimensions or a drawing','A new application','Not sure yet']]];
+const pick=[0,0,4],R=[['Let's identify the cleaning or removal brush','We can narrow the construction, fill and trim based on what needs to be removed.'],['Let's match the brushing action','Washing, polishing, drying and surface preparation call for different combinations of brush design and fill.'],['Let's work from the process','The industry and operating conditions will help us identify relevant brush options.'],['Let's find a fit for the application','Share the surface, material and result you need. IBC handles specialty applications across industries.'],['Let's start with what you know','A sample, photo, drawing or equipment details can help identify the right replacement or custom brush.']];
 function draw(){const s=document.getElementById('steps');s.innerHTML='';Q.forEach(([q,o],i)=>{s.insertAdjacentHTML('beforeend','<h3>'+q+'</h3>');const d=document.createElement('div');d.className='chips';o.forEach((x,n)=>{const b=document.createElement('button');b.textContent=x;b.setAttribute('aria-pressed',pick[i]===n);b.onclick=()=>{pick[i]=n;draw();s.querySelectorAll('.chips')[i].children[n].focus({preventScroll:true})};d.appendChild(b)});s.appendChild(d)});
 document.getElementById('rt').textContent=R[pick[0]][0]+': '+Q[1][1][pick[1]].toLowerCase();document.getElementById('rp').textContent=R[pick[0]][1];
 document.getElementById('sum').value=Q.map((q,i)=>q[0]+' '+q[1][pick[i]]).join('\n')}draw();
