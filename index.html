@@ -3342,6 +3342,8 @@ dialog::backdrop {
 .article-foundation .article-opening { color:var(--ink-brown); font-size:1.08rem; line-height:1.8; }
 
 /* Featured customer-principle video in the article opening */
+.article-banner { display:block; width:calc(100% + 96px); max-width:none; height:auto; aspect-ratio:12 / 5; object-fit:cover; margin:-48px -48px 30px; background:#1A110D; }
+@media (max-width:640px) { .article-banner { width:calc(100% + 44px); margin:-36px -22px 24px; aspect-ratio:2 / 1; } }
 .article-video-feature {
   width: min(100%, 390px);
   margin: 0 auto 30px;
@@ -6232,6 +6234,9 @@ body:not(.is-reading) #declaration { display: none; }
 <dialog aria-labelledby="t-someone-wants" id="modal-someone-wants">
 <div class="dialog-inner article-dialog">
 <button aria-label="Close article" class="dialog-close" type="button">×</button>
+<video class="article-banner" data-banner autoplay loop muted playsinline preload="none" width="1440" height="600" poster="someone-wants-your-customers/banner.jpg" aria-label="Animation: orbs circling Your business drift one by one into the orbit of Someone else">
+<source src="someone-wants-your-customers/banner.mp4" type="video/mp4">
+</video>
 <div class="meta"><span>Customer Momentum</span><time datetime="2027-01-01">January 1, 2027</time></div>
 <h2 class="dlg-title" id="t-someone-wants">Someone Wants Your Customers</h2>
 <div class="byline">By Stephen McBride <span class="article-reading-time">· 7 min read</span></div>
@@ -6813,6 +6818,7 @@ body:not(.is-reading) #declaration { display: none; }
     if (!dlg) return;
     dlg.querySelectorAll('video').forEach(function(video){
       try { video.muted = true; } catch (e) {}
+      if (video.hasAttribute('data-banner') && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { video.autoplay = false; video.controls = true; return; }
       var p = video.play();
       if (p && p.catch) p.catch(function(){});
     });
@@ -7749,6 +7755,7 @@ body:not(.is-reading) #declaration { display: none; }
     document.documentElement.classList.remove('deep-modal');
     dlg.querySelectorAll('video').forEach(function(video){
       try { video.muted = true; } catch (e) {}
+      if (video.hasAttribute('data-banner') && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { video.autoplay = false; video.controls = true; return; }
       var p = video.play();
       if (p && p.catch) p.catch(function(){});
     });
