@@ -3344,6 +3344,8 @@ dialog::backdrop {
 /* Featured customer-principle video in the article opening */
 .article-banner { display:block; width:calc(100% + 96px); max-width:none; height:auto; aspect-ratio:12 / 5; object-fit:cover; margin:-48px -48px 30px; background:#1A110D; }
 @media (max-width:640px) { .article-banner { width:calc(100% + 44px); margin:-36px -22px 24px; aspect-ratio:2 / 1; } }
+.article-pdf { display:inline-flex; gap:8px; align-items:center; margin:0 0 24px; padding:8px 16px; border:1px solid rgba(191,132,62,.45); border-radius:999px; color:var(--ink-brown); font:700 .78rem/1.2 var(--sans); text-decoration:none; transition:background .2s,border-color .2s; }
+.article-pdf:hover { background:var(--sand); border-color:var(--sandstone); }
 .article-video-feature {
   width: min(100%, 390px);
   margin: 0 auto 30px;
@@ -5397,6 +5399,7 @@ body:not(.is-reading) #declaration { display: none; }
       <aside class="essay-side">
         <div class="essay-share">
           <button type="button" class="es-chip" id="es-copy">Copy link</button>
+          <a class="es-chip" href="articles/the-physics-of-business.pdf" download>Download PDF</a>
           <a class="es-chip" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Forbitscx.com%2F%23declaration" target="_blank" rel="noopener">Share on LinkedIn</a>
         </div>
         <nav class="essay-toc" aria-label="In this declaration">
@@ -6240,6 +6243,7 @@ body:not(.is-reading) #declaration { display: none; }
 <div class="meta"><span>Customer Momentum</span><time datetime="2027-01-01">January 1, 2027</time></div>
 <h2 class="dlg-title" id="t-someone-wants">Someone Wants Your Customers</h2>
 <div class="byline">By Stephen McBride <span class="article-reading-time">· 7 min read</span></div>
+<a class="article-pdf" href="articles/someone-wants-your-customers.pdf" download>Download PDF <span aria-hidden="true">↓</span></a>
 <div class="article-body article-foundation">
 <p class="article-opening">Someone wants your customer base. They want your best customers. They want your best channel partners and your best people. They are working on a way in.</p>
 <p class="article-opening">And yeah, they don’t need your permission.</p>
@@ -6350,6 +6354,7 @@ body:not(.is-reading) #declaration { display: none; }
 <h2 class="dlg-title" id="t-without-customers">Without Customers, There Is No Business.</h2>
 <p class="article-deck">The timeless principles of business and the role of technology</p>
 <div class="byline">By Stephen McBride <span class="article-reading-time">· 5 min read</span></div>
+<a class="article-pdf" href="articles/without-customers-there-is-no-business.pdf" download>Download PDF <span aria-hidden="true">↓</span></a>
 <figure class="article-video-feature">
   <video controls autoplay loop muted playsinline preload="auto" aria-label="Orbits CX video: Without customers, there is no business">
     <source src="orbits-cx-without-customers.mp4" type="video/mp4">
@@ -6417,6 +6422,7 @@ body:not(.is-reading) #declaration { display: none; }
 <div class="meta"><span>Product Leadership &amp; AI</span><time datetime="2026-09-01">September 1, 2026</time></div>
 <h2 class="dlg-title" id="t-golden">“AI-ify” Your Products – And “The AI Golden Rule”</h2>
 <div class="byline">By Stephen McBride</div>
+<a class="article-pdf" href="articles/ai-golden-rule.pdf" download>Download PDF <span aria-hidden="true">↓</span></a>
 <div class="article-body">
 <p>You’re a CPO, and the board is still googly-eyed over every competitor’s “AI-powered” announcement. So you ship. A recommendation engine here, an assistant there, maybe an agent that books and sends things on the user’s behalf. A few months later the questions get harder. Is anyone using it? Do they trust it? Would they let it anywhere near their money?</p>
 <p>The numbers are not kind. Gartner’s April 2026 survey of 782 infrastructure and operations leaders found that 57 percent had at least one AI project fail, and only 28 percent of use cases fully met their ROI expectations. Those are IT leaders, not product teams, but the story will sound familiar. Teams built what the technology could do, and nobody checked what the user would accept. Nobody puts “people just stopped opening it” on a slide, either.</p>
@@ -6463,6 +6469,7 @@ body:not(.is-reading) #declaration { display: none; }
 <div class="meta"><span>AI &amp; Human Psychology</span><time datetime="2026-08-15">August 15, 2026</time></div>
 <h2 class="dlg-title" id="t-eliza">AI’s Illusion and The Eliza Effect</h2>
 <div class="byline">By Stephen McBride</div>
+<a class="article-pdf" href="articles/eliza-effect.pdf" download>Download PDF <span aria-hidden="true">↓</span></a>
 <div class="article-body">
 <p><strong>The Betrayal of Our Own Brain</strong></p>
 <p>You tell yourself it’s only a program, lines of code strung together by software developers.</p>
@@ -6514,6 +6521,7 @@ body:not(.is-reading) #declaration { display: none; }
 <div class="meta"><span>Innovation &amp; AI Strategy</span><time datetime="2026-06-20">June 20, 2026</time></div>
 <h2 class="dlg-title" id="t-gold">The AI Gold Rush: Designing Innovations That Stick</h2>
 <div class="byline">By Stephen McBride</div>
+<a class="article-pdf" href="articles/ai-gold-rush.pdf" download>Download PDF <span aria-hidden="true">↓</span></a>
 <div class="article-body">
 <p>Innovators make big claims, but most fail to stick. The difference between hype and habit? Momentum and Resonance. AI floods the market daily with ‘next big things’ (from Google Glass to Canva AI), but few survive the hype cycle. The difference? Tools that stick engineer momentum and resonance. Yet history shows that hype alone rarely turns into lasting habit. The question is simple: how do we design innovations that stick? How do we strike gold in the AI age?</p>
 <p>The answer lies in understanding momentum and resonance, the principles at the heart of the Innovation Experience (IX) Spiral, or SPIRAL framework. Resonance, the emotional ‘click’ that makes users feel a tool is essential, is what separates fleeting novelty from enduring adoption. Unlike traditional product development models that focus on features or launch metrics, SPIRAL prioritizes the psychological and emotional journey of the user. Each stage is designed to deepen engagement, remove friction, and ensure curiosity evolves into reliance.</p>
@@ -6549,6 +6557,7 @@ body:not(.is-reading) #declaration { display: none; }
 <div class="meta"><span>Leadership &amp; AI</span><time datetime="2026-10-14">October 14, 2026</time></div>
 <h2 class="dlg-title" id="t-thriving-ai">Thriving in the AI Age</h2>
 <div class="byline">A Perspective by Stephen McBride</div>
+<a class="article-pdf" href="articles/thriving-in-the-ai-age.pdf" download>Download PDF <span aria-hidden="true">↓</span></a>
 <div class="article-body">
 <p>AI is changing how we work, decide, and create. It writes, codes, analyzes, and designs faster than most teams can keep up with. Companies treat adoption as a survival requirement. Leaders are told to move faster or fall behind. Somewhere a slide deck already exists with the title “AI or Die.”</p>
 <p>That pressure has a cost. When teams turn to AI for every answer, they start skipping the slower work of judgment. Critical thinking, original ideas, and the ability to read real customer signals get used less. In operations and customer experience, the same pattern shows up as new friction. Decisions made for internal speed create Drift Zones. Momentum stalls. Customer reality stops being the reference point. The dashboard looks great. The customer does not.</p>
@@ -6592,6 +6601,7 @@ body:not(.is-reading) #declaration { display: none; }
 <div class="meta"><span>Innovation &amp; Strategy</span><time datetime="2026-10-01">October 1, 2026</time></div>
 <h2 class="dlg-title" id="t-greased-pig">The Greased Pig Theory of Innovation</h2>
 <div class="byline">Lessons in Innovation from Mud, Chaos, and Desperation · By Stephen McBride</div>
+<a class="article-pdf" href="articles/greased-pig-theory-of-innovation.pdf" download>Download PDF <span aria-hidden="true">↓</span></a>
 <div class="article-body">
 <p>We were just sitting down for the rodeo at the Alameda County Fairgrounds when the announcer’s booming voice cut through the dusty air:</p>
 <p><em>“All 12- and 13-year-old boys, come on down for the Greased Pig Race!”</em></p>
