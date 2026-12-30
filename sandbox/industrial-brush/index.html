@@ -1,112 +1,178 @@
-<!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow,noarchive">
-<meta name="description" content="An independent website concept for Industrial Brush Corporation.">
-<title>Industrial Brush | Built Around the Work</title>
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{--red:#d0112b;--ink:#202225;--paper:#f4f1ec;--muted:#626469;--line:#d7d2ca;--white:#fff}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,sans-serif}a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}img,svg{display:block;max-width:100%}
-.wrap{width:min(1180px,calc(100% - 48px));margin:auto}
-h1,h2,h3,h4{font-family:Manrope,"DM Sans",system-ui,sans-serif;line-height:1.08;letter-spacing:-.035em;margin:0}h1{font-size:clamp(48px,6vw,82px);font-weight:800;letter-spacing:-.055em}h2{font-size:clamp(32px,4vw,48px);font-weight:800}h3{font-size:22px;font-weight:800}p{margin:0;color:var(--muted)}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--red);font-size:11px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}.eyebrow:before{content:"";width:24px;height:1px;background:currentColor}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:50px;padding:0 22px;border:1px solid var(--red);border-radius:4px;background:var(--red);color:#fff;font-size:14px;font-weight:750;cursor:pointer;transition:background .2s,transform .2s}.btn:hover{background:#ad0e25;transform:translateY(-2px)}.btn.alt{background:transparent;border-color:#ffffff65;color:#fff}.btn.alt:hover{background:#ffffff18}.btn.dark{background:var(--ink);border-color:var(--ink)}.btn.dark:hover{background:#383b40}.arrow{font-size:18px}
-nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:60;display:flex;gap:5px;align-items:center;width:max-content;max-width:calc(100% - 24px);padding:7px;border-radius:6px;background:rgba(31,33,35,.9);backdrop-filter:blur(18px);box-shadow:0 14px 40px rgba(0,0,0,.2);white-space:nowrap}
-nav a{color:#fff;padding:9px 13px;border-radius:3px;font-size:13px;font-weight:650;transition:background .2s}nav a:hover{background:#ffffff1c}nav a.logo{display:flex;align-items:center;justify-content:center;width:68px;height:42px;padding:3px 9px;background:var(--red)}nav .logo img{width:50px;height:34px;object-fit:contain}nav a.cta{background:#fff;color:var(--ink);font-weight:800}
-.hero{position:relative;max-width:none;width:100%;min-height:100vh;margin:0;padding:124px max(6%,calc((100vw - 1320px)/2)) 70px;display:grid;grid-template-columns:minmax(320px,.9fr) minmax(360px,1.1fr);gap:28px;align-items:center;overflow:hidden;background:radial-gradient(circle at 78% 46%,#373a3f 0,transparent 38%),linear-gradient(120deg,#202225,#303236);color:#fff}
-.hero:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(90deg,transparent,#000 35%,#000)}
-.hero-copy{position:relative;z-index:4;max-width:630px}.hero-copy .eyebrow{color:#ff9b70;margin-bottom:24px}.hero h1{max-width:650px}.hero h1 b{color:#ef5360;font-weight:800}.hero-copy>p{max-width:510px;margin:24px 0 28px;color:#d2d3d5;font-size:18px}.hero-actions{display:flex;flex-wrap:wrap;gap:10px}.facts{display:flex;flex-wrap:wrap;gap:28px;margin-top:38px;color:#e4e4e5;font-size:16px;font-weight:750;letter-spacing:-.02em}.facts span{display:block}.facts span:before{display:none}
-.hero-art{position:relative;z-index:2;min-width:0;width:100%;height:min(68vh,600px);min-height:430px;overflow:visible}.hero-ring{position:absolute;inset:9% 3%;border:1px solid #ffffff24;border-radius:50%;box-shadow:0 0 0 34px #ffffff08,0 0 0 76px #ffffff05}.brush-frame{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;z-index:2;pointer-events:none}
-section{max-width:1320px;margin:auto;padding:90px 6%}.section-head{max-width:740px;margin:0 auto 38px}.section-head h2{margin:14px 0}.section-head p{max-width:620px;font-size:16px}.section-head.center{text-align:center}.section-head.center .eyebrow{justify-content:center}
-#finder{padding-top:74px;padding-bottom:84px}.panel{max-width:1180px;margin:auto;padding:clamp(24px,4vw,48px);background:#242629;color:#fff;border:1px solid #ffffff20;border-radius:4px;box-shadow:0 22px 55px #0002}.panel h2{max-width:760px}.panel>p{color:#c8c9cb;margin:12px 0 30px}
-.step{padding:22px 0;border-top:1px solid #ffffff28}.step h3{font-size:16px;letter-spacing:0;margin-bottom:14px;color:#fff}.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{color:#f4f4f4;background:transparent;border:1px solid #ffffff48;border-radius:3px;padding:10px 15px;font-size:13px;cursor:pointer;transition:background .2s,border .2s}.chips button:hover{border-color:#fff}.chips button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}.result{display:grid;grid-template-columns:1fr auto;align-items:center;gap:18px;margin-top:24px;padding:20px;background:#fff;color:var(--ink);border-radius:3px}.result h3{font-size:19px;margin-bottom:5px}.result p{font-size:13px}.result .btn{white-space:nowrap}
-.path-section,.product-section,.capabilities,.story{max-width:none}.path-section .wrap,.product-section .wrap,.capabilities .wrap,.story .wrap{max-width:1180px}
-.path-section{border-top:1px solid var(--line)}.path-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid #c9c5be;border-bottom:1px solid #c9c5be}
-.path-card{position:relative;display:block;min-height:275px;padding:26px 28px 40px;border-radius:0;background:transparent;border:0;border-right:1px solid #d5d0c9;box-shadow:none;transition:background .2s}.path-card:last-child{border-right:0}.path-card:hover{transform:none;background:#ebe7e0;box-shadow:none}.path-card .num{font-size:11px;color:var(--red);letter-spacing:.1em}.path-card h3{margin:25px 0 12px;font-size:23px}.path-card p{font-size:14px;line-height:1.65}.path-card:after{display:none}.path-card .card-arrow{position:absolute;right:26px;bottom:20px;width:auto;height:auto;background:none;color:var(--red);font-size:22px;box-shadow:none}.path-visual{opacity:.3;right:10px;width:120px}
-.product-section{background:#eeebe6;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid #c9c5be}.product-card{border:0;border-right:1px solid #d5d0c9;border-radius:0;padding:20px;background:transparent;box-shadow:none;transition:background .2s}.product-card:last-child{border-right:0}.product-card:hover{transform:none;box-shadow:none;background:#e6e1da}.product-visual{height:140px;border-radius:0;background:transparent;border:0;box-shadow:none}.product-visual:after{display:none}.product-visual svg{filter:none}.product-card h3{font-size:18px;margin:4px 0 9px}.product-card p{font-size:13px;min-height:76px}.product-card a{display:flex;justify-content:space-between;width:100%;margin:16px 0 0;padding-top:12px;border-top:1px solid #d5d0c9;color:var(--red);font-size:12px}
-.capabilities{background:#25272a;color:#fff}.capabilities .section-head p{color:#c2c3c5}.cap-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid #ffffff35;border-bottom:1px solid #ffffff35}.cap{padding:25px 24px;min-height:190px;border-radius:0;border:0;border-right:1px solid #ffffff28;border-bottom:1px solid #ffffff28;background:transparent;box-shadow:none}.cap:nth-child(3n){border-right:0}.cap:nth-last-child(-n+3){border-bottom:0}.cap:before,.cap:after{display:none}.cap .cap-num{display:block;width:auto;height:auto;padding:0;background:none;border:0;box-shadow:none;color:#ff8a61;font-size:10px;letter-spacing:.13em}.cap h3{margin:15px 0 9px;font-size:19px}.cap p{color:#c4c6c8;font-size:13px}
-.story{background:#fff}.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}.story h2{margin:14px 0 20px}.story p{font-size:15px;margin-bottom:16px}.story .milestones{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1px solid var(--line);margin-top:25px}.story .milestone{background:transparent;border-radius:0;padding:15px 12px;border-bottom:1px solid var(--line)}.story .milestone strong{color:var(--red);font-size:25px}.story .milestone span{font-size:11px;color:var(--muted)}.story-photo{border-radius:2px;min-height:360px}
-#quote{max-width:none;background:#eeebe6;border-top:1px solid var(--line);padding-top:84px;padding-bottom:84px}.quote-layout{max-width:1180px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}.quote-layout h2{margin:14px 0}.quote-layout p{max-width:34em}.contact-details{margin-top:22px;font-weight:750;line-height:2}.contact-details a{color:var(--red)}.quote-form{padding:26px;background:#fff;border:1px solid #d5d0c9}.quote-form input,.quote-form textarea{width:100%;padding:13px 2px;border:0;border-bottom:1px solid #c9c5be;border-radius:0;background:transparent;margin:0 0 16px;outline-offset:2px}.form-note{font-size:11px!important;color:#777!important}
-footer{max-width:none;padding:34px 6%;background:#202225;color:#c7c8cb;font-size:13px}footer a{color:#fff}footer span{font-size:11px;color:#999da1}
-button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #ff8a3d;outline-offset:3px}
-@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:122px;min-height:auto}.hero-art{height:460px;min-height:360px}.path-grid{grid-template-columns:1fr}.path-card{border-right:0;border-bottom:1px solid #d5d0c9;min-height:220px}.path-card:last-child{border-bottom:0}.product-grid{grid-template-columns:repeat(2,1fr)}.product-card:nth-child(2n){border-right:0}.product-card{border-bottom:1px solid #d5d0c9}.cap-grid{grid-template-columns:repeat(2,1fr)}.cap:nth-child(3n){border-right:1px solid #ffffff28}.cap:nth-child(2n){border-right:0}.cap:nth-last-child(-n+3){border-bottom:1px solid #ffffff28}.cap:nth-last-child(-n+2){border-bottom:0}.story-grid,.quote-layout{grid-template-columns:1fr;gap:36px}}
-@media(max-width:700px){nav{width:calc(100% - 20px);justify-content:space-between}nav a{padding:8px 9px;font-size:11px}nav a.m{display:none}nav a.logo{width:58px}.hero{padding:110px 6% 38px}.hero-copy>p{font-size:16px}.hero-art{height:350px;min-height:280px}.facts{font-size:10px;gap:12px}.result{grid-template-columns:1fr}.result .btn{justify-self:start}.path-card{padding:23px 18px}.product-grid{grid-template-columns:1fr 1fr}.product-card{padding:15px 11px}.product-visual{height:108px}.product-card p{font-size:11px;min-height:105px}.cap-grid{grid-template-columns:1fr}.cap,.cap:nth-child(2n),.cap:nth-child(3n){border-right:0;border-bottom:1px solid #ffffff28;min-height:0}.cap:last-child{border-bottom:0}.cap:nth-last-child(-n+2){border-bottom:1px solid #ffffff28}.cap:nth-last-child(-n+2):last-child{border-bottom:0}.quote-form{padding:18px}section{padding-top:68px;padding-bottom:68px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Industrial Brush Corporation: concept site</title><style>
+:root{--red:#d0112b;--ink:#1f2123;--paper:#f4f1ec;--mute:#5b5d61}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
+nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:60;display:flex;gap:6px;align-items:center;width:max-content;max-width:calc(100% - 24px);padding:8px;border-radius:99px;background:rgba(31,33,35,.86);backdrop-filter:blur(14px);box-shadow:0 14px 40px rgba(0,0,0,.25);white-space:nowrap}
+nav a{color:#fff;text-decoration:none;padding:9px 15px;border-radius:99px;font-size:15px}nav a:hover{background:#ffffff22}
+nav a.logo{background:var(--red);font-weight:800}nav a.cta{background:#fff;color:var(--ink);font-weight:700}
+section{padding:96px 6%;max-width:1320px;margin:auto}
+h1{font-size:clamp(42px,5.6vw,82px);line-height:.98;letter-spacing:-.03em;margin:0 0 22px}h1 b{color:var(--red)}
+h2{font-size:clamp(30px,3.6vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px}h3{margin:0 0 6px}
+p{color:var(--mute);max-width:34em}
+.btn{display:inline-block;border:0;border-radius:10px;padding:15px 22px;font:600 16px system-ui;background:var(--red);color:#fff;text-decoration:none;cursor:pointer}
+.alt{background:var(--ink)}
+.hero{display:flex;flex-wrap:wrap;align-items:center;min-height:100vh;padding-top:112px}.hero>div:first-child{flex:1 1 340px;min-width:0}
+#ibc-brush{flex:1.4 1 340px;min-width:0;height:min(68vh,600px);min-height:430px;position:relative;overflow:visible}
+.facts{display:flex;flex-wrap:wrap;gap:28px;margin-top:30px;font-weight:700}
+.panel{background:var(--ink);color:#fff;border-radius:24px;padding:clamp(22px,4vw,48px);box-shadow:0 30px 60px #0003}.panel p{color:#c7c8cb}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 26px}
+.chips button{font:600 15px system-ui;color:#fff;background:#ffffff12;border:1px solid #ffffff30;border-radius:99px;padding:11px 18px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.result{background:#fff;color:var(--ink);border-radius:16px;padding:24px}.result p{color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:30px}
+.card{background:linear-gradient(145deg,#fff,#ebe7e0);border-radius:18px;padding:26px;box-shadow:0 12px 30px #0000001a;border-top:4px solid var(--red);transition:transform .25s}.card:hover{transform:translateY(-6px)}
+input,textarea{width:100%;font:16px system-ui;padding:13px;border-radius:10px;border:1px solid #c9c5be;margin-bottom:12px}
+footer{background:var(--ink);color:#c7c8cb;padding:36px 6%}footer a{color:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid #ff8a3d;outline-offset:2px}
+@media(max-width:700px){nav a.m{display:none}.hero{padding-top:120px}.hero>div:first-child{flex-basis:100%}#ibc-brush{flex:1 1 100%;height:420px;min-height:420px}}
 </style></head><body>
-<nav aria-label="Main navigation">
-<a class="logo" href="#top"><img src="ibc-logo.svg" alt="Industrial Brush Corporation"></a>
-<a class="m" href="#applications">Applications</a><a class="m" href="#solutions">Brush solutions</a><a class="m" href="#capabilities">Capabilities</a><a class="m" href="#company">Our story</a><a class="cta" href="#quote">Request a quote</a>
-</nav>
-<section class="hero" id="top">
-<div class="hero-copy"><span class="eyebrow">Industrial brush solutions · Made in the USA</span>
+<nav aria-label="Main"><a class="logo" href="#top">IBC</a><a class="m" href="#finder">Find your brush</a><a class="m" href="#work">Applications</a><a class="m" href="#story">Our story</a><a class="cta" href="#quote">Request a quote</a></nav>
+<section class="hero" id="top"><div>
 <h1>The right brush for <b>your line.</b></h1>
-<p>Custom industrial brushes, made for the work your operation needs to get done. If it isn't in stock, we'll work with you to make it.</p>
-<div class="hero-actions"><a class="btn" href="#finder">Find your brush <span class="arrow">↗</span></a><button class="btn alt" id="replay-build" type="button">Replay build</button></div>
-<div class="facts"><span>Founded 1947</span><span>Roots to 1896</span><span>ISO 9001:2015</span><span>2 U.S. facilities</span></div></div>
-<div class="hero-art"><div class="hero-ring"></div><iframe class="brush-frame" src="brush-assembly.html" title="Industrial brush assembling itself" loading="eager" aria-hidden="true" tabindex="-1"></iframe></div>
-</section>
+<p>Custom industrial brushes, made in the USA. If it isn’t in stock, we’ll make it.</p>
+<a class="btn" href="#finder">Find your brush</a> <button class="btn alt" onclick="ibcBrushReplay()">Replay build</button>
+<div class="facts"><span>Since 1896</span><span>ISO 9001:2015</span><span>2 US facilities</span></div>
+</div><div id="ibc-brush" role="img" aria-label="Industrial cylinder brush assembling and spinning"></div></section>
 <section id="finder"><div class="panel">
-<span class="eyebrow">Start with the application</span><h2>Three steps to the right conversation.</h2><p>Tell us what you're working on. Your selections follow you into the project summary.</p>
-<div id="steps" aria-label="Brush selection questions"></div>
-<div class="result" aria-live="polite"><div><h3 id="rt">Let's find the right starting point.</h3><p id="rp">Choose an option in each step to build your project summary.</p></div><a class="btn" href="#quote">Continue with these details <span class="arrow">↗</span></a></div>
-</div></section>
-<section class="path-section" id="applications"><div class="wrap"><div class="section-head"><span class="eyebrow">Start with the work</span><h2>What are you trying to make happen?</h2><p>Every application has its own demands. Start with the job, and we'll help you explore the brush solution that fits.</p></div>
-<div class="path-grid">
-<a class="path-card" href="#quote"><span class="num">01 / FOOD & PRODUCE</span><h3>Wash, polish, peel & dry</h3><p>Support careful handling and consistent processing from field to finished product.</p><svg class="path-visual" viewBox="0 0 180 130" aria-hidden="true"><g fill="none" stroke="#5b938d" stroke-width="5"><ellipse cx="90" cy="65" rx="67" ry="23"/><path d="M23 65v18c0 14 30 25 67 25s67-11 67-25V65M35 55l12 39M52 48l12 53M70 44l8 57M90 42v60M110 44l-8 57M128 48l-12 53M145 55l-12 39"/></g></svg><span class="card-arrow">↗</span></a>
-<a class="path-card" href="#quote"><span class="num">02 / CONVEYOR & CLEANING</span><h3>Keep materials moving</h3><p>Remove buildup, manage debris, and help keep production equipment performing.</p><svg class="path-visual" viewBox="0 0 180 130" aria-hidden="true"><g fill="none" stroke="#367f91" stroke-width="5"><path d="M18 90h144M27 99v12M153 99v12M28 78h124"/><path d="M40 77V34M53 77V25M66 77V32M79 77V21M92 77V30M105 77V22M118 77V30M131 77V25M144 77V34" stroke-linecap="round"/></g></svg><span class="card-arrow">↗</span></a>
-<a class="path-card" href="#quote"><span class="num">03 / SPECIALTY APPLICATIONS</span><h3>Solve a more specific challenge</h3><p>From surface preparation to sealing and material handling, find a purpose-built approach.</p><svg class="path-visual" viewBox="0 0 180 130" aria-hidden="true"><g fill="none" stroke="#b17c4c" stroke-width="5"><rect x="25" y="28" width="130" height="74" rx="12"/><path d="M40 42l100 46M40 58l70 32M40 74l42 20M140 42L40 88"/></g></svg><span class="card-arrow">↗</span></a>
-</div></div></section>
-<section><div class="wrap split"><div class="split-art"><svg viewBox="0 0 520 360" role="img" aria-label="Illustration of brush coils and custom brush construction"><defs><linearGradient id="cyl" x2="0" y2="1"><stop stop-color="#e1e9e5"/><stop offset=".5" stop-color="#829c9a"/><stop offset="1" stop-color="#314d56"/></linearGradient></defs><g transform="translate(50 75)"><path d="M60 60h300v115H60z" fill="url(#cyl)" stroke="#c2d4ce" stroke-width="4"/><ellipse cx="60" cy="117" rx="35" ry="57" fill="#274653" stroke="#c2d4ce" stroke-width="4"/><ellipse cx="360" cy="117" rx="35" ry="57" fill="#a8bdb7" stroke="#e2ece7" stroke-width="4"/><g stroke="#8dc5b7" stroke-width="4"><path d="M75 60l-5 -38M92 60l0 -42M109 60l5 -38M126 60l9 -42M143 60l13 -38M160 60l17 -42M177 60l20 -38M194 60l24 -42M211 60l28 -38M228 60l32 -42M245 60l36 -38M262 60l40 -42M279 60l44 -38M296 60l48 -42M313 60l52 -38M330 60l55 -42"/></g><g stroke="#8dc5b7" stroke-width="4"><path d="M75 175l-5 38M92 175v42M109 175l5 38M126 175l9 42M143 175l13 38M160 175l17 42M177 175l20 38M194 175l24 42M211 175l28 38M228 175l32 42M245 175l36 38M262 175l40 42M279 175l44 38M296 175l48 42M313 175l52 38M330 175l55 42"/></g></g></svg><span class="art-label">Illustrative brush construction</span></div>
-<div class="split-copy"><span class="eyebrow">A better place to begin</span><h2>Not sure which brush you need? Start with the application.</h2><p>Brush selection is about more than dimensions. The material, operating conditions, desired action, and equipment all matter. Our application experience helps bring those details together.</p><div class="checklist"><div class="check"><i>✓</i><span>Begin with the product, surface, or process you're working with.</span></div><div class="check"><i>✓</i><span>Explore brush styles and construction options that fit the job.</span></div><div class="check"><i>✓</i><span>Bring your requirements to a specialist for a closer look.</span></div></div><a class="btn dark" href="#quote">Let's talk through your application <span class="arrow">↗</span></a></div></div></section>
-<section class="product-section" id="solutions"><div class="wrap"><div class="section-head"><span class="eyebrow">Explore brush solutions</span><h2>Purpose-built brushes. Practical choices.</h2><p>Different jobs call for different constructions. Explore a few of the brush families used across industrial applications.</p></div>
-<div class="product-grid">
-<article class="product-card"><div class="product-visual"><svg viewBox="0 0 200 130" aria-hidden="true"><g transform="translate(20 30)"><ellipse cx="25" cy="35" rx="19" ry="36" fill="#b5c7c1" stroke="#627b7b" stroke-width="3"/><path d="M25 -1h115v72H25z" fill="#839c98"/><ellipse cx="140" cy="35" rx="19" ry="36" fill="#d2ded8" stroke="#627b7b" stroke-width="3"/><path d="M38 0l-7 -18M52 0l0 -20M66 0l7 -19M80 0l14 -20M94 0l18 -19M108 0l22 -18M38 70l-7 18M52 70v20M66 70l7 19M80 70l14 20M94 70l18 19M108 70l22 18" stroke="#428c83" stroke-width="4"/></g></svg></div><h3>Spiral-wound brushes</h3><p>For consistent brush pressure and contact across demanding cleaning and processing applications.</p><a href="#quote">Explore this solution <span>↗</span></a></article>
-<article class="product-card"><div class="product-visual"><svg viewBox="0 0 200 130" aria-hidden="true"><g fill="none" stroke="#4e8b85" stroke-width="6" stroke-linecap="round"><path d="M28 93h144M35 87V45M48 87V31M61 87V39M74 87V25M87 87V35M100 87V22M113 87V36M126 87V27M139 87V39M152 87V30M165 87V45"/><path d="M25 98h150" stroke="#758d91" stroke-width="8"/></g></svg></div><h3>Brush strips & scrapers</h3><p>Flexible options for sealing, wiping, guiding, and removing loose material in tight spaces.</p><a href="#quote">Explore this solution <span>↗</span></a></article>
-<article class="product-card"><div class="product-visual"><svg viewBox="0 0 200 130" aria-hidden="true"><g transform="translate(100 65)"><circle r="48" fill="#aebfba" stroke="#647d7b" stroke-width="4"/><circle r="29" fill="#dbe4df" stroke="#647d7b" stroke-width="4"/><circle r="12" fill="#294653"/><g stroke="#4f8e83" stroke-width="4" stroke-linecap="round"><path d="M0 -49V-62M25 -42l8 -12M43 -25l13 -7M49 0h14M43 25l13 7M25 42l8 12M0 49v13M-25 42l-8 12M-43 25l-13 7M-49 0h-14M-43 -25l-13 -7M-25 -42l-8 -12"/></g></g></svg></div><h3>Staple-set brushes</h3><p>Custom tuft patterns and fill materials for specialized brushing, washing, and polishing.</p><a href="#quote">Explore this solution <span>↗</span></a></article>
-<article class="product-card"><div class="product-visual"><svg viewBox="0 0 200 130" aria-hidden="true"><g transform="translate(28 35)"><path d="M0 0h145v60H0z" fill="#aebfba" stroke="#6d8582" stroke-width="3"/><path d="M8 4l-5 -23M23 4l0 -26M38 4l7 -23M53 4l12 -25M68 4l15 -24M83 4l18 -24M98 4l21 -24M113 4l25 -23M128 4l29 -21" stroke="#4e8c83" stroke-width="4"/><path d="M8 60l-5 22M23 60v25M38 60l7 22M53 60l12 24M68 60l15 22M83 60l18 24M98 60l21 22M113 60l25 23M128 60l29 21" stroke="#4e8c83" stroke-width="4"/></g></svg></div><h3>Custom configurations</h3><p>Application-specific brush designs built around your equipment and performance requirements.</p><a href="#quote">Explore custom options <span>↗</span></a></article>
-</div></div></section>
-<section class="capabilities" id="capabilities"><div class="wrap"><div class="section-head"><span class="eyebrow">More than a brush</span><h2>Experience behind every detail.</h2><p>From the first application conversation to manufacturing and ongoing service, the goal is a brush solution that works in the real world.</p></div>
-<div class="cap-grid"><article class="cap"><span class="cap-num">01 / UNDERSTAND</span><h3>Application experience</h3><p>Work through the materials, conditions, and brushing action required for the job.</p></article><article class="cap"><span class="cap-num">02 / ENGINEER</span><h3>Custom design</h3><p>Configure brush construction, fill materials, density, trim, and core options around the application.</p></article><article class="cap"><span class="cap-num">03 / MANUFACTURE</span><h3>U.S. manufacturing</h3><p>Two manufacturing locations support a broad range of industrial brush requirements.</p></article><article class="cap"><span class="cap-num">04 / MAINTAIN</span><h3>Repair & retrimming</h3><p>Explore service options that can help extend brush life and support equipment uptime.</p></article><article class="cap"><span class="cap-num">05 / SUPPORT</span><h3>Technical guidance</h3><p>Get help with dimensions, construction details, materials, and application questions.</p></article><article class="cap"><span class="cap-num">06 / IMPROVE</span><h3>Keep the process moving</h3><p>Bring operating feedback back into the conversation as needs and conditions evolve.</p></article></div></div></section>
-<section class="story" id="company"><div class="wrap story-grid"><div><span class="eyebrow">A long view of the work</span><h2>Brushmaking experience, built over generations.</h2><p>Industrial Brush Corporation was founded in 1947, with roots reaching back to Pioneer Brush in 1896. Today, the company serves a wide range of industrial applications from locations in St. George, Utah, and Lakeland, Florida.</p><p>That history matters because every application brings its own details. Experience helps turn those details into a brush designed for the work.</p><div class="milestones"><div class="milestone"><strong>1947</strong><span>IBC founded</span></div><div class="milestone"><strong>1896</strong><span>Roots trace to Pioneer Brush</span></div><div class="milestone"><strong>2</strong><span>U.S. manufacturing locations</span></div><div class="milestone"><strong>ISO</strong><span>9001:2015 certified</span></div></div></div>
-<div class="story-photo"><svg viewBox="0 0 520 360" role="img" aria-label="Abstract illustration of industrial brush manufacturing"><defs><linearGradient id="machine" x2="0" y2="1"><stop stop-color="#f7faf6"/><stop offset="1" stop-color="#8ca8a1"/></linearGradient></defs><rect x="55" y="72" width="410" height="220" rx="18" fill="url(#machine)" stroke="#5c7b78" stroke-width="5"/><rect x="85" y="100" width="160" height="160" rx="12" fill="#173b4b"/><rect x="275" y="100" width="160" height="160" rx="12" fill="#d5e1dc"/><g stroke="#75b7a9" stroke-width="7" stroke-linecap="round"><path d="M110 130h110M110 150h110M110 170h110M110 190h110M110 210h110M110 230h110"/></g><g stroke="#4c7e79" stroke-width="5"><path d="M300 120v120M315 120v120M330 120v120M345 120v120M360 120v120M375 120v120M390 120v120M405 120v120"/></g><path d="M55 290h410" stroke="#54716e" stroke-width="10" stroke-linecap="round"/><circle cx="115" cy="310" r="18" fill="#173b4b"/><circle cx="405" cy="310" r="18" fill="#173b4b"/></svg><div class="story-caption">A legacy of practical manufacturing expertise</div></div></div></section>
-<section id="quote"><div class="quote-layout"><div><span class="eyebrow">Let's talk about your brush</span><h2>Tell us what the work demands.</h2><p>Your selections are carried into the project summary. Contact Industrial Brush directly to continue the conversation.</p><p class="contact-details"><a href="tel:8002286146">(800) 228-6146</a><br><a href="mailto:sales@industrialbrush.com">sales@industrialbrush.com</a></p><a class="btn dark" href="https://industrialbrush.com/" target="_blank" rel="noopener">Visit IndustrialBrush.com <span class="arrow">↗</span></a></div>
-<div class="quote-form"><input aria-label="Name" placeholder="Name"><input aria-label="Work email" type="email" placeholder="Work email"><textarea id="sum" aria-label="Project details" rows="5" placeholder="Your project details will appear here."></textarea><p class="form-note">Independent concept preview. This form does not submit or store information.</p></div></div></section>
-<footer>Industrial Brush Corporation · <a href="tel:8002286146">(800) 228-6146</a> · <a href="mailto:sales@industrialbrush.com">sales@industrialbrush.com</a><br><span>Independent concept design · Not the official IBC website.</span></footer>
+<h2>Three taps to the right conversation.</h2><p>Tell us where you are. Your answers follow you to the quote.</p>
+<div id="steps"></div>
+<div class="result" aria-live="polite"><h3 id="rt"></h3><p id="rp"></p><a class="btn" href="#quote">Continue with these details</a></div></div></section>
+<section id="work"><h2>Built for the work you do.</h2><div class="grid">
+<div class="card"><h3>Food and produce</h3><p>Washing, waxing, peeling, polishing and drying.</p></div>
+<div class="card"><h3>Glass washing</h3><p>Brushes for glass cleaning lines.</p></div>
+<div class="card"><h3>Circuit boards</h3><p>Printed circuit board brushes and wheels.</p></div>
+<div class="card"><h3>Vehicle washing</h3><p>Wash brushes, plus RV and truck spray shields.</p></div></div></section>
+<section id="story"><h2>More than a century of bristle know-how.</h2><p>IBC was created in 1947, with roots going back to 1896. Experienced staff help you work out the best brush for the job.</p></section>
+<section id="quote"><h2>Let’s talk about your brush.</h2><p>Your selections are already filled in.</p>
+<div style="max-width:560px"><input aria-label="Name" placeholder="Name"><input aria-label="Email" placeholder="Work email"><textarea id="sum" aria-label="Project details" rows="4"></textarea>
+<button class="btn" onclick="document.getElementById('sent').textContent='Concept preview: nothing was sent. Call (800) 228-6146.'">Send request</button><p id="sent" role="status"></p></div></section>
+<footer>Industrial Brush Corporation · <a href="tel:8002286146">(800) 228-6146</a> · <a href="mailto:sales@industrialbrush.com">sales@industrialbrush.com</a><br>Concept design, not the official IBC website.</footer>
 <script>
-(function(){
- const Q=[
-  ['What do you need?',['Replace a worn brush','Solve a line problem','Design something new']],
-  ['Where will it work?',['Food and produce','Glass washing','Circuit boards','Vehicle washing','Conveying and material handling','Wood processing','Surface preparation','Other / not sure']],
-  ['What do you know so far?',['I have the old brush','I have dimensions or a drawing','Not sure yet']]
- ];
- const pick=[0,0,2],steps=document.getElementById('steps');
- const prompts=[
-  ['Let's match your brush','A photo, sample, or rough measurements are a useful starting point.'],
-  ['Let's work through the problem','Describe the process and what you need the brush to do.'],
-  ['Let's explore a custom design','We can work through brush style, size, fill, trim, and construction together.']
- ];
- function draw(){
-  steps.innerHTML='';
-  Q.forEach(([question,options],i)=>{
-   const wrap=document.createElement('div');wrap.className='step';
-   const h=document.createElement('h3');h.textContent=question;wrap.appendChild(h);
-   const group=document.createElement('div');group.className='chips';
-   options.forEach((option,n)=>{
-    const button=document.createElement('button');button.type='button';button.textContent=option;
-    button.setAttribute('aria-pressed',String(pick[i]===n));
-    button.addEventListener('click',()=>{pick[i]=n;draw();});
-    group.appendChild(button);
-   });
-   wrap.appendChild(group);steps.appendChild(wrap);
-  });
-  document.getElementById('rt').textContent=prompts[pick[0]][0]+': '+Q[1][1][pick[1]];
-  document.getElementById('rp').textContent=prompts[pick[0]][1];
-  document.getElementById('sum').value=Q.map((q,i)=>q[0]+' '+q[1][pick[i]]).join('\n');
- }
- draw();
- document.getElementById('replay-build').addEventListener('click',()=>{const frame=document.querySelector('.brush-frame');try{frame.contentWindow.ibcBrushReplay()}catch(e){frame.src='brush-assembly.html'}});
+const Q=[['What do you need?',['Replace a worn brush','Solve a line problem','Design something new']],['Where will it work?',['Food and produce','Glass','Circuit boards','Vehicle wash','Wood']],['What do you know so far?',['I have the old brush','I have dimensions','Not sure yet']]];
+const pick=[0,0,2],R=[['Let’s match your brush','A photo and rough measurements are a good start.'],['Let’s fix the problem','Describe what is going wrong and our staff can help narrow it down.'],['Let’s design it','We can work through style, size, fill and trim together.']];
+function draw(){const s=document.getElementById('steps');s.innerHTML='';Q.forEach(([q,o],i)=>{s.insertAdjacentHTML('beforeend','<h3>'+q+'</h3>');const d=document.createElement('div');d.className='chips';o.forEach((x,n)=>{const b=document.createElement('button');b.textContent=x;b.setAttribute('aria-pressed',pick[i]===n);b.onclick=()=>{pick[i]=n;draw();s.querySelectorAll('.chips')[i].children[n].focus({preventScroll:true})};d.appendChild(b)});s.appendChild(d)});
+document.getElementById('rt').textContent=R[pick[0]][0]+': '+Q[1][1][pick[1]].toLowerCase();document.getElementById('rp').textContent=R[pick[0]][1];
+document.getElementById('sum').value=Q.map((q,i)=>q[0]+' '+q[1][pick[i]]).join('\n')}draw();
+</script>
+<script>(function(){
+
+const host=document.getElementById('ibc-brush');if(!host)return;
+const cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');
+cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50';document.body.appendChild(cv);
+const gl=cv.getContext('webgl',{antialias:true,alpha:true});
+const ya=43*Math.PI/180,pi=11*Math.PI/180,cy=Math.cos(ya),sy=Math.sin(ya),cp=Math.cos(pi),sp=Math.sin(pi);
+const M=[cy,sp*sy,-cp*sy, 0,cp,sp, sy,-sp*cy,cp*cy];
+const common=`precision highp float;uniform mat3 M;uniform vec2 view,off;uniform float sc,spin,t;
+vec2 screen(vec3 q){return (vec2(800.,550.)+vec2(q.x,-q.y)*4200./(4200.-q.z))*sc+off;}
+vec4 clip(vec2 s,float z){return vec4(s.x/view.x*2.-1.,1.-s.y/view.y*2.,-z/1200.,1.);}`;
+function prog(v,f){const p=gl.createProgram();[[gl.VERTEX_SHADER,common+v],[gl.FRAGMENT_SHADER,'precision highp float;'+f]].forEach(([k,s])=>{const o=gl.createShader(k);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));gl.attachShader(p,o)});gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))console.error('LINK',gl.getProgramInfoLog(p));return p}
+const bp=prog(`attribute vec2 k;attribute vec4 a,b;attribute vec4 s;uniform float width,front;varying vec3 col;
+vec3 at(float u){float ang=a.y+(a.z-a.y)*u-.07*u*u+spin;float r=130.+(a.w-130.)*u;return M*vec3(a.x+(b.x-a.x)*u,r*cos(ang),r*sin(ang));}
+void main(){float u=k.x;
+ float p=clamp((t-s.z)/s.y,0.,1.);float left=1.-p*p*p*(p*(p*6.-15.)+10.),swirl=left;float wrap=1.-smoothstep(.45,1.,p);
+ // the same tuft all the way in: only its place in orbit changes
+ float ang=a.y+(a.z-a.y)*u-.07*u*u+spin+s.x*swirl;float r=130.+(a.w-130.)*u+230.*wrap;
+ vec3 q=M*vec3(a.x+(b.x-a.x)*u+0.,r*cos(ang),r*sin(ang));
+ float u2=u+.05,ang2=a.y+(a.z-a.y)*u2-.07*u2*u2+spin+s.x*swirl,r2=130.+(a.w-130.)*u2+230.*wrap;
+ vec3 q2=M*vec3(a.x+(b.x-a.x)*u2+0.,r2*cos(ang2),r2*sin(ang2));
+ vec2 pos=screen(q),dir=normalize(screen(q2)-pos);
+ float h=a.y+spin+s.x*swirl,R=130.+230.*wrap;
+ vec3 orb=M*vec3(a.x,R*cos(h),R*sin(h));
+ pos+=(vec2(b.z,b.w)*view-screen(orb))*(1.-smoothstep(0.,.6,p));
+ pos+=vec2(-dir.y,dir.x)*k.y*width*(1.-.6*u)*smoothstep(0.,.15,p);
+ gl_Position=clip(pos,q.z);
+ bool near=p<1.&&orb.z>180.;
+ float occ=mix(.3,1.12,smoothstep(0.,.85,u));
+ float th=a.z+spin+s.x*swirl;vec3 nv=M*vec3(0.,cos(th),sin(th));
+ vec3 L=normalize(vec3(-.4,.65,.65)),H=normalize(L+vec3(0,0,1));
+ float kd=max(dot(nv,L),0.),rim=pow(max(dot(nv,normalize(vec3(.5,.6,-.62))),0.),2.);
+ float fill=clamp(dot(nv,vec3(.35,-.55,.76)),0.,1.);
+ vec3 T=normalize(q2-q);float sh=pow(clamp(1.-pow(dot(T,H),2.),0.,1.),30.)*kd;
+ col=vec3(.82,.065,.16)*(.36+.85*kd+.3*fill)*occ*b.y+vec3(1.,.59,.55)*sh*occ*.5+vec3(1.,.47,.37)*rim*occ*occ*.4;
+ if(p<=0.||near!=(front>.5))gl_Position=vec4(2.,2.,2.,1.);}`,`varying vec3 col;void main(){gl_FragColor=vec4(col,1.);}`);
+const tp=prog(`attribute vec3 a;varying vec3 n,o;void main(){float th=a.y+spin;vec3 q=M*vec3(a.x,a.z*cos(th),a.z*sin(th));
+ n=M*vec3(0.,cos(th),sin(th));o=vec3(a.x,a.y,a.z);gl_Position=clip(screen(q),q.z);}`,
+`varying vec3 n,o;void main(){vec3 N=normalize(n);float d=max(dot(N,normalize(vec3(-.4,.65,.65))),0.);
+ float band=exp(-pow((N.y-.55)/.18,2.))*.45+exp(-pow((N.y+.5)/.2,2.))*.16;
+ vec3 c=vec3(.62,.65,.69)*(.22+.6*d)+band;c*=1.+.03*sin(o.x*1.7);
+ float cw=960./39.,x=clamp(floor((o.x+480.)/cw+.5),0.,39.)*cw-480.;
+ float rw=6.28318/30.,da=mod(o.y-x*.0028+rw*.5,rw)-rw*.5;
+ float hole=length(vec2(o.x-x,da*o.z));c*=mix(.18,1.,smoothstep(6.,8.,hole));
+ gl_FragColor=vec4(c,1.);}`);
+const hp=prog(`attribute vec2 a;varying vec2 d;void main(){vec3 c=M*vec3(-522.,0.,0.);
+ d=vec2(800.,550.)+vec2(c.x,-c.y)*4200./(4200.-c.z)+(a-.5)*430.;gl_Position=clip(d*sc+off,0.);}`,
+`uniform mat3 M;uniform float spin,px;varying vec2 d;
+float box(float a,float b,float ha,float hb,float k){vec2 q=abs(vec2(a,b))-vec2(ha,hb)+k;return length(max(q,0.))+min(max(q.x,q.y),0.)-k;}
+float sec(float a,float n){float s=6.2831853/n;return mod(a+s*.5,s)-s*.5;}
+void add(inout vec2 r,float v,float m){if(v<r.x)r=vec2(v,m);}
+vec2 map(vec3 p){float h=-492.-p.x,r=length(p.yz),a=atan(p.z,p.y)-spin;
+ vec2 o=vec2(box(r-158.,h-12.,24.,26.,7.),0.);
+ add(o,box(r,h+6.,140.,12.,2.),1.);
+ add(o,max(box(sec(a+(r-55.)*.011,6.)*r,h-18.-(140.-r)*.16,13.,14.,7.),abs(r-98.)-46.),0.);
+ add(o,box(r-137.,h-34.,5.,7.,3.),2.);
+ add(o,box(r,h-28.,62.+1.6*max(cos(a*48.),0.),44.,8.),0.);
+ add(o,box(r-44.,h-74.,11.,7.,4.),2.);
+ float t=sec(a,12.),u=r*cos(t)-161.,v=r*sin(t);
+ add(o,max(max(abs(u)*.866+abs(v)*.5,abs(v))-9.,abs(h-41.)-9.),3.);
+ float y=r*cos(a),z=r*sin(a);
+ o.x=max(o.x,-max(max(abs(y)*.866+abs(z)*.5,abs(z))-25.,30.-h));return o;}
+void main(){vec3 o=vec3(0.,0.,4200.)*M,ray=normalize(vec3(d.x-800.,550.-d.y,-4200.))*M;
+ float t=3700.,best=9.,bt=0.;
+ for(int i=0;i<90;i++){float e=map(o+ray*t).x;if(e/px<best){best=e/px;bt=t;}if(e<.3||t>4900.)break;t+=e*.75;}
+ float alpha=1.-clamp(best,0.,1.);if(alpha<=0.)discard;
+ vec3 p=o+ray*bt;vec2 k=vec2(1.,-1.)*.7;
+ vec3 n=normalize(k.xyy*map(p+k.xyy).x+k.yyx*map(p+k.yyx).x+k.yxy*map(p+k.yxy).x+k.xxx*map(p+k.xxx).x);
+ float m=map(p).y,ao=1.-.35*clamp((6.-map(p+n*6.).x)/6.,0.,1.)-.3*clamp((16.-map(p+n*16.).x)/16.,0.,1.)-.2*clamp((34.-map(p+n*34.).x)/34.,0.,1.);
+ vec3 rv=M*reflect(ray,n),nv=M*n;
+ float env=.12+.75*exp(-pow((rv.y-.55)/.22,2.))+.55*exp(-pow((rv.x+.65)/.16,2.))+.25*clamp(rv.y+.3,0.,1.);
+ float dif=clamp(dot(nv,normalize(vec3(-.45,.7,.55))),0.,1.);
+ vec3 base=vec3(.69,.72,.76);float fl=.85,df=.3;
+ if(m>.5){base=vec3(.2,.22,.25);fl=.35;df=.45;}
+ if(m>1.5){base=vec3(.84,.08,.16);fl=.45;df=.75;}
+ if(m>2.5){base=vec3(.8,.82,.84);fl=.9;df=.3;}
+ vec3 col=base*(env*fl+dif*df)+pow(clamp(dot(rv,normalize(vec3(-.4,.6,.7))),0.,1.),40.)*.67;
+ if(m<.5)col*=1.+.05*sin(length(p.yz)*1.9);
+ col=clamp(col*ao,0.,1.);gl_FragColor=vec4(col*alpha,alpha);}`);
+function buf(d){const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(d),gl.STATIC_DRAW);return b}
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647,g=()=>Math.sqrt(-2*Math.log(rnd()))*Math.cos(6.283*rnd());
+const small=innerWidth<700,PER=small?36:64,data=[];
+for(let row=0;row<30;row++)for(let c=0;c<40;c++){
+ const x=-480+c*960/39,th=6.28318*row/30+x*.0028,tip=(Math.floor(c/5)%2)?266:285;
+ const late=1,when=.2+c/39*1.8,dur=3,dr=1.2+.08*Math.cos(6.28318*row/30),dx=.12+.22*Math.sin(6.28318*row/30),turn=-2.2;
+ for(let i=0;i<PER;i++)data.push({a:[x+g()*3,th+g()*.012,th+g()*.034,tip+g()*2.2],b:[x+g()*7,.75+rnd()*.45,dr,dx],s:[turn,dur,when,late]})}
+const batches=[];for(let i=0;i<data.length;i+=8000){const v=[],ix=[];data.slice(i,i+8000).forEach((d,j)=>{
+ for(const u of[0,.34,.68,1])for(const side of[-1,1])v.push(u,side,...d.a,...d.b,...d.s);
+ for(let q=0;q<3;q++){const n=j*8+q*2;ix.push(n,n+1,n+2,n+1,n+3,n+2)}});
+ const e=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,e);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(ix),gl.STATIC_DRAW);
+ batches.push([buf(v),e,ix.length])}
+const core=[];for(let i=0;i<120;i++){const a=i/120*6.28318,b=(i+1)/120*6.28318,L=-488,R=488,r=128;
+ core.push(L,a,r,R,a,r,R,b,r,L,a,r,R,b,r,L,b,r, R,a,r,R,a,0,R,b,r, L,a,r,L,b,r,L,a,0)}
+const cb=buf(core),qb=buf([0,0,1,0,0,1,0,1,1,0,1,1]);
+function attrs(p,list,stride){for(let i=0;i<8;i++)gl.disableVertexAttribArray(i);let o=0;for(const[n,c]of list){const l=gl.getAttribLocation(p,n);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,c,gl.FLOAT,false,stride*4,o*4);o+=c}}
+const U=(p,n)=>gl.getUniformLocation(p,n);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches,box=host;
+let start=performance.now();window.ibcBrushReplay=()=>{start=performance.now()};
+function frame(now){
+ const dpr=Math.min(devicePixelRatio||1,2),W=innerWidth,H=innerHeight;
+ if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+ const r=box.getBoundingClientRect(),t=still?99:(now-start)/1000,sc=Math.min(r.width/1180,r.height/720);
+ const off=[r.left+r.width/2-800*sc,r.top+r.height/2-550*sc];
+ const spin=still?0:(t<1.2?t*t/2.4:t-.6)*.55;
+ if(t>13&&(r.bottom<0||r.top>H)){gl.clear(gl.COLOR_BUFFER_BIT);if(!still)requestAnimationFrame(frame);return}
+ gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ const use=p=>{gl.useProgram(p);gl.uniformMatrix3fv(U(p,'M'),false,M);gl.uniform2f(U(p,'view'),W,H);gl.uniform2f(U(p,'off'),off[0],off[1]);gl.uniform1f(U(p,'sc'),sc);gl.uniform1f(U(p,'spin'),spin);gl.uniform1f(U(p,'t'),t)};
+ gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND);
+ use(tp);gl.bindBuffer(gl.ARRAY_BUFFER,cb);attrs(tp,[['a',3]],3);gl.drawArrays(gl.TRIANGLES,0,core.length/3);
+ const tufts=front=>{use(bp);gl.uniform1f(U(bp,'front'),front);gl.uniform1f(U(bp,'width'),Math.max(.55/dpr,1.4*sc*(small?1.5:1)));
+ for(const[v,e,n]of batches){gl.bindBuffer(gl.ARRAY_BUFFER,v);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,e);attrs(bp,[['k',2],['a',4],['b',4],['s',4]],14);gl.drawElements(gl.TRIANGLES,n,gl.UNSIGNED_SHORT,0)}
+};
+ tufts(0);
+ gl.disable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+ use(hp);gl.uniform1f(U(hp,'px'),1/(sc*dpr));
+ gl.bindBuffer(gl.ARRAY_BUFFER,qb);attrs(hp,[['a',2]],2);gl.drawArrays(gl.TRIANGLES,0,6);
+ gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND);tufts(1);
+ if(!still)requestAnimationFrame(frame)}
+start=performance.now();requestAnimationFrame(frame);if(still){addEventListener('resize',()=>requestAnimationFrame(frame));addEventListener('scroll',()=>requestAnimationFrame(frame))}
 })();
 </script></body></html>
