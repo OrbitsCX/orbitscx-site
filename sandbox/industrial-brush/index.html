@@ -193,21 +193,6 @@ footer{padding:40px 6%;font-size:15px}
 
  .directory-link{margin:0 0 24px}.directory-link a{display:inline-flex;gap:12px;padding:12px 16px;border:1px solid #d9d4cc;background:#fff;color:#202326;text-decoration:none;font:700 14px Archivo,system-ui,sans-serif}.directory-link a b{color:#cf1830}.directory-link a:hover{border-color:#cf1830;color:#cf1830}
 
-/* Editorial product storytelling: visual context without changing the buying journey */
-.work-showcase{max-width:none;background:#202326;color:#fff;padding:clamp(70px,8vw,110px) 6%;position:relative;overflow:hidden}
-.work-showcase:before{content:"";position:absolute;inset:0;background:radial-gradient(850px 420px at 88% 5%,rgba(237,123,36,.16),transparent 66%),linear-gradient(135deg,rgba(255,255,255,.025),transparent 58%);pointer-events:none}
-.work-showcase-inner{max-width:1180px;margin:auto;position:relative}
-.work-showcase-heading{max-width:760px;margin-bottom:36px}
-.work-showcase-heading h2{margin:14px 0;color:#fff}.work-showcase-heading h2 em{font-style:normal;color:#f0a05d}
-.work-showcase-heading p{max-width:44em;color:#c9cbcd;font-size:19px}
-.work-showcase-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.work-card{min-height:360px;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:26px;color:#fff;text-decoration:none;overflow:hidden;background:#34383c;border:1px solid #ffffff25}
-.work-card:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,12,14,.04) 12%,rgba(10,12,14,.18) 42%,rgba(10,12,14,.92) 100%);transition:background .25s}
-.work-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.work-card:hover img{transform:scale(1.045)}
-.work-card-label,.work-card strong,.work-card small{position:relative;z-index:1}.work-card-label{font:800 11px Archivo,sans-serif;letter-spacing:.13em;color:#ffb36f;margin-bottom:14px}.work-card strong{font:700 clamp(21px,2.2vw,27px)/1.12 Archivo,sans-serif;max-width:15em}.work-card small{font:15px/1.45 "Source Sans 3",sans-serif;color:#e0e1e2;margin-top:8px;max-width:27em}
-.work-showcase-foot{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;margin-top:24px;padding-top:20px;border-top:1px solid #ffffff35}.work-showcase-foot span{font:700 12px Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#bfc2c5}.work-showcase-foot a{font:700 14px Archivo,sans-serif;color:#fff;text-decoration:none;border-bottom:1px solid #f0a05d;padding-bottom:4px}.work-showcase-foot a:hover{color:#ffbd86}
-@media(max-width:760px){.work-showcase-grid{grid-template-columns:1fr}.work-card{min-height:300px}.work-showcase-foot{align-items:flex-start;flex-direction:column}}
 </style></head><body>
 <nav aria-label="Main navigation">
 <a class="logo" href="#top" aria-label="Industrial Brush Corporation home"><img src="ibc-logo.svg" alt="Industrial Brush Corporation"></a>
@@ -216,18 +201,10 @@ footer{padding:40px 6%;font-size:15px}
 <section class="hero" id="top"><div>
 <h1>The world runs on <b>brushes.</b></h1>
 <p>Most people never notice. From food processing to surface preparation, IBC builds the brushes that help industry keep moving.</p>
-<a class="btn" href="#work-showcase">See what brushes make possible</a>
+<a class="btn" href="#finder">Find a brush for the job</a>
 <div class="facts"><span>Founded 1947</span><span>Roots to 1896</span><span>ISO 9001:2015</span><span>2 US facilities</span></div>
 </div><div id="ibc-brush" role="img" aria-label="Industrial cylinder brush assembling and spinning"></div></section>
 
-<section class="work-showcase" id="work-showcase" aria-labelledby="work-showcase-title"><div class="work-showcase-inner">
-<div class="work-showcase-heading"><span class="section-kicker">The work behind the brush</span><h2 id="work-showcase-title">Small component. <em>Big impact.</em></h2><p>Industrial brushes do more than look like brushes. They wash and handle produce, clean conveyors, prepare surfaces and help keep production moving. Explore the work first. Then discover the construction behind it.</p></div>
-<div class="work-showcase-grid">
-<a class="work-card" href="#industries"><img src="https://industrialbrush.com/wp-content/uploads/2018/11/cylinder_brush01.jpg" alt="Industrial cylinder brushes used with fresh produce"><span class="work-card-label">01 / FOOD & PRODUCE</span><strong>Clean, wash and handle.</strong><small>Brushes for washing, waxing, peeling, polishing and drying produce.</small></a>
-<a class="work-card" href="#industries"><img src="https://industrialbrush.com/wp-content/uploads/2018/11/spiral-coils-bakery.jpg" alt="Industrial spiral coil brushes in green and white"><span class="work-card-label">02 / CONVEYING & PROCESSING</span><strong>Keep the process moving.</strong><small>Brushes that clean conveyors and help manage material through production.</small></a>
-<a class="work-card" href="#solutions"><img src="https://industrialbrush.com/wp-content/uploads/2018/11/Sp_Co_Cy_Br.jpg" alt="Industrial split-core brush assembly showing its construction"><span class="work-card-label">03 / ENGINEERED CONSTRUCTION</span><strong>Built around the job.</strong><small>Different brush forms, materials and densities for different operating needs.</small></a>
-</div><div class="work-showcase-foot"><span>Know the application?</span><a href="#industries">Explore industries & applications ↗</a><a href="#solutions">Explore brush constructions ↗</a></div>
-</div></section>
 <section class="journey-band" id="journey" aria-label="How to explore IBC brush information">
 <div class="journey-inner"><div class="journey-heading"><span class="journey-kicker">A clear path through the information</span><h2>From the job to the right brush details.</h2><p>We'll guide you through the information in a logical order, not guess at a brush from a few clicks. Explore the job, the application and possible brush constructions, then use the technical details or speak with IBC to confirm the right fit. Follow the sequence or jump directly to the information you already need.</p></div>
 <ol class="journey-track">
