@@ -8087,7 +8087,7 @@ box-shadow:0 0 0 5px rgba(71,106,149,.16),0 8px 18px rgba(14,20,25,.2),inset 0 1
 .guide-card-kicker{font:800 13px Archivo,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#8a5440}
 .guide-card-copy strong{font:800 22px/1.2 Archivo,sans-serif;letter-spacing:-.01em;color:#0e1419}
 .guide-card-meta{font-size:14px;color:#655f5a}
-.guide-card-action{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 24px;border-radius:999px;background:linear-gradient(180deg,#54779f,#304d68);color:#fff;font:700 15px Archivo,sans-serif;white-space:nowrap}
+.guide-card-action{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 24px;border:3px solid #a9705a;border-radius:999px;background:linear-gradient(180deg,#a9705a,#7c4d3c);color:#fff;font:700 15px Archivo,sans-serif;white-space:nowrap}
 
 
 @media(max-width:700px){
@@ -8210,14 +8210,15 @@ ime-cue::after{
 #services .svc-capability .ico svg *{transition:stroke .45s ease}
 #project-journey .journey-node{isolation:isolate}
 #project-journey .journey-node::after{z-index:-1}
-/* v652 — the guide button gets the same cool inner light as the capability badges. */
-.guide-card-action{position:relative}
+/* v653 — copper guide button with the same cool inner light as the capability badges. */
+.guide-card-action{position:relative;isolation:isolate}
 .guide-card-action::after{
   content:"";
+  z-index:-1;
   position:absolute;
   inset:0;
   border-radius:inherit;
-  background:radial-gradient(ellipse at center,rgba(150,205,255,.42) 0%,rgba(110,175,240,.2) 45%,transparent 72%);
+  background:radial-gradient(ellipse at center,rgba(150,205,255,.42) 0%,rgba(110,175,240,.2) 45%,transparent 72%),linear-gradient(155deg,#4a617a 0%,#2c3d50 55%,#1d2936 100%);
   box-shadow:inset 0 0 16px 2px rgba(130,195,255,.5);
   opacity:0;
   pointer-events:none;
