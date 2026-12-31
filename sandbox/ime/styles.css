@@ -8210,7 +8210,19 @@ ime-cue::after{
 #services .svc-capability .ico svg *{transition:stroke .45s ease}
 #project-journey .journey-node{isolation:isolate}
 #project-journey .journey-node::after{z-index:-1}
-.guide-card-action,
+/* v652 — the guide button gets the same cool inner light as the capability badges. */
+.guide-card-action{position:relative}
+.guide-card-action::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  background:radial-gradient(ellipse at center,rgba(150,205,255,.42) 0%,rgba(110,175,240,.2) 45%,transparent 72%);
+  box-shadow:inset 0 0 16px 2px rgba(130,195,255,.5);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .45s ease;
+}
 .report-card-action{transition:box-shadow .35s ease !important}
 @media(hover:hover){
   #services .svc-capability:hover .ico::after,
@@ -8218,18 +8230,19 @@ ime-cue::after{
   #services .svc-capability:hover .ico svg *{stroke:#e4f3ff}
   #services .svc-capability:hover::before,
   #products .tile:hover::before{opacity:.35 !important}
-  .guide-card:hover .guide-card-action,
+  .guide-card:hover .guide-card-action::after{opacity:1}
   .report-card:hover .report-card-action,
   .roi-badge[aria-haspopup]:hover{box-shadow:var(--ime-faint) !important}
 }
 #services .svc-capability:focus-visible .ico::after,
 #project-journey .journey-step:focus-visible .journey-node::after{opacity:1}
 #services .svc-capability:focus-visible .ico svg *{stroke:#e4f3ff}
-.guide-card:focus-visible .guide-card-action,
+.guide-card:focus-visible .guide-card-action::after{opacity:1}
 .report-card:focus-visible .report-card-action,
 .roi-badge[aria-haspopup]:focus-visible{box-shadow:var(--ime-faint) !important}
 @media(prefers-reduced-motion:reduce){
   #services .svc-capability .ico::after,
   #project-journey .journey-node::after,
-  #services .svc-capability .ico svg *{transition:none}
+  #services .svc-capability .ico svg *,
+  .guide-card-action::after{transition:none}
 }
