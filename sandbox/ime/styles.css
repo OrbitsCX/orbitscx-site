@@ -8201,6 +8201,13 @@ ime-cue::after{
   pointer-events:none;
   transition:opacity .45s ease;
 }
+/* v651 — capability badges light from within (cool), and the icon brightens. */
+#services .svc-capability .ico::after{
+  inset:0;
+  background:radial-gradient(circle,rgba(150,205,255,.42) 0%,rgba(110,175,240,.2) 45%,transparent 72%);
+  box-shadow:inset 0 0 16px 2px rgba(130,195,255,.38);
+}
+#services .svc-capability .ico svg *{transition:stroke .45s ease}
 #project-journey .journey-node{isolation:isolate}
 #project-journey .journey-node::after{z-index:-1}
 .guide-card-action,
@@ -8208,6 +8215,7 @@ ime-cue::after{
 @media(hover:hover){
   #services .svc-capability:hover .ico::after,
   #project-journey .journey-step:hover .journey-node::after{opacity:1}
+  #services .svc-capability:hover .ico svg *{stroke:#e4f3ff}
   #services .svc-capability:hover::before,
   #products .tile:hover::before{opacity:.35 !important}
   .guide-card:hover .guide-card-action,
@@ -8216,10 +8224,12 @@ ime-cue::after{
 }
 #services .svc-capability:focus-visible .ico::after,
 #project-journey .journey-step:focus-visible .journey-node::after{opacity:1}
+#services .svc-capability:focus-visible .ico svg *{stroke:#e4f3ff}
 .guide-card:focus-visible .guide-card-action,
 .report-card:focus-visible .report-card-action,
 .roi-badge[aria-haspopup]:focus-visible{box-shadow:var(--ime-faint) !important}
 @media(prefers-reduced-motion:reduce){
   #services .svc-capability .ico::after,
-  #project-journey .journey-node::after{transition:none}
+  #project-journey .journey-node::after,
+  #services .svc-capability .ico svg *{transition:none}
 }
