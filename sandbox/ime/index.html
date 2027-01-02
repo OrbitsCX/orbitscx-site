@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,800;112,700&amp;family=Source+Sans+3:wght@400;600&amp;display=swap" media="print" onload="this.media='all'" rel="stylesheet"/><noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,800;112,700&amp;family=Source+Sans+3:wght@400;600&amp;display=swap" rel="stylesheet"/></noscript>
-<link href="styles.css?v=20270101-655" rel="stylesheet"/>
+<link href="styles.css?v=20270101-656" rel="stylesheet"/>
 
 <!-- Warm ivory glass navigation: coordinated with IME's sand, charcoal, and blue palette -->
 
@@ -1261,7 +1261,7 @@ figs.map(function(f,ix){return {f:f,r:rank[f.getAttribute('data-hol')],ix:ix}}).
 var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 document.querySelectorAll("#services .svc>div").forEach(function(c){
  c.addEventListener("pointermove",function(e){var r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px")})});
-var els=document.querySelectorAll("#products .head,#products .tile,#services .head,#services .svc>div,#why .head,#why .anchor");
+var els=document.querySelectorAll("#products .head,#products .tile,#services .head,#services .svc>div,#why .head,#why .anchor,.people-promise-grid article");
 if(!reduce&&"IntersectionObserver" in window){
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.18});
  els.forEach(function(el){el.classList.add("rv");io.observe(el)})}
