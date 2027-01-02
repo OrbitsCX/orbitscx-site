@@ -7248,7 +7248,7 @@ ime-cue::after{content:"";flex:0 0 auto;width:22px;height:9px;background:url("da
 .ev-us .ev-ring::before{color:#d9ab96;opacity:.7;animation:evSpin 28s linear infinite}
 .ev-us .ev-node b{color:#fff}
 .ev-pulse{position:absolute;z-index:3;top:31px;width:10px;height:10px;margin:-4px 0 0 -5px;border-radius:50%;pointer-events:none;animation-play-state:paused}
-.ev-flow{left:12.5%;top:32px;width:14px;height:14px;margin:-6px 0 0 -7px;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.2),0 0 18px 4px rgba(255,255,255,.7);opacity:0;animation:evFlow 4.6s linear infinite}
+.ev-flow{left:12.5%;top:32px;width:14px;height:14px;margin:-6px 0 0 -7px;background:#e4f3ff;box-shadow:0 0 0 4px rgba(130,195,255,.35),0 0 18px 5px rgba(130,195,255,.85);opacity:0;animation:evFlow 4.6s linear infinite}
 #engineers.in .ev-pulse,#engineers:not(.js-rv) .ev-pulse{animation-play-state:running}
 .ev-bracket{grid-column:1/-1;position:relative;height:12px;margin:22px calc(12.5% - 32px) 0;border:1.5px solid rgba(217,171,150,.5);border-top:0;border-radius:0 0 10px 10px}
 .ev-bracket span{position:absolute;left:50%;bottom:0;transform:translate(-50%,50%);padding:0 14px;background:#0e1419;font:800 13px/1 Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#e8c4b0;white-space:nowrap}
@@ -7286,33 +7286,33 @@ ime-cue::after{content:"";flex:0 0 auto;width:22px;height:9px;background:url("da
   #engineers.js-rv .ev-node,#engineers.js-rv .ev-bracket,#engineers.js-rv .ev-label,#engineers.js-rv .ev-us .ev-track::before{transition:none}
 }
 
-#engineers .ev-them .ev-label small{display:block;margin-top:6px;max-width:175px;font-size:13px;line-height:1.35;color:rgba(232,196,176,.68)}
+#engineers .ev-them .ev-label small{display:block;margin-top:6px;max-width:175px;font-size:13px;line-height:1.35;color:rgba(255,255,255,.68)}
 #engineers .ev-them .ev-track{padding-bottom:112px}
 /* rail is cut at each handoff (gap = 7.2% of the track, centred between stages) */
 #engineers .ev-them .ev-track::before{
   height:8px;top:28px;border-radius:4px;
-  background:repeating-linear-gradient(90deg,rgba(255,255,255,.30) 0 2px,transparent 2px 14px),linear-gradient(180deg,#d9ab96,#a9705a);
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.30) 0 2px,transparent 2px 14px),linear-gradient(180deg,#8d99a6,#606b77);
   -webkit-mask-image:linear-gradient(90deg,#000 0 11.867%,transparent 0 21.467%,#000 0 45.2%,transparent 0 54.8%,#000 0 78.533%,transparent 0 88.133%,#000 0);
   mask-image:linear-gradient(90deg,#000 0 11.867%,transparent 0 21.467%,#000 0 45.2%,transparent 0 54.8%,#000 0 78.533%,transparent 0 88.133%,#000 0);
 }
-.ev-gap{position:absolute;z-index:3;left:calc(var(--n)*25%);top:32px;width:7.2%;height:26px;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;color:#d9ab96}
-.ev-gap::before,.ev-gap::after{content:"";position:absolute;top:0;width:3px;height:26px;border-radius:2px;background:#d9ab96;box-shadow:0 0 8px rgba(217,171,150,.35)}
+.ev-gap{position:absolute;z-index:3;left:calc(var(--n)*25%);top:32px;width:7.2%;height:26px;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;color:#a9b6c3}
+.ev-gap::before,.ev-gap::after{content:"";position:absolute;top:0;width:3px;height:26px;border-radius:2px;background:#8d99a6;box-shadow:0 0 8px rgba(169,182,195,.3)}
 .ev-gap::before{left:-1.5px}
 .ev-gap::after{right:-1.5px}
-.ev-gap i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#0e1419;border:1.5px dashed rgba(217,171,150,.75)}
+.ev-gap i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#0e1419;border:1.5px dashed rgba(169,182,195,.75)}
 .ev-gap svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.ev-gap em{position:absolute;top:100%;left:50%;margin-top:9px;transform:translateX(-50%);font:800 13px/1 Archivo,sans-serif;font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:#d9ab96;white-space:nowrap}
+.ev-gap em{position:absolute;top:100%;left:50%;margin-top:9px;transform:translateX(-50%);font:800 13px/1 Archivo,sans-serif;font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:#a9b6c3;white-space:nowrap}
 /* rework loops and the single project ball */
 #engineers .ev-rework{position:absolute;inset:0;z-index:1;width:100%;height:100%;overflow:visible;pointer-events:none}
-#engineers .ev-rework-route{fill:none;stroke:rgba(217,171,150,.23);stroke-width:2.1;stroke-dasharray:6 8;stroke-linecap:round;vector-effect:non-scaling-stroke}
-#engineers .ev-rework-ball circle{fill:#d9ab96;stroke:#151c23;stroke-width:2;filter:drop-shadow(0 0 5px rgba(217,171,150,.58));transform:scale(var(--kx,1.2),1)}
+#engineers .ev-rework-route{fill:none;stroke:rgba(169,182,195,.23);stroke-width:2.1;stroke-dasharray:6 8;stroke-linecap:round;vector-effect:non-scaling-stroke}
+#engineers .ev-rework-ball circle{fill:#a9b6c3;stroke:#151c23;stroke-width:2;filter:drop-shadow(0 0 5px rgba(169,182,195,.58));transform:scale(var(--kx,1.2),1)}
 #engineers.js-rv .ev-gap{transition:opacity .6s ease 1s}
 #engineers.js-rv:not(.in) .ev-gap{opacity:0}
 @media(max-width:760px){
   #engineers .ev-them .ev-track{padding-bottom:0}
   #engineers .ev-them .ev-track::before{
     width:8px;height:auto;left:24px;right:auto;top:28px;bottom:28px;
-    background:repeating-linear-gradient(180deg,rgba(255,255,255,.30) 0 2px,transparent 2px 14px),linear-gradient(90deg,#d9ab96,#a9705a);
+    background:repeating-linear-gradient(180deg,rgba(255,255,255,.30) 0 2px,transparent 2px 14px),linear-gradient(90deg,#8d99a6,#606b77);
     -webkit-mask-image:linear-gradient(180deg,#000 0 33px,transparent 0 55px,#000 0 121px,transparent 0 143px,#000 0 209px,transparent 0 231px,#000 0);
     mask-image:linear-gradient(180deg,#000 0 33px,transparent 0 55px,#000 0 121px,transparent 0 143px,#000 0 209px,transparent 0 231px,#000 0);
   }
@@ -7336,7 +7336,7 @@ ime-cue::after{content:"";flex:0 0 auto;width:22px;height:9px;background:url("da
 #engineers .ev-us .ev-label small{color:rgba(240,201,182,.95)}
 #engineers .ev-node b{font-size:17px}
 #engineers .ev-head{font-size:13px;color:rgba(255,255,255,.8)}
-.ev-gap em{font-size:13px;letter-spacing:.14em;color:#ecc2ad}
+.ev-gap em{font-size:13px;letter-spacing:.14em;color:#c3ced9}
 @media(max-width:760px){
   #engineers .ev-label small,#engineers .ev-them .ev-label small{max-width:none}
 }
