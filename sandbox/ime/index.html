@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,800;112,700&amp;family=Source+Sans+3:wght@400;600&amp;display=swap" media="print" onload="this.media='all'" rel="stylesheet"/><noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,800;112,700&amp;family=Source+Sans+3:wght@400;600&amp;display=swap" rel="stylesheet"/></noscript>
-<link href="styles.css?v=20270101-659" rel="stylesheet"/>
+<link href="styles.css?v=20270101-661" rel="stylesheet"/>
 
 <!-- Warm ivory glass navigation: coordinated with IME's sand, charcoal, and blue palette -->
 
@@ -1174,7 +1174,7 @@ figs.map(function(f,ix){return {f:f,r:rank[f.getAttribute('data-hol')],ix:ix}}).
 <g id="lga-barg" opacity="1"><g id="lga-barm"><polygon fill="#476a96" id="lga-bar" points="785.4,275.2 1034.0,254.2 1039.2,316.4 790.6,337.5"></polygon></g></g>
 <g id="lga-fx"></g>
 </svg></span>
-<p class="ft-tag">IME stands for <b>I</b>mproving <b>M</b>anufacturing <b>E</b>fficiency.</p>
+<div class="ft-name"><p class="ft-name-eye">What IME stands for</p><p class="ft-name-words"><span><b>I</b>mproving</span> <span><b>M</b>anufacturing</span> <span><b>E</b>fficiency</span></p><i aria-hidden="true" class="ft-name-line"></i></div>
 <div class="ft-meta">
 <div class="ft-reach">
 <p class="ft-kicker">Talk to the team</p>
@@ -1262,7 +1262,7 @@ figs.map(function(f,ix){return {f:f,r:rank[f.getAttribute('data-hol')],ix:ix}}).
 var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 document.querySelectorAll("#services .svc>div").forEach(function(c){
  c.addEventListener("pointermove",function(e){var r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px")})});
-var els=document.querySelectorAll("#products .head,#products .tile,#services .head,#services .svc>div,#why .head,#why .anchor,.people-promise-grid article,.start-steps .start-step");
+var els=document.querySelectorAll("#products .head,#products .tile,#services .head,#services .svc>div,#why .head,#why .anchor,.people-promise-grid article,.start-steps .start-step,footer .ft-name");
 if(!reduce&&"IntersectionObserver" in window){
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.18});
  els.forEach(function(el){el.classList.add("rv");io.observe(el)})}
