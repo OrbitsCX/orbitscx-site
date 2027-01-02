@@ -492,10 +492,6 @@ background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),line
   row-gap:4px;
   transition:border-color .25s,background .25s;
 }
-@media (hover:hover){.safety-steps li:hover{
-  border-color:rgba(169,112,90,.5);
-  background:rgba(255,255,255,.07);
-}}
 .safety-steps b{
   grid-row:1 / span 2;
   font:800 16px/1 Archivo,sans-serif;
@@ -713,10 +709,6 @@ background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),line
   box-shadow:0 10px 28px rgba(35,31,32,.04);
   transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s;
 }
-@media (hover:hover){.fq:hover{
-  transform:translateY(-4px);
-  box-shadow:0 18px 40px rgba(35,31,32,.1);
-}}
 .fq-mark{
   display:block;
   font:800 64px/0.7 Archivo,sans-serif;
@@ -1458,10 +1450,6 @@ section{padding:clamp(72px,9vw,110px) 0}
   border-radius:4px;
   transition:border-color .25s,background .25s,transform .25s var(--ease);
 }
-@media (hover:hover){.safety-steps li:hover{
-  transform:translateY(-2px);
-  border-color:rgba(169,112,90,.55);
-}}
 
 /* Products */
 #products .head h2{font-size:clamp(32px,4vw,48px)}
@@ -1499,7 +1487,6 @@ section{padding:clamp(72px,9vw,110px) 0}
   border-radius:6px;
   transition:transform .35s var(--ease),box-shadow .35s;
 }
-@media (hover:hover){.fq:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}}
 
 /* Quote */
 .quote{
@@ -1769,8 +1756,7 @@ section.alt{background:var(--wash)}
 #line .scope-stage{min-height:190px;padding:22px 18px 20px;border-right:1px solid rgba(255,255,255,.12);position:relative;overflow:hidden;transition:transform .28s var(--ease),background .28s,border-color .28s}
 #line .scope-stages li:last-child .scope-stage{border-right:0}
 #line .scope-stage::before{content:"";position:absolute;left:0;top:0;width:0;height:3px;background:var(--sand);transition:width .35s var(--ease)}
-@media (hover:hover){#line .scope-stage:hover{background:rgba(255,255,255,.055);transform:translateY(-3px)}}
-#line .scope-stage:hover::before{width:100%}
+
 #line .scope-num{display:block;color:var(--sand);font:800 16px/1 Archivo,sans-serif;letter-spacing:.08em;margin-bottom:24px}
 #line .scope-stage b{display:block;color:#fff!important;font:800 18px/1.1 Archivo,sans-serif!important;letter-spacing:-.015em;margin-bottom:9px}
 #line .scope-stage>span:last-child{display:block;color:#d8d0c8;font-size:16px;line-height:1.45}
@@ -2494,8 +2480,8 @@ header img{
   font:800 40px/1 Archivo,sans-serif;color:rgba(71,106,149,.08);letter-spacing:-.02em}
 #work .work article::after{
   content:"";position:absolute;left:0;top:0;height:4px;width:0;background:var(--sand);transition:width .45s ease}
-#work .work article:hover{transform:translateY(-5px);box-shadow:0 18px 42px rgba(14,20,25,.12);border-top-color:var(--blue) !important}
-#work .work article:hover::after{width:100%}
+
+
 #work .work h3{position:relative;font-size:23px !important;margin:0 0 12px !important;padding-right:44px;letter-spacing:-.01em}
 #work .work p{position:relative;font-size:16.5px !important;line-height:1.55;color:var(--mut)}
 #work .work .tag{
@@ -3030,9 +3016,8 @@ footer .credit{color:inherit;display:inline-block;margin:0 14px 0 6px;padding-le
 #engineers .eng-points article{position:relative;isolation:isolate;overflow:hidden;padding:32px 30px 36px;background:linear-gradient(180deg,#151c24,#0e1419);border:1px solid rgba(255,255,255,.14);border-radius:2px;color:#fff;box-shadow:0 18px 44px rgba(14,20,25,.18);transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .3s}
 #engineers .eng-points article::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .3s;background:radial-gradient(360px circle at var(--mx,50%) var(--my,0%),rgba(169,112,90,.30),transparent 65%)}
 #engineers .eng-points article::after{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:#a9705a;transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
-@media (hover:hover){#engineers .eng-points article:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.34);box-shadow:0 26px 56px rgba(14,20,25,.28)}}
-#engineers .eng-points article:hover::before{opacity:1}
-#engineers .eng-points article:hover::after{transform:scaleX(1)}
+
+
 
 /* 3D titanium hex nut: spins down a threaded stud onto a copper washer */
 @property --k{syntax:"<number>";inherits:true;initial-value:0}
@@ -3065,7 +3050,7 @@ footer .credit{color:inherit;display:inline-block;margin:0 14px 0 6px;padding-le
 @media (prefers-reduced-motion:reduce){#engineers .eng-ico{--k:0!important;--h:0!important}}
 #engineers .eng-points h3{font:800 clamp(22px,2.1vw,26px)/1.12 Archivo,"Arial Narrow",sans-serif;letter-spacing:-.015em;margin:22px 0 12px;color:#fff;padding:0;border:0}
 #engineers .eng-points p{margin:0;font-size:16.5px;line-height:1.6;color:#cfcac5}
-#engineers.js-rv.in .eng-points article:hover{transition-delay:0s}
+
 
 /* close */
 .eng-close{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;padding:30px 36px;background:#fff;border:1px solid #e0d9cf;border-left:6px solid #a9705a;border-radius:4px;box-shadow:0 14px 40px rgba(14,20,25,.07)}
@@ -3755,10 +3740,6 @@ section{padding:clamp(52px,6.5vw,76px) 0}
 .rv.in{transform:none !important}
 
 .fq{transition:box-shadow .3s ease !important}
-@media (hover:hover){.fq:hover{
-  transform:none !important;
-  box-shadow:0 12px 32px rgba(35,31,32,.08) !important;
-}}
 
 /* --- Primary CTA: glass oval / pill --- */
 header .bar nav a.btn,
@@ -4418,9 +4399,9 @@ box-shadow:0 0 0 5px rgba(71,106,149,.16),0 8px 18px rgba(14,20,25,.2),inset 0 1
 .start-step{position:relative;isolation:isolate;overflow:hidden;padding:32px 30px 36px;background:linear-gradient(180deg,#151c24,#0e1419);border:1px solid rgba(255,255,255,.14);border-top:1px solid rgba(255,255,255,.14);border-radius:2px;color:#fff;box-shadow:0 18px 44px rgba(14,20,25,.18);transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .3s}
 .start-step::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .3s;background:radial-gradient(360px circle at var(--mx,50%) var(--my,0%),rgba(169,112,90,.30),transparent 65%)}
 .start-step::after{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:#a9705a;transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
-.start-steps .start-step:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.34);box-shadow:0 26px 56px rgba(14,20,25,.28)}
-.start-steps .start-step:hover::before{opacity:1}
-.start-steps .start-step:hover::after{transform:scaleX(1)}
+
+
+
 .start-icon{position:relative;display:grid;place-items:center;width:56px;height:56px;margin-bottom:22px;border-radius:50%;color:#f3ebe3;background:
   radial-gradient(circle at 32% 28%,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 42%),
   linear-gradient(160deg,#5a7eab 0%,#3d5f88 48%,#2f4d70 100%);
@@ -4436,7 +4417,7 @@ box-shadow:
 .start-tag{color:#d9a28f;border-color:rgba(217,162,143,.7)}
 .start-cta{background:#fff;border-left:4px solid var(--sand);border-radius:2px;box-shadow:0 10px 28px rgba(14,20,25,.06)}
 @media(max-width:900px){.start-steps{gap:16px}.start-icon::after{width:200px}}
-@media(prefers-reduced-motion:reduce){.start-step,.start-step::before,.start-step::after{transition:none}.start-steps .start-step:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.start-step,.start-step::before,.start-step::after{transition:none}}
 
 /* v246: dial back "How a project starts" tiles: no cursor glow, no connector lines. Keeps lift + terracotta top bar. */
 .start-step::before{display:none}
@@ -4453,23 +4434,16 @@ box-shadow:
 
 /* v249: FANUC authorization tiles get the same hover behavior as the Safety by Design tiles */
 #fanuc .fanuc-points li{border-radius:4px;transition:border-color .25s,background .25s,transform .25s var(--ease)}
-@media (hover:hover){#fanuc .fanuc-points li:hover{transform:translateY(-2px);background:rgba(255,255,255,.1);border-color:rgba(169,112,90,.55);border-left-color:var(--sand)}}
-@media(prefers-reduced-motion:reduce){#fanuc .fanuc-points li{transition:none}#fanuc .fanuc-points li:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){#fanuc .fanuc-points li{transition:none}}
 
 /* v250: testimonial tiles share the Safety by Design / FANUC hover: small lift + warm terracotta border */
 #partners .fq{border-radius:4px;transition:transform .25s var(--ease),box-shadow .3s,border-color .25s}
-@media (hover:hover){#partners .fq:hover{transform:translateY(-2px);border-color:rgba(169,112,90,.55);box-shadow:0 18px 40px rgba(35,31,32,.1)}}
-@media(prefers-reduced-motion:reduce){#partners .fq{transition:none}#partners .fq:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){#partners .fq{transition:none}}
 
-/* v251: fix + extend testimonial tile hover. An older rule (.fq:hover{transform:none!important}) was blocking the lift in v250. All four tiles now: small lift, warm border, terracotta top bar. */
+) was blocking the lift in v250. All four tiles now: small lift, warm border, terracotta top bar. */
 #partners .fq{overflow:hidden;transition:transform .25s var(--ease),box-shadow .3s ease,border-color .25s ease !important}
 #partners .fq::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:#a9705a;transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.7,.2,1);pointer-events:none}
-@media (hover:hover){
-#partners .fq:hover{transform:translateY(-2px) !important;border-color:rgba(169,112,90,.55) !important;box-shadow:0 18px 40px rgba(35,31,32,.12) !important}
-#partners .fq.fq-story:hover{border-left-color:var(--sand) !important}
-#partners .fq:hover::after{transform:scaleX(1)}
-}
-@media(prefers-reduced-motion:reduce){#partners .fq,#partners .fq::after{transition:none !important}#partners .fq:hover{transform:none !important}}
+@media(prefers-reduced-motion:reduce){#partners .fq,#partners .fq::after{transition:none !important}}
 
 /* v253: Subtle CX psychology weave for O/R/B decision-makers (reactive-majority hybrid). Strengthened continuity language, reduced anticipated regret, self-efficacy boosters. Keeps engineering voice. */
 /* v252: "One connected system" strip becomes a live system bus: seven disciplines on one line, signal pulses through all of them */
@@ -5062,13 +5036,8 @@ ul.trust{display:none!important}
 }
 /* v482: cards are informational (NDA-limited detail) — no hover reaction, no pointer */
 #work .work article{cursor:default}
-#work .work article:hover{
-  transform:none !important;
-  border-color:rgba(194,151,119,.30) !important;
-  border-top-color:rgba(194,151,119,.82) !important;
-  box-shadow:0 10px 28px rgba(13,20,26,.13), inset 0 1px 0 rgba(255,255,255,.045) !important;
-}
-#work .work article:hover::after{width:0 !important;opacity:0 !important}
+
+
 #work .work h3{
   color:#f4f2ef !important;
   letter-spacing:-.025em !important;
@@ -5087,7 +5056,7 @@ ul.trust{display:none!important}
 }
 @media (prefers-reduced-motion:reduce){
   #work .work article,#work .work article::after{transition:none !important}
-  #work .work article:hover{transform:none !important}
+  
 }
 @media (max-width:640px){
   #work .work article{min-height:0;padding:30px 24px 24px !important}
@@ -6662,7 +6631,7 @@ html body #why .outcome,html body .anchor .outcome{background:linear-gradient(10
 /* v563 OUR WORK TAGS. No boxes: a hairline rule with a copper accent segment above plain copper-tinted text. Segment extends on card hover. */
 html body #work .work article .tag{display:block!important;box-sizing:border-box!important;position:relative!important;align-self:stretch!important;margin-top:auto!important;padding:15px 0 0!important;border:0!important;border-top:1px solid rgba(226,185,166,.24)!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:#e2b9a6!important;font:700 12px/1.5 Archivo,sans-serif!important;letter-spacing:.12em!important;text-transform:uppercase!important}
 html body #work .work article .tag::before{content:""!important;display:block!important;position:absolute!important;top:-1px!important;left:0!important;width:34px!important;height:2px!important;background:#a9705a!important;transition:width .35s cubic-bezier(.2,.7,.2,1)}
-html body #work .work article:hover .tag::before{width:76px!important}
+
 @media(prefers-reduced-motion:reduce){html body #work .work article .tag::before{transition:none}}
 /* reserve two lines only at the in-between widths where the longest tag can wrap, so every rule line stays aligned across a row */
 @media(min-width:750px) and (max-width:800px),(min-width:1000px) and (max-width:1160px){html body #work .work article .tag{min-height:52px!important}}
@@ -7571,14 +7540,6 @@ box-shadow:0 0 0 5px rgba(71,106,149,.16),0 8px 18px rgba(14,20,25,.2),inset 0 1
   box-shadow:0 12px 28px rgba(0,0,0,.22)!important;
   transition:transform .4s var(--ease),border-color .3s,background .3s,box-shadow .3s!important;
 }
-@media(hover:hover){
-  .start-steps .start-step:hover{
-    transform:translateY(-6px)!important;
-    border-color:rgba(169,112,90,.48)!important;
-    background:rgba(14,20,25,.98)!important;
-    box-shadow:0 20px 40px rgba(0,0,0,.3)!important;
-  }
-}
 .start-steps .start-step::before,
 .people-promise-grid article.start-step::before{display:none!important}
 .start-steps .start-step::after,
@@ -7611,15 +7572,6 @@ box-shadow:0 0 0 5px rgba(71,106,149,.16),0 8px 18px rgba(14,20,25,.2),inset 0 1
   stroke-linecap:round!important;stroke-linejoin:round!important;
   filter:drop-shadow(0 1px 2px rgba(0,0,0,.55))!important;
 }
-@media(hover:hover){
-  .start-steps .start-step:hover>.start-icon{
-    transform:translateY(-5px) scale(1.08)!important;
-    border-color:#cf9c84!important;
-    box-shadow:0 0 0 4px #0e1419,0 0 0 7px rgba(169,112,90,.55),
-      0 16px 32px rgba(0,0,0,.55),0 4px 8px rgba(0,0,0,.35),
-      inset 0 2px 3px rgba(255,255,255,.3),inset 0 -10px 16px rgba(0,0,0,.5)!important;
-  }
-}
 .start-steps .start-step h3,
 .people-promise-grid article.start-step h3{
   max-width:none!important;margin:18px 0 10px!important;
@@ -7639,8 +7591,7 @@ box-shadow:0 0 0 5px rgba(71,106,149,.16),0 8px 18px rgba(14,20,25,.2),inset 0 1
 @media(prefers-reduced-motion:reduce){
   .start-steps .start-step,.people-promise-grid article.start-step,
   .start-steps .start-step>.start-icon,.people-promise-grid article.start-step>.start-icon{transition:none!important}
-  .start-steps .start-step:hover,
-  .start-steps .start-step:hover>.start-icon{transform:none!important}
+  
 }
 
 
@@ -8223,4 +8174,20 @@ ime-cue::after{
   #project-journey .journey-node::after,
   #services .svc-capability .ico svg *,
   .guide-card-action::after{transition:none}
+}
+
+/* v657 — informational tiles stay put on hover; flat badges and a one-time scroll-in rise. */
+.start-steps .start-step>.start-icon,
+#engineers .eng-points .eng-flat{
+  border:2px solid #a9705a!important;
+  background:#263b50!important;
+  box-shadow:none!important;
+}
+#engineers .eng-points .eng-flat{display:grid;place-items:center;width:56px;height:56px;border-radius:50%}
+#engineers .eng-points .eng-flat svg{width:26px;height:26px;fill:none;stroke:#f0c7ad;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.start-steps .start-step.rv{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)!important}
+.start-steps .start-step.rv:nth-child(2){transition-delay:.12s!important}
+.start-steps .start-step.rv:nth-child(3){transition-delay:.24s!important}
+@media(prefers-reduced-motion:reduce){
+  .start-steps .start-step.rv{transition:none!important}
 }
