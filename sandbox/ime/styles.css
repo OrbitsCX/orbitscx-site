@@ -3020,34 +3020,6 @@ footer .credit{color:inherit;display:inline-block;margin:0 14px 0 6px;padding-le
 
 
 /* 3D titanium hex nut: spins down a threaded stud onto a copper washer */
-@property --k{syntax:"<number>";inherits:true;initial-value:0}
-@property --h{syntax:"<number>";inherits:true;initial-value:0}
-.eng-ico{--lift:calc(var(--k) * 26px);--tot:calc(var(--k) * -540deg + var(--h) * 360deg);position:relative;display:block;width:88px;height:96px;margin:0 0 2px;perspective:560px;perspective-origin:50% 30%;transition:--k 3.8s cubic-bezier(.25,.7,.3,1) var(--d,0s),--h 1.9s cubic-bezier(.3,.7,.3,1)}
-.nut3d{position:absolute;left:44px;top:54px;width:0;height:0;transform-style:preserve-3d;transform:rotateX(40deg)}
-.nut3d i,.nut3d svg{position:absolute;display:block}
-.nspin{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;transform:translateZ(var(--lift)) rotateZ(var(--tot))}
-/* six machined flats, each lit from its live angle so the light travels as the nut turns */
-.nf{--a:calc(var(--tot) + var(--ph) - 215deg);left:-18.8px;top:-12px;width:37.6px;height:24px;backface-visibility:hidden;transform:rotateZ(var(--ph)) translateY(-32px) rotateX(90deg);background:linear-gradient(180deg,#7b513e 0,#69412f 7%,#593728 26%,#623e2e 50%,#46281a 86%,#2d1b16 100%),#593728;box-shadow:inset 1px 0 0 rgba(255,255,255,.4),inset -1px 0 0 rgba(0,0,0,.45)}
-.nf::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 1px,rgba(0,0,0,.07) 1px 2px),#000;background-blend-mode:normal;opacity:calc(.44 - .44 * cos(var(--a)))}
-.nf::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 28%,rgba(236,236,236,.85) 50%,transparent 72%);opacity:max(0,calc((cos(var(--a)) * 4 - 3) * .1))}
-/* chamfered top face: bevelled bore, circular-brushed titanium, trimmed corners */
-.nt{left:-37px;top:-32px;width:74px;height:64px;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);transform:translateZ(12px);background:radial-gradient(circle at 50% 50%,#030608 0 16px,#0d1218 16px 17.5px,#815948 18px 19.5px,#38221b 20px 22px,transparent 22.5px),repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,255,255,.06) 0 3deg,rgba(0,0,0,.05) 3deg 6deg),radial-gradient(circle at 50% 50%,#6c4635 0 31px,#573728 31.6px 36px,#3e241a 37px)}
-/* fixed-light gloss: does not rotate with the nut */
-.ng{left:-32px;top:-32px;width:64px;height:64px;border-radius:50%;pointer-events:none;transform:translateZ(calc(12.5px + var(--lift)));background:linear-gradient(125deg,rgba(255,255,255,.16),rgba(255,255,255,.04) 40%,rgba(0,0,0,0) 58%,rgba(0,0,0,.14));-webkit-mask-image:radial-gradient(circle,transparent 18px,#000 22px);mask-image:radial-gradient(circle,transparent 18px,#000 22px)}
-.ni{left:-26px;top:-26px;width:52px;height:52px;transform:translateZ(12.4px) scale(.5);opacity:.85;filter:drop-shadow(0 0 4px rgba(154,154,154,.25))}
-/* threaded stud, revealed while the nut is still loose */
-.ns{left:-19px;top:-19px;width:38px;height:38px;border-radius:50%;transform:translateZ(calc(var(--z) * 1px))}
-.sa{background:conic-gradient(from 0deg at 50% 50%,#1e120d 0 85deg,#341e16 95deg,#503326 150deg,#644336 205deg,#442c23 245deg,#271711 275deg,#1e120d 285deg 360deg)}
-.sb{background:conic-gradient(from 0deg at 50% 50%,#150d09 0 85deg,#271610 95deg,#3e271d 150deg,#4e3528 205deg,#322018 245deg,#1e120d 275deg,#150d09 285deg 360deg)}
-/* copper washer */
-.wt,.wl{left:-43px;top:-43px;width:86px;height:86px;border-radius:50%}
-.wt{transform:translateZ(-12.4px);background:radial-gradient(circle at 50% 50%,#090d10 0 21px,#1e120d 21.5px 23px,#674635 24px,#533627 33px,#5f3e30 40px,#321e16 43px)}
-.wl{transform:translateZ(calc(var(--z) * 1px));background:conic-gradient(from 0deg at 50% 50%,#1e120d 0 85deg,#2d1b16 100deg,#493125 160deg,#5d3e30 205deg,#3a251c 250deg,#23150f 280deg,#1e120d 290deg 360deg)}
-.nsh{left:-62px;top:-62px;width:124px;height:124px;border-radius:50%;transform:translateZ(-17px);background:radial-gradient(circle,rgba(0,0,0,.7) 0 36%,rgba(0,0,0,0) 70%)}
-#engineers.js-rv:not(.in) .eng-ico{--k:1}
-#engineers .eng-points article:nth-child(1) .eng-ico{--d:.45s}
-#engineers .eng-points article:nth-child(2) .eng-ico{--d:.6s}
-@media (prefers-reduced-motion:reduce){#engineers .eng-ico{--k:0!important;--h:0!important}}
 #engineers .eng-points h3{font:800 clamp(22px,2.1vw,26px)/1.12 Archivo,"Arial Narrow",sans-serif;letter-spacing:-.015em;margin:22px 0 12px;color:#fff;padding:0;border:0}
 #engineers .eng-points p{margin:0;font-size:16.5px;line-height:1.6;color:#cfcac5}
 
@@ -4564,25 +4536,6 @@ box-shadow:
 
 .roi-toggle-row{display:flex;align-items:center;justify-content:flex-end;gap:12px;min-height:44px;box-sizing:border-box;margin:0 0 16px;padding:0 2px;background:transparent;border:0;font-size:13px;line-height:1.4;color:var(--mut);letter-spacing:.02em}.roi-toggle-row b{color:var(--blue-d);font-size:15px}.roi-toggle-row button{flex:0 0 auto;background:none;border:0;padding:4px 2px;font:700 13px Archivo,sans-serif;color:var(--blue-d);text-decoration:underline;text-underline-offset:3px;cursor:pointer}.roi-toggle-row button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}.roi-in .roi-section-more:not([open])>summary:hover{background:#faf7f4}.roi-in .roi-section-more .roi-chevron{font-size:22px;line-height:1;color:var(--blue-d);flex:0 0 auto}.roi-in .roi-more.roi-section-more[open] .roi-chevron{transform:rotate(45deg)}
 
-/* v314 — same dark copper nut and black bore, with truer machined-metal shading */
-.nf{background:
- linear-gradient(180deg,#b78b72 0,#9a6d56 2.2%,#6b4331 6.5%,#78513d 20%,#93685a 40%,#72483a 58%,#523024 82%,#2d1b16 100%),#593728;
- box-shadow:inset 1.5px 0 0 rgba(255,225,205,.5),inset -1.5px 0 0 rgba(0,0,0,.55)}
-.nf::before{background:#000}
-.nf::after{background:linear-gradient(90deg,transparent 24%,rgba(244,232,224,.9) 50%,transparent 76%);opacity:max(0,calc((cos(var(--a)) * 4 - 3) * .14))}
-.nt{background:
- radial-gradient(circle at 50% 50%,#030608 0 15.5px,#0d1218 16px 17.2px,#d4a58f 17.7px 18.3px,#a06c57 19px 19.8px,#4a2c20 20.6px 21.8px,transparent 22.3px),
- repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,255,255,.035) 0 1deg,rgba(0,0,0,.035) 1deg 2deg),
- radial-gradient(circle at 50% 50%,#7e5240 0 23px,#6f4635 29px,#5e3b2c 31.2px,#4a2d21 32.4px,#35201a 35px,#271712 37px)}
-.ng{background:linear-gradient(125deg,rgba(255,255,255,.24),rgba(255,255,255,.06) 38%,rgba(0,0,0,0) 56%,rgba(0,0,0,.18))}
-/* copper washer with stamped ring and bright rim */
-.wt{background:radial-gradient(circle at 50% 50%,#090d10 0 21px,#1e120d 21.5px 23px,#8a5a46 24px,#6f4635 27px,#5b392b 29.5px,#7a4f3d 31px,#5f3c2e 38px,#42281d 41.5px,#9a6a55 42.4px,#321e16 43px)}
-.wl{background:conic-gradient(from 0deg at 50% 50%,#1e120d 0 85deg,#33201a 100deg,#583a2d 160deg,#7a5242 205deg,#47301f 250deg,#2a1a14 280deg,#1e120d 290deg 360deg)}
-/* threaded stud: crisper thread ridges */
-.sa{background:conic-gradient(from 0deg at 50% 50%,#1e120d 0 85deg,#3a2419 95deg,#6a4837 150deg,#8a6552 205deg,#553a2d 245deg,#2c1a13 275deg,#1e120d 285deg 360deg)}
-.sb{background:conic-gradient(from 0deg at 50% 50%,#120a07 0 85deg,#26150e 95deg,#3f281d 150deg,#533a2c 205deg,#33211a 245deg,#1a0f0b 275deg,#120a07 285deg 360deg)}
-.nsh{background:radial-gradient(circle,rgba(0,0,0,.8) 0 34%,rgba(0,0,0,0) 70%)}
-
 /* v315 — primary calls to action are copper; blue stays for small interface details */
 :is(a.btn,button.btn[type="submit"],header .bar nav a.btn):not(.ghost):not([data-product]):not(#hcSign):not(.hc-signbtn):not(#z1):not(#z2):not(#hcDialog .btn){
  color:#fff!important;
@@ -4603,8 +4556,6 @@ box-shadow:
 #facility .facility-copy .section-kicker{color:#dd9f7e!important;-webkit-text-fill-color:#dd9f7e!important}
 #facility .fac-steps li b::before{color:#dd9f7e}
 #facility .fac-addr a{color:#dd9f7e}
-
-#engineers .eng-points article:nth-child(1) .eng-ico{--d:1s}#engineers .eng-points article:nth-child(2) .eng-ico{--d:1.15s}
 
 /* v332: first-paint splash fix — override the legacy grid in the document head. */
 
