@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="strict-origin-when-cross-origin" name="referrer"/>
-<script>try{var q=location.search+location.hash;if(/intro/.test(q)){sessionStorage.removeItem("imeIntro");document.documentElement.classList.remove("sp-off")}else if(sessionStorage.getItem("imeIntro")||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)){document.documentElement.classList.add("sp-off")}}catch(e){}</script>
+<script>try{var q=location.search+location.hash;if(/intro/.test(q)){document.documentElement.classList.remove("sp-off");if(/[?&]intro\b/.test(location.search))history.replaceState(null,"",location.pathname+location.hash)}else if(Date.now()-localStorage.getItem("imeIntroAt")<7*864e5||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)){document.documentElement.classList.add("sp-off")}}catch(e){}</script>
 <style id="sp-pre">html:not(.sp-off),html:not(.sp-off) body{background:#0e1419!important;animation:spPre 0s linear 14s forwards}@keyframes spPre{to{background:#fff}}
 
 /* ROI status badge: give lowercase descenders such as the "g" in Awaiting room. */
@@ -64,7 +64,7 @@ if(root.classList.contains("sp-off")){s.remove();return}
 var v=document.getElementById("sp-video"),skip=document.getElementById("sp-skip"),prog=document.getElementById("sp-prog"),tc=document.getElementById("sp-tc");
 var L=[1,2,3].map(function(n){return document.getElementById("sp-l"+n)});
 var done=false,started=false,ran=false,t0=0,prev=document.activeElement,timers=[];
-try{sessionStorage.setItem("imeIntro","1")}catch(e){}
+try{localStorage.setItem("imeIntroAt",Date.now())}catch(e){}
 root.classList.add("sp-lock");
 function T(fn,ms){timers.push(setTimeout(fn,ms))}
 function fmt(t){var m=Math.floor(t/60),x=(t%60).toFixed(1);return(m<10?"0":"")+m+":"+(x<10?"0":"")+x}
@@ -1201,6 +1201,7 @@ figs.map(function(f,ix){return {f:f,r:rank[f.getAttribute('data-hol')],ix:ix}}).
 <a href="https://www.linkedin.com/company/ime-automation/" rel="noopener noreferrer" target="_blank">LinkedIn</a>
 <a href="https://www.youtube.com/@imeautomation" rel="noopener noreferrer" target="_blank">YouTube</a>
 <a href="https://www.facebook.com/imeautomation/" rel="noopener noreferrer" target="_blank">Facebook</a>
+<a href="?intro">Rewatch intro</a>
 </nav>
 <p class="ft-credit">Website designed and built by Stephen McBride</p>
 </div>
